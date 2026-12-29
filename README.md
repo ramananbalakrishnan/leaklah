@@ -2,6 +2,10 @@
 
 An open-source, static public-education website documenting confirmed data breaches and PDPC enforcement decisions affecting individuals in Singapore (coverage starting January 2026).
 
+[![leaklah.sg — Singapore Data Breach Tracker](docs/screenshot-home.png)](https://leaklah.sg)
+
+**Live site:** [https://leaklah.sg](https://leaklah.sg)
+
 ## Features
 
 - **Breach Explorer (`/`)**: Instant search across organizations, third-party vendors, and exposed data fields; quick filters (`NRIC / FIN`, `PDPC Fined`, `3rd-Party Vendor`); sorting; and three categorization tabs:
@@ -30,16 +34,6 @@ npm run preview    # Preview built static site locally
 1. Edit [`data/breaches.json`](data/breaches.json) following [`data/schema.json`](data/schema.json).
 2. Ensure every entry includes at least one authoritative source (`regulator`, `primary_org`, or `news`) with a canonical `https://` URL.
 3. Run `npm run validate` and `npm run build` before committing.
-
-## Deploying to GitHub Pages (`leaklah.sg`)
-
-1. Push this repository to `main` on GitHub.
-2. In your GitHub repository settings, go to **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**.
-3. The included workflow (`.github/workflows/deploy.yml`) will validate the dataset, build the Astro static site, and deploy `./dist` (including `public/CNAME` for `leaklah.sg`).
-4. Point your `leaklah.sg` DNS records to GitHub Pages:
-   - **A records** for apex (`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - **CNAME record** for `www`: `ramananbalakrishnan.github.io`
-5. Enable **Enforce HTTPS** in GitHub Pages settings once DNS propagates.
 
 ## License
 
