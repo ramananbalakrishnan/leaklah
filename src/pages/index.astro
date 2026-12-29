@@ -15,10 +15,13 @@ import {
 } from '../lib/breaches';
 
 const stats = computeSummaryStats(breaches);
+const DEFAULT_PAGE_SIZE = 10;
+const initialSlice = breaches.slice(0, DEFAULT_PAGE_SIZE);
+const initialTotalPages = Math.max(1, Math.ceil(breaches.length / DEFAULT_PAGE_SIZE));
 
-// Group default SSR view by Month-Year of reported_date
+// Group default SSR Page 1 view by Month-Year of reported_date
 const monthGroups = new Map<string, typeof breaches>();
-for (const b of breaches) {
+for (const b of initialSlice) {
   const key = b.reported_date.slice(0, 7); // YYYY-MM
   const arr = monthGroups.get(key) ?? [];
   arr.push(b);
@@ -35,7 +38,7 @@ for (const b of breaches) {
     <div class="container">
       <div class="hero-eyebrow">
         <span class="dot"></span>
-        Singapore Data Breach Registry · Coverage from Jan 2026
+        Singapore Data Breach Registry · Since Jan 2026
       </div>
       <h1 class="hero-title">Confirmed Data Breaches in Singapore</h1>
       <p class="hero-subtitle">
@@ -45,32 +48,32 @@ for (const b of breaches) {
       </p>
       <div class="hero-actions">
         <a href="#explorer" class="btn btn-primary">Explore Breaches ↓</a>
-        <a href={withBase('/tips/')} class="btn">Protect Yourself (SG Guide)</a>
-        <a href={withBase('/about/')} class="btn">Verification Policy</a>
+        <a href={withBase('/tips/')} class="btn">Protect Yourself</a>
+        <a href={withBase('/about/')} class="btn">Sources &amp; Policy</a>
       </div>
 
       <div class="kpi-grid" aria-label="Dataset summary statistics">
         <div class="kpi-card">
-          <div class="kpi-label">Incidents Tracked</div>
+          <div class="kpi-label">Incidents</div>
           <div class="kpi-value">{stats.totalIncidents}</div>
-          <div class="kpi-note">Reported / published since Jan 2026</div>
+          <div class="kpi-note">Verified since Jan 2026</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">Known Records Affected</div>
+          <div class="kpi-label">Known Records</div>
           <div class="kpi-value danger">{formatNumberCompact(stats.totalKnownRecords)}+</div>
           <div class="kpi-note">
-            Across {stats.disclosedCountIncidents} incidents with disclosed counts
+            Across {stats.disclosedCountIncidents} disclosed counts
           </div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">NRIC / FIN Exposed</div>
+          <div class="kpi-label">NRIC / FIN</div>
           <div class="kpi-value warn">{stats.nricIncidents}</div>
-          <div class="kpi-note">Incidents exposing plain or encrypted IDs</div>
+          <div class="kpi-note">Plain or encrypted IDs</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">PDPC Fines Published</div>
+          <div class="kpi-label">PDPC Fines</div>
           <div class="kpi-value accent">{formatCurrencySGD(stats.totalFinesSgd)}</div>
-          <div class="kpi-note">Across {stats.finedCount} published 2026 decisions</div>
+          <div class="kpi-note">{stats.finedCount} published 2026 rulings</div>
         </div>
       </div>
     </div>
@@ -89,21 +92,33 @@ for (const b of breaches) {
             <input
               id="breach-search"
               type="search"
+              enterkeyhint="search"
               class="search-input"
-              placeholder="Search organization, vendor (e.g. Yotpo, Amadeus), NRIC, or exposed data..."
+              placeholder="Search org, vendor, NRIC, or data..."
               aria-label="Search data breaches by organization, vendor, or data type"
               autocomplete="off"
             />
             <kbd class="search-kbd" aria-hidden="true">/</kbd>
           </div>
 
-          <div class="sort-wrap">
-            <label for="breach-sort" class="sort-label mono">Sort</label>
-            <select id="breach-sort" class="sort-select" aria-label="Sort incidents">
-              <option value="reported_desc">Newest Reported</option>
-              <option value="records_desc">Most Records Affected</option>
-              <option value="org_asc">Organization (A–Z)</option>
-            </select>
+          <div class="select-group">
+            <div class="sort-wrap">
+              <label for="breach-sort" class="sort-label mono">Sort</label>
+              <select id="breach-sort" class="sort-select" aria-label="Sort incidents">
+                <option value="reported_desc">Newest First</option>
+                <option value="records_desc">Most Records</option>
+                <option value="org_asc">Name (A–Z)</option>
+              </select>
+            </div>
+
+            <div class="sort-wrap">
+              <label for="page-size" class="sort-label mono">Per page</label>
+              <select id="page-size" class="sort-select" aria-label="Incidents per page">
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="all">All</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -117,7 +132,8 @@ for (const b of breaches) {
               aria-selected="true"
             >
               <span class="tab-icon" aria-hidden="true">◷</span>
-              By Date Reported
+              <span class="tab-text-full">By Date Reported</span>
+              <span class="tab-text-short">Date</span>
             </button>
             <button
               type="button"
@@ -127,7 +143,8 @@ for (const b of breaches) {
               aria-selected="false"
             >
               <span class="tab-icon" aria-hidden="true">▦</span>
-              By Organization Sector
+              <span class="tab-text-full">By Organization Sector</span>
+              <span class="tab-text-short">Sector</span>
             </button>
             <button
               type="button"
@@ -137,7 +154,8 @@ for (const b of breaches) {
               aria-selected="false"
             >
               <span class="tab-icon" aria-hidden="true">◈</span>
-              By Type of Data
+              <span class="tab-text-full">By Type of Data</span>
+              <span class="tab-text-short">Data Type</span>
             </button>
           </div>
 
@@ -151,18 +169,19 @@ for (const b of breaches) {
 
         <div class="status-bar">
           <div id="result-status" class="mono">
-            Showing <strong>{breaches.length}</strong> of <strong>{breaches.length}</strong> verified incidents
+            Showing <strong>1–{initialSlice.length}</strong> of <strong>{breaches.length}</strong> incidents · Page{' '}
+            <strong>1</strong> of <strong>{initialTotalPages}</strong>
           </div>
           <div class="mono status-meta">
-            Last verified: {formatDate(metadata.last_updated)}
+            Updated {formatDate(metadata.last_updated)}
           </div>
         </div>
       </div>
 
-      <!-- Optional Overview Bar (shown dynamically for Sector & Data Type tabs) -->
+      <!-- Optional Overview Bar (interactive filter for Sector & Data Type tabs) -->
       <div id="group-overview" class="group-overview" hidden></div>
 
-      <!-- Results Container (SSR default = By Date Reported) -->
+      <!-- Results Container (SSR default = Page 1, By Date Reported) -->
       <div id="breach-results" class="results-root">
         {
           [...monthGroups.entries()].map(([ym, items]) => (
@@ -266,35 +285,63 @@ for (const b of breaches) {
           ))
         }
       </div>
+
+      <!-- Pagination Controls -->
+      <nav id="pagination-bar" class="pagination-bar" aria-label="Incident pages">
+        <button type="button" class="page-btn page-nav" data-page="prev" disabled>
+          ← Prev
+        </button>
+        <div class="page-numbers">
+          {
+            Array.from({ length: initialTotalPages }, (_, i) => i + 1).map((p) => (
+              <button
+                type="button"
+                class:list={['page-btn page-num mono', { active: p === 1 }]}
+                data-page={String(p)}
+                aria-current={p === 1 ? 'page' : undefined}
+              >
+                {p}
+              </button>
+            ))
+          }
+        </div>
+        <button type="button" class="page-btn page-nav" data-page="next" disabled={initialTotalPages <= 1}>
+          Next →
+        </button>
+      </nav>
     </div>
   </section>
 
-  <!-- Embedded verified dataset for instant client-side search, tab grouping, filtering & sorting -->
+  <!-- Embedded verified dataset for instant client-side search, tab grouping, filtering, sorting & pagination -->
   <script id="breaches-data" type="application/json" data-base={BASE_PATH} set:html={JSON.stringify(breaches)} />
 </BaseLayout>
 
 <style>
   .explorer-section {
-    padding: 2rem 0 1rem;
+    padding: 1.85rem 0 1rem;
+    scroll-margin-top: 76px;
   }
 
   .toolbar {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 1.5rem;
+    gap: 0.95rem;
+    margin-bottom: 1.4rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
   }
 
   .search-row {
     display: flex;
-    gap: 0.75rem;
+    gap: 0.7rem;
     align-items: center;
     flex-wrap: wrap;
   }
 
   .search-input-wrap {
     position: relative;
-    flex: 1 1 320px;
+    flex: 1 1 300px;
     display: flex;
     align-items: center;
   }
@@ -308,15 +355,18 @@ for (const b of breaches) {
 
   .search-input {
     width: 100%;
-    padding: 0.7rem 2.4rem 0.7rem 2.6rem;
+    min-height: 44px;
+    padding: 0.65rem 2.35rem 0.65rem 2.55rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
-    font-size: 0.94rem;
+    font-size: 0.95rem;
     outline: none;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    -webkit-appearance: none;
+    appearance: none;
   }
 
   .search-input:focus {
@@ -337,21 +387,30 @@ for (const b of breaches) {
     pointer-events: none;
   }
 
+  .select-group {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+  }
+
   .sort-wrap {
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.42rem;
   }
 
   .sort-label {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-muted);
+    white-space: nowrap;
   }
 
   .sort-select {
-    padding: 0.66rem 0.8rem;
+    min-height: 44px;
+    padding: 0.55rem 0.75rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-strong);
     background: var(--bg);
@@ -368,13 +427,15 @@ for (const b of breaches) {
     justify-content: space-between;
     gap: 0.85rem;
     flex-wrap: wrap;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .tab-bar {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 0.35rem;
-    padding: 0.28rem;
+    gap: 0.32rem;
+    padding: 0.26rem;
     border-radius: var(--radius-sm);
     background: var(--bg-subtle);
     border: 1px solid var(--border);
@@ -383,9 +444,11 @@ for (const b of breaches) {
   .tab-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
-    padding: 0.48rem 0.85rem;
-    border-radius: 5px;
+    justify-content: center;
+    gap: 0.38rem;
+    min-height: 38px;
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
     border: 1px solid transparent;
     background: transparent;
     color: var(--text-secondary);
@@ -407,6 +470,10 @@ for (const b of breaches) {
     box-shadow: var(--shadow-sm);
   }
 
+  .tab-text-short {
+    display: none;
+  }
+
   .filter-chips {
     display: flex;
     flex-wrap: wrap;
@@ -414,7 +481,8 @@ for (const b of breaches) {
   }
 
   .chip-btn {
-    padding: 0.38rem 0.72rem;
+    min-height: 36px;
+    padding: 0.38rem 0.76rem;
     border-radius: 999px;
     border: 1px solid var(--border);
     background: var(--bg);
@@ -422,6 +490,7 @@ for (const b of breaches) {
     font-family: var(--font-mono);
     font-size: 0.76rem;
     font-weight: 500;
+    white-space: nowrap;
     cursor: pointer;
     transition: all 0.15s ease;
   }
@@ -442,11 +511,11 @@ for (const b of breaches) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.65rem;
     flex-wrap: wrap;
     padding-top: 0.75rem;
     border-top: 1px solid var(--border);
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     color: var(--text-muted);
   }
 
@@ -454,50 +523,78 @@ for (const b of breaches) {
     color: var(--text);
   }
 
-  /* Group overview pills / breakdown bars */
+  /* Group overview pills / interactive breakdown bars */
   .group-overview {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.4rem;
   }
 
   :global(.overview-panel) {
     background: var(--bg-elevated);
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
-    padding: 1.15rem 1.25rem;
+    padding: 1.1rem 1.2rem;
     box-shadow: var(--shadow-sm);
   }
 
+  :global(.overview-head) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+
   :global(.overview-title) {
-    margin: 0 0 0.8rem;
+    margin: 0;
     font-family: var(--font-mono);
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--text-muted);
   }
 
+  :global(.overview-reset) {
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
   :global(.overview-bars) {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 0.65rem;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.55rem;
   }
 
   :global(.overview-item) {
+    width: 100%;
+    text-align: left;
     display: flex;
     flex-direction: column;
-    gap: 0.32rem;
+    gap: 0.3rem;
     padding: 0.62rem 0.78rem;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border);
     background: var(--bg-subtle);
     color: var(--text);
-    text-decoration: none;
-    transition: border-color 0.15s ease;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
   }
 
   :global(.overview-item:hover) {
+    border-color: var(--accent-border);
+  }
+
+  :global(.overview-item.active) {
     border-color: var(--accent);
-    text-decoration: none;
+    background: var(--accent-bg);
   }
 
   :global(.overview-item-top) {
@@ -505,7 +602,7 @@ for (const b of breaches) {
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     font-weight: 600;
   }
 
@@ -526,13 +623,13 @@ for (const b of breaches) {
   .results-root {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 1.75rem;
   }
 
   :global(.group-section) {
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.85rem;
     scroll-margin-top: 84px;
   }
 
@@ -541,13 +638,13 @@ for (const b of breaches) {
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
-    padding-bottom: 0.5rem;
+    padding-bottom: 0.45rem;
     border-bottom: 2px solid var(--border);
   }
 
   :global(.group-title) {
     margin: 0;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     font-weight: 700;
     letter-spacing: -0.015em;
   }
@@ -555,12 +652,12 @@ for (const b of breaches) {
   :global(.cards-grid) {
     display: flex;
     flex-direction: column;
-    gap: 0.95rem;
+    gap: 0.9rem;
   }
 
   :global(.empty-state) {
     text-align: center;
-    padding: 3rem 1.5rem;
+    padding: 2.75rem 1.25rem;
     background: var(--bg-elevated);
     border: 1px dashed var(--border-strong);
     border-radius: var(--radius-md);
@@ -571,6 +668,230 @@ for (const b of breaches) {
     margin: 0 0 0.4rem;
     color: var(--text);
   }
+
+  /* Pagination Bar */
+  .pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    padding: 0.9rem 1.05rem;
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pagination-bar[hidden] {
+    display: none;
+  }
+
+  :global(.page-numbers) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+
+  :global(.page-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    min-width: 42px;
+    padding: 0.45rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  :global(.page-btn:hover:not(:disabled)) {
+    border-color: var(--accent-border);
+    color: var(--text);
+  }
+
+  :global(.page-btn.active) {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  [data-theme='dark'] :global(.page-btn.active) {
+    color: #06201d;
+  }
+
+  :global(.page-btn:disabled) {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  :global(.page-ellipsis) {
+    padding: 0 0.35rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+  }
+
+  :global(.page-mobile-indicator) {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  /* iPhone / Mobile tuning */
+  @media (max-width: 640px) {
+    .explorer-section {
+      padding: 1.25rem 0 0.75rem;
+      scroll-margin-top: 112px;
+    }
+
+    .toolbar {
+      gap: 0.78rem;
+      margin-bottom: 1.15rem;
+    }
+
+    /* Critical for iOS Safari: 16px prevents automatic input zoom on tap */
+    .search-input {
+      font-size: 16px;
+      padding: 0.65rem 0.9rem 0.65rem 2.5rem;
+    }
+
+    .search-kbd {
+      display: none;
+    }
+
+    .select-group {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .sort-wrap {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
+      min-width: 0;
+    }
+
+    .sort-select {
+      font-size: 16px;
+      width: 100%;
+      min-width: 0;
+      height: 44px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .controls-row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.65rem;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .tab-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.25rem;
+    }
+
+    .tab-btn {
+      min-height: 42px;
+      padding: 0.4rem 0.35rem;
+      font-size: 0.82rem;
+    }
+
+    .tab-text-full {
+      display: none;
+    }
+
+    .tab-text-short {
+      display: inline;
+    }
+
+    /* Single-row swipeable quick filters strictly constrained to container width */
+    .filter-chips {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding-bottom: 0.15rem;
+    }
+
+    .filter-chips::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip-btn {
+      min-height: 38px;
+      flex: 0 0 auto;
+    }
+
+    .status-bar {
+      font-size: 0.74rem;
+      padding-top: 0.65rem;
+    }
+
+    :global(.overview-bars) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    :global(.overview-item) {
+      padding: 0.55rem 0.65rem;
+    }
+
+    :global(.overview-item-top) {
+      font-size: 0.76rem;
+    }
+
+    :global(.group-title) {
+      font-size: 1.02rem;
+    }
+
+    .pagination-bar {
+      padding: 0.72rem 0.78rem;
+      margin-top: 1.4rem;
+    }
+
+    :global(.page-btn) {
+      min-height: 44px;
+      min-width: 40px;
+      padding: 0.45rem 0.72rem;
+      font-size: 0.84rem;
+    }
+
+    :global(.page-nav) {
+      min-width: 84px;
+    }
+  }
+
+  @media (max-width: 410px) {
+    :global(.page-numbers) {
+      display: none;
+    }
+    :global(.page-mobile-indicator) {
+      display: inline-block;
+    }
+  }
 </style>
 
 <script is:inline>
@@ -580,19 +901,25 @@ for (const b of breaches) {
     const allBreaches = JSON.parse(rawEl.textContent || '[]');
     const basePath = rawEl.dataset.base || '/';
 
+    const explorerEl = document.getElementById('explorer');
     const searchInput = document.getElementById('breach-search');
     const sortSelect = document.getElementById('breach-sort');
+    const pageSizeSelect = document.getElementById('page-size');
     const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
     const filterButtons = Array.from(document.querySelectorAll('.chip-btn'));
     const resultsEl = document.getElementById('breach-results');
     const overviewEl = document.getElementById('group-overview');
     const statusEl = document.getElementById('result-status');
+    const paginationEl = document.getElementById('pagination-bar');
 
     let state = {
       query: '',
       tab: 'date', // 'date' | 'sector' | 'datatype'
       filter: 'all', // 'all' | 'nric' | 'fined' | 'vendor'
+      subFilter: null, // selected sector or data category when clicking overview bar
       sort: 'reported_desc',
+      pageSize: 10, // number | 'all'
+      page: 1,
     };
 
     function escapeHtml(str) {
@@ -602,10 +929,6 @@ for (const b of breaches) {
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-    }
-
-    function slugify(str) {
-      return 'grp-' + String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
     }
 
     function formatDate(iso) {
@@ -636,9 +959,9 @@ for (const b of breaches) {
 
     function getNricBadge(val) {
       if (val === 'yes') return { text: 'NRIC / FIN Exposed', tone: 'danger' };
-      if (val === 'encrypted') return { text: 'NRIC Exposed (Encrypted)', tone: 'warn' };
+      if (val === 'encrypted') return { text: 'NRIC (Encrypted)', tone: 'warn' };
       if (val === 'no') return { text: 'No NRIC Exposed', tone: 'safe' };
-      return { text: 'NRIC Exposure Unknown', tone: 'neutral' };
+      return { text: 'NRIC Unknown', tone: 'neutral' };
     }
 
     function getTierLabel(type) {
@@ -656,9 +979,10 @@ for (const b of breaches) {
             ? 'badge-warn'
             : '';
 
-      const fineHtml = b.regulator_action && b.regulator_action.fine_sgd
-        ? `<span class="badge badge-danger badge-mono">Fined ${escapeHtml(formatCurrency(b.regulator_action.fine_sgd))}</span>`
-        : '';
+      const fineHtml =
+        b.regulator_action && b.regulator_action.fine_sgd
+          ? `<span class="badge badge-danger badge-mono">Fined ${escapeHtml(formatCurrency(b.regulator_action.fine_sgd))}</span>`
+          : '';
 
       const vendorHtml = b.vendor_involved
         ? `<span class="breach-vendor">Via third-party: ${escapeHtml(b.vendor_involved)}</span>`
@@ -725,7 +1049,7 @@ for (const b of breaches) {
       `;
     }
 
-    function applyFiltersAndSort() {
+    function getBaseFilteredList() {
       const q = state.query.trim().toLowerCase();
 
       let list = allBreaches.filter((b) => {
@@ -775,115 +1099,206 @@ for (const b of breaches) {
       return list;
     }
 
-    function render() {
-      const filtered = applyFiltersAndSort();
+    function buildPageRange(current, total) {
+      if (total <= 7) {
+        return Array.from({ length: total }, (_, i) => i + 1);
+      }
+      const pages = [1];
+      if (current > 3) pages.push('…');
+      const start = Math.max(2, current - 1);
+      const end = Math.min(total - 1, current + 1);
+      for (let p = start; p <= end; p++) pages.push(p);
+      if (current < total - 2) pages.push('…');
+      pages.push(total);
+      return pages;
+    }
 
-      if (statusEl) {
-        statusEl.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${allBreaches.length}</strong> verified incidents`;
+    function renderPagination(totalItems, totalPages) {
+      if (!paginationEl) return;
+      if (totalItems === 0 || totalPages <= 1) {
+        paginationEl.hidden = true;
+        return;
       }
 
-      if (filtered.length === 0) {
-        if (overviewEl) {
-          overviewEl.hidden = true;
-          overviewEl.innerHTML = '';
+      paginationEl.hidden = false;
+      const pages = buildPageRange(state.page, totalPages);
+
+      const numbersHtml = pages
+        .map((p) => {
+          if (p === '…') {
+            return `<span class="page-ellipsis" aria-hidden="true">…</span>`;
+          }
+          const isCurrent = p === state.page;
+          return `<button type="button" class="page-btn page-num mono${isCurrent ? ' active' : ''}" data-page="${p}"${isCurrent ? ' aria-current="page"' : ''}>${p}</button>`;
+        })
+        .join('');
+
+      paginationEl.innerHTML = `
+        <button type="button" class="page-btn page-nav" data-page="prev"${state.page <= 1 ? ' disabled' : ''}>
+          ← Prev
+        </button>
+        <div class="page-numbers">${numbersHtml}</div>
+        <span class="page-mobile-indicator">Page ${state.page} / ${totalPages}</span>
+        <button type="button" class="page-btn page-nav" data-page="next"${state.page >= totalPages ? ' disabled' : ''}>
+          Next →
+        </button>
+      `;
+    }
+
+    function render(shouldScroll = false) {
+      const baseFiltered = getBaseFilteredList();
+
+      // Render interactive overview bar for Sector / Data Type tabs
+      if (state.tab === 'sector' && baseFiltered.length > 0) {
+        const counts = new Map();
+        for (const b of baseFiltered) {
+          counts.set(b.sector, (counts.get(b.sector) || 0) + 1);
         }
+        const entries = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        const maxCount = Math.max(...entries.map(([, c]) => c), 1);
+
+        if (state.subFilter && !counts.has(state.subFilter)) {
+          state.subFilter = null;
+        }
+
+        if (overviewEl) {
+          overviewEl.hidden = false;
+          overviewEl.innerHTML = `
+            <div class="overview-panel">
+              <div class="overview-head">
+                <div class="overview-title">Filter by Organization Sector</div>
+                ${state.subFilter ? `<button type="button" class="overview-reset" data-reset-sub>Show all sectors ✕</button>` : ''}
+              </div>
+              <div class="overview-bars">
+                ${entries
+                  .map(([sector, count]) => {
+                    const pct = Math.round((count / maxCount) * 100);
+                    const active = state.subFilter === sector;
+                    return `
+                      <button type="button" class="overview-item${active ? ' active' : ''}" data-subfilter="${escapeHtml(sector)}" aria-pressed="${active}">
+                        <div class="overview-item-top">
+                          <span>${escapeHtml(sector)}</span>
+                          <span class="mono" style="color: var(--accent); font-size: 0.78rem;">${count}</span>
+                        </div>
+                        <div class="overview-track"><div class="overview-fill" style="width: ${pct}%"></div></div>
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        }
+      } else if (state.tab === 'datatype' && baseFiltered.length > 0) {
+        const counts = new Map();
+        for (const b of baseFiltered) {
+          for (const cat of b.data_categories || []) {
+            counts.set(cat, (counts.get(cat) || 0) + 1);
+          }
+        }
+        const entries = [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        const maxCount = Math.max(...entries.map(([, c]) => c), 1);
+
+        if (state.subFilter && !counts.has(state.subFilter)) {
+          state.subFilter = null;
+        }
+
+        if (overviewEl) {
+          overviewEl.hidden = false;
+          overviewEl.innerHTML = `
+            <div class="overview-panel">
+              <div class="overview-head">
+                <div class="overview-title">Filter by Type of Data Exposed</div>
+                ${state.subFilter ? `<button type="button" class="overview-reset" data-reset-sub>Show all data types ✕</button>` : ''}
+              </div>
+              <div class="overview-bars">
+                ${entries
+                  .map(([cat, count]) => {
+                    const pct = Math.round((count / maxCount) * 100);
+                    const active = state.subFilter === cat;
+                    return `
+                      <button type="button" class="overview-item${active ? ' active' : ''}" data-subfilter="${escapeHtml(cat)}" aria-pressed="${active}">
+                        <div class="overview-item-top">
+                          <span>${escapeHtml(cat)}</span>
+                          <span class="mono" style="color: var(--accent); font-size: 0.78rem;">${count}</span>
+                        </div>
+                        <div class="overview-track"><div class="overview-fill" style="width: ${pct}%"></div></div>
+                      </button>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        }
+      } else if (overviewEl) {
+        overviewEl.hidden = true;
+        overviewEl.innerHTML = '';
+      }
+
+      // Apply optional Sector / Data Type sub-filter
+      const filtered = baseFiltered.filter((b) => {
+        if (!state.subFilter) return true;
+        if (state.tab === 'sector') return b.sector === state.subFilter;
+        if (state.tab === 'datatype') return (b.data_categories || []).includes(state.subFilter);
+        return true;
+      });
+
+      const totalItems = filtered.length;
+      const effectiveSize = state.pageSize === 'all' ? Math.max(totalItems, 1) : Number(state.pageSize);
+      const totalPages = Math.max(1, Math.ceil(totalItems / effectiveSize));
+      if (state.page > totalPages) state.page = totalPages;
+      if (state.page < 1) state.page = 1;
+
+      const startIdx = (state.page - 1) * effectiveSize;
+      const endIdx = Math.min(startIdx + effectiveSize, totalItems);
+      const pageItems = filtered.slice(startIdx, endIdx);
+
+      if (statusEl) {
+        if (totalItems === 0) {
+          statusEl.innerHTML = `Showing <strong>0</strong> of <strong>${allBreaches.length}</strong> incidents`;
+        } else if (totalPages === 1) {
+          statusEl.innerHTML = `Showing <strong>${totalItems}</strong> of <strong>${allBreaches.length}</strong> incidents`;
+        } else {
+          statusEl.innerHTML = `Showing <strong>${startIdx + 1}–${endIdx}</strong> of <strong>${totalItems}</strong> incidents · Page <strong>${state.page}</strong> of <strong>${totalPages}</strong>`;
+        }
+      }
+
+      if (totalItems === 0) {
         if (resultsEl) {
           resultsEl.innerHTML = `
             <div class="empty-state">
               <h3>No matching incidents found</h3>
-              <p>Try clearing your search term or switching the active filter pill.</p>
+              <p>Try clearing your search term or switching the active filter.</p>
             </div>
           `;
         }
+        renderPagination(0, 1);
         return;
       }
 
+      // Group the current page's items cleanly according to active tab
       const groups = new Map();
-
       if (state.tab === 'date') {
-        for (const b of filtered) {
-          const ym = b.reported_date.slice(0, 7);
-          const label = formatMonthYear(ym);
+        for (const b of pageItems) {
+          const label = formatMonthYear(b.reported_date.slice(0, 7));
           if (!groups.has(label)) groups.set(label, []);
           groups.get(label).push(b);
         }
-        if (overviewEl) {
-          overviewEl.hidden = true;
-          overviewEl.innerHTML = '';
-        }
       } else if (state.tab === 'sector') {
-        for (const b of filtered) {
+        for (const b of pageItems) {
           if (!groups.has(b.sector)) groups.set(b.sector, []);
           groups.get(b.sector).push(b);
         }
-        const sortedEntries = [...groups.entries()].sort(
-          (a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])
-        );
-        groups.clear();
-        for (const [k, v] of sortedEntries) groups.set(k, v);
-
-        const maxCount = Math.max(...sortedEntries.map(([, v]) => v.length), 1);
-        if (overviewEl) {
-          overviewEl.hidden = false;
-          overviewEl.innerHTML = `
-            <div class="overview-panel">
-              <div class="overview-title">Incidents by Organization Sector — click to jump</div>
-              <div class="overview-bars">
-                ${sortedEntries
-                  .map(([sector, items]) => {
-                    const pct = Math.round((items.length / maxCount) * 100);
-                    return `
-                      <a href="#${slugify(sector)}" class="overview-item">
-                        <div class="overview-item-top">
-                          <span>${escapeHtml(sector)}</span>
-                          <span class="mono" style="color: var(--accent); font-size: 0.78rem;">${items.length}</span>
-                        </div>
-                        <div class="overview-track"><div class="overview-fill" style="width: ${pct}%"></div></div>
-                      </a>
-                    `;
-                  })
-                  .join('')}
-              </div>
-            </div>
-          `;
-        }
       } else if (state.tab === 'datatype') {
-        for (const b of filtered) {
-          for (const cat of b.data_categories || []) {
-            if (!groups.has(cat)) groups.set(cat, []);
-            groups.get(cat).push(b);
+        if (state.subFilter) {
+          groups.set(state.subFilter, pageItems);
+        } else {
+          for (const b of pageItems) {
+            const primaryCat = (b.data_categories && b.data_categories[0]) || 'Other';
+            if (!groups.has(primaryCat)) groups.set(primaryCat, []);
+            groups.get(primaryCat).push(b);
           }
-        }
-        const sortedEntries = [...groups.entries()].sort(
-          (a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])
-        );
-        groups.clear();
-        for (const [k, v] of sortedEntries) groups.set(k, v);
-
-        const maxCount = Math.max(...sortedEntries.map(([, v]) => v.length), 1);
-        if (overviewEl) {
-          overviewEl.hidden = false;
-          overviewEl.innerHTML = `
-            <div class="overview-panel">
-              <div class="overview-title">Incidents by Type of Data Exposed (incidents may span multiple categories)</div>
-              <div class="overview-bars">
-                ${sortedEntries
-                  .map(([cat, items]) => {
-                    const pct = Math.round((items.length / maxCount) * 100);
-                    return `
-                      <a href="#${slugify(cat)}" class="overview-item">
-                        <div class="overview-item-top">
-                          <span>${escapeHtml(cat)}</span>
-                          <span class="mono" style="color: var(--accent); font-size: 0.78rem;">${items.length}</span>
-                        </div>
-                        <div class="overview-track"><div class="overview-fill" style="width: ${pct}%"></div></div>
-                      </a>
-                    `;
-                  })
-                  .join('')}
-              </div>
-            </div>
-          `;
         }
       }
 
@@ -891,7 +1306,7 @@ for (const b of breaches) {
         resultsEl.innerHTML = [...groups.entries()]
           .map(
             ([label, items]) => `
-            <section class="group-section" id="${slugify(label)}">
+            <section class="group-section">
               <div class="group-header">
                 <h2 class="group-title">${escapeHtml(label)}</h2>
                 <span class="badge badge-mono">${items.length} ${items.length === 1 ? 'incident' : 'incidents'}</span>
@@ -904,43 +1319,98 @@ for (const b of breaches) {
           )
           .join('');
       }
+
+      renderPagination(totalItems, totalPages);
+
+      if (shouldScroll && explorerEl) {
+        explorerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
 
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         state.query = e.target.value || '';
-        render();
+        state.page = 1;
+        render(false);
       });
     }
 
     if (sortSelect) {
       sortSelect.addEventListener('change', (e) => {
         state.sort = e.target.value;
-        render();
+        state.page = 1;
+        render(false);
+      });
+    }
+
+    if (pageSizeSelect) {
+      pageSizeSelect.addEventListener('change', (e) => {
+        const val = e.target.value;
+        state.pageSize = val === 'all' ? 'all' : Number(val);
+        state.page = 1;
+        render(false);
       });
     }
 
     tabButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.tab = btn.dataset.tab || 'date';
+        state.subFilter = null;
+        state.page = 1;
         tabButtons.forEach((b) => {
           const isAct = b === btn;
           b.classList.toggle('active', isAct);
           b.setAttribute('aria-selected', String(isAct));
         });
-        render();
+        render(false);
       });
     });
 
     filterButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.filter = btn.dataset.filter || 'all';
+        state.page = 1;
         filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
-        render();
+        render(false);
       });
     });
 
-    // Keyboard shortcut "/" to focus search
+    if (overviewEl) {
+      overviewEl.addEventListener('click', (e) => {
+        const resetBtn = e.target.closest('[data-reset-sub]');
+        if (resetBtn) {
+          state.subFilter = null;
+          state.page = 1;
+          render(false);
+          return;
+        }
+        const itemBtn = e.target.closest('[data-subfilter]');
+        if (itemBtn) {
+          const val = itemBtn.dataset.subfilter;
+          state.subFilter = state.subFilter === val ? null : val;
+          state.page = 1;
+          render(false);
+        }
+      });
+    }
+
+    if (paginationEl) {
+      paginationEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-page]');
+        if (!btn || btn.disabled) return;
+        const target = btn.dataset.page;
+        if (target === 'prev') {
+          state.page = Math.max(1, state.page - 1);
+        } else if (target === 'next') {
+          state.page = state.page + 1;
+        } else {
+          state.page = Number(target) || 1;
+        }
+        render(true);
+      });
+    }
+
+    // Keyboard shortcut "/" to focus search on desktop
     document.addEventListener('keydown', (e) => {
       if (
         e.key === '/' &&

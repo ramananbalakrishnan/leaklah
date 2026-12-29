@@ -23,12 +23,14 @@ const fullTitle = title === 'leaklah.sg' ? 'leaklah.sg — Singapore Data Breach
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#080c14" />
+    <meta id="meta-theme-color" name="theme-color" content="#080c14" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,6 +45,8 @@ const fullTitle = title === 'leaklah.sg' ? 'leaklah.sg — Singapore Data Breach
           const saved = localStorage.getItem('leaklah-theme');
           const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
           document.documentElement.setAttribute('data-theme', theme);
+          const meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#080c14' : '#f4f6f9');
         } catch (_) {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
