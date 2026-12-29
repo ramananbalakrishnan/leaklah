@@ -1,0 +1,215 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/breaches';
+
+const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://leaklah.sg').replace(/\/$/, '');
+const homeUrl = new URL(withBase('/'), `${siteOrigin}/`).toString();
+const pageUrl = new URL(withBase('/privacy/'), `${siteOrigin}/`).toString();
+const lastUpdated = '29 December 2026';
+
+const privacyJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Privacy Policy — leaklah.sg',
+    description:
+      'Privacy Policy for leaklah.sg detailing our zero-account static architecture, local browser storage, Google Analytics usage, and third-party infrastructure.',
+    url: pageUrl,
+    inLanguage: 'en-SG',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Breach Explorer', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Privacy Policy', item: pageUrl },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="Privacy Policy for leaklah.sg — how this static public-interest site handles analytics, local browser storage, and third-party services."
+  currentPath="/privacy/"
+  jsonLd={privacyJsonLd}
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Privacy Policy · Effective {lastUpdated}
+      </div>
+      <h1 class="hero-title">Privacy Policy</h1>
+      <p class="hero-subtitle">
+        <code>leaklah.sg</code> is a static, open-source public education site. We do not require accounts, collect
+        personal information, or store your searches on any server.
+      </p>
+    </div>
+  </section>
+
+  <section class="policy-section">
+    <div class="container policy-stack">
+      <div class="panel">
+        <h2>1. Information We Do Not Collect</h2>
+        <p>
+          <code>leaklah.sg</code> does not offer user accounts, logins, comments, newsletters, or personal breach-lookup
+          forms. You never need to submit your name, email address, phone number, NRIC/FIN, or password to use this
+          site.
+        </p>
+        <p style="margin-bottom: 0;">
+          All search, filtering, sorting, and pagination in the Breach Explorer run entirely inside your browser on
+          static page data—we do not receive or log your filter queries.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>2. Local Browser Storage</h2>
+        <p>
+          To improve usability, the site stores two small preferences locally in your browser via
+          <code>localStorage</code>:
+        </p>
+        <ul class="policy-list">
+          <li>
+            <code>leaklah-theme</code> — remembers your Light or Dark display theme preference.
+          </li>
+          <li>
+            <code>leaklah-hygiene-checklist-v1</code> — saves your optional tick boxes on the
+            <a href={withBase('/tips/')}>Protect Yourself</a> security checklist.
+          </li>
+        </ul>
+        <p style="margin-bottom: 0;">
+          This data stays exclusively on your device, is never transmitted to our servers, and can be cleared at any
+          time via your browser settings or the checklist's Reset button.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>3. Analytics (Google Analytics 4)</h2>
+        <p>
+          We use <strong>Google Analytics 4</strong> (<code>gtag.js</code>) to understand aggregate website traffic—such
+          as which pages are viewed, general referral sources, and broad device or regional trends—so we can improve
+          site readability and coverage.
+        </p>
+        <p style="margin-bottom: 0;">
+          Google Analytics may set first-party cookies or collect technical browser telemetry in accordance with
+          <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">
+            Google's Privacy Policy ↗
+          </a>. You can block or opt out of Google Analytics at any time using your browser's privacy controls, an
+          ad/tracker blocker, or the
+          <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
+            Google Analytics Opt-out Browser Add-on ↗
+          </a>.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>4. Hosting, DNS &amp; Third-Party Infrastructure</h2>
+        <p>
+          <code>leaklah.sg</code> is delivered using third-party web infrastructure that may process standard technical
+          request metadata (such as your IP address, browser user agent, and requested URL) to serve content reliably
+          and protect against abuse:
+        </p>
+        <ul class="policy-list">
+          <li>
+            <strong>GitHub Pages</strong> — static website hosting
+            (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement ↗</a>).
+          </li>
+          <li>
+            <strong>Cloudflare</strong> — DNS, TLS encryption, and edge delivery
+            (<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare Privacy Policy ↗</a>).
+          </li>
+          <li>
+            <strong>Google Fonts</strong> — web typography (<code>Inter</code> and <code>JetBrains Mono</code>) loaded
+            from Google's CDN.
+          </li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>5. Public Breach Records &amp; External Links</h2>
+        <p>
+          <code>leaklah.sg</code> documents publicly reported organizational cybersecurity incidents and published PDPC
+          enforcement decisions using authoritative public sources only. We <strong>never</strong> host, index, or
+          publish leaked personal data, credentials, or raw breach dumps.
+        </p>
+        <p style="margin-bottom: 0;">
+          Incident pages link out to external websites (such as newsrooms, regulators, and official organization
+          notices). Once you leave <code>leaklah.sg</code>, those external sites are governed by their own privacy
+          policies.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>6. Changes &amp; Contact</h2>
+        <p>
+          We may update this Privacy Policy if the site's technical stack or analytics setup changes. The effective date
+          at the top of this page reflects the most recent revision, and the full change history is publicly auditable
+          in our GitHub repository.
+        </p>
+        <p style="margin-bottom: 0;">
+          If you have any privacy questions, data-correction requests, or concerns, please open an issue on
+          <a href="https://github.com/ramananbalakrishnan/leaklah/issues" target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .policy-section {
+    padding: 2rem 0 1rem;
+  }
+
+  .policy-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .policy-stack h2 {
+    margin: 0 0 0.7rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .policy-stack p {
+    margin: 0 0 0.85rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .policy-stack code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.1rem 0.36rem;
+    border-radius: 4px;
+    background: var(--bg-code);
+    color: var(--text);
+  }
+
+  .policy-list {
+    margin: 0 0 0.85rem;
+    padding-left: 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.65;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .policy-stack a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .policy-stack a:hover {
+    color: var(--text);
+  }
+</style>

@@ -32,6 +32,7 @@ Summary stats: ${stats.totalIncidents} incidents, ${formatNumberCompact(stats.to
 - [Breach Explorer](${toUrl('/')}): Searchable, filterable directory of confirmed Singapore data breaches by date reported, sector, data type, NRIC exposure, PDPC fines, and third-party vendor.
 - [Protect Yourself](${toUrl('/tips/')}): Singapore-specific post-breach defense guide (ScamShield, 1799, Bank Money Lock, SMS Sender ID Registry, CBS/MLCB self-exclusion, Singpass).
 - [About & Sources](${toUrl('/about/')}): Three-tier authoritative source policy, open data schema, and contribution guidelines.
+- [Privacy Policy](${toUrl('/privacy/')}): Static zero-account privacy posture, local browser storage, and analytics details.
 - [RSS Feed](${toUrl('/rss.xml')}): Machine-readable feed of newly reported Singapore data breaches.
 - [XML Sitemap](${toUrl('/sitemap.xml')}): Full URL index with last-verified dates.
 

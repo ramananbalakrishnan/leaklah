@@ -18,6 +18,7 @@ export const GET: APIRoute = ({ site }) => {
     { loc: toUrl('/'), lastmod: metadata.last_updated, changefreq: 'daily', priority: '1.0' },
     { loc: toUrl('/tips/'), lastmod: metadata.last_updated, changefreq: 'monthly', priority: '0.8' },
     { loc: toUrl('/about/'), lastmod: metadata.last_updated, changefreq: 'monthly', priority: '0.6' },
+    { loc: toUrl('/privacy/'), lastmod: metadata.last_updated, changefreq: 'yearly', priority: '0.3' },
   ];
 
   const breachPages = breaches.map((breach) => ({
