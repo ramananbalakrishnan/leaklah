@@ -1,11 +1,230 @@
 {
   "metadata": {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "last_updated": "2026-12-29",
     "coverage_start": "2026-01-01",
     "notes": "Confirmed data breaches and PDPC enforcement publications reported in Singapore from January 2026 onwards. Every entry is verified against at least one authoritative source (primary breached organization, Singapore government/regulator, or established news outlet)."
   },
   "breaches": [
+    {
+      "id": "2026-12-singapore-pools",
+      "organization": "Singapore Pools",
+      "aliases": ["Singapore Pools (Private) Limited"],
+      "vendor_involved": null,
+      "sector": "Other",
+      "breach_date": {
+        "start": "2026-12-26",
+        "end": "2026-12-26",
+        "display": "26 Dec 2026 (detected)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-26",
+      "reported_date": "2026-12-29",
+      "data_categories": ["Personal / Identity", "Contact Info"],
+      "data_fields_exposed": [
+        "Full Name",
+        "Identification Number (NRIC / FIN)",
+        "Residential Address",
+        "Date of Birth",
+        "Nationality",
+        "Supporting Identity Verification Documents (~500 documents)"
+      ],
+      "data_confirmed_unaffected": [
+        "Betting accounts and login passwords",
+        "Account balances and financial or betting transactions",
+        "Customers who registered or verified their accounts via Singpass"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 494000,
+        "display": "~494,000 customers",
+        "unit": "customers",
+        "is_estimate": true
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Singapore Pools announced on 29 December 2026 that unauthorized access detected on 26 December 2026 compromised its Customer Onboarding Module, exposing the personal data of approximately 494,000 customers who completed identity verification at branches or via online video calls. Exposed details include names, ID numbers, residential addresses, dates of birth, nationalities, and about 500 supporting documents, while Singpass-verified users, betting accounts, passwords, and account balances remained unaffected.",
+      "regulator_action": {
+        "regulator": "PDPC / CSA",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Singapore Pools contained the unauthorized access on the night of 26 December 2026, suspended the affected Customer Onboarding Module, notified relevant authorities, and began notifying affected customers."
+      },
+      "recommended_actions": [
+        "Be on high alert for scam calls, SMSes, or emails impersonating Singapore Pools, banks, or government agencies citing your NRIC, address, or date of birth.",
+        "Consider activating Credit Bureau Singapore (CBS) / MLCB self-exclusion and Bank Money Lock if your NRIC and supporting ID documents may have been exposed.",
+        "Install and update ScamShield and never share OTPs, Singpass approvals, or passwords over unsolicited calls or links."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "About 494,000 Singapore Pools users' data compromised in cybersecurity incident",
+          "url": "https://www.channelnewsasia.com/singapore/singapore-pools-cybersecurity-data-leak-6741356",
+          "published_date": "2026-12-29"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Almost 500,000 Singapore Pools customers affected by data breach",
+          "url": "https://www.straitstimes.com/singapore/singapore-pools-becomes-latest-victim-of-data-breach-almost-500k-customers-data-compromised",
+          "published_date": "2026-12-29"
+        },
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "Singapore Pools, Endowus among others hit by cyber attacks this week",
+          "url": "https://www.businesstimes.com.sg/singapore/singapore-pools-latest-victim-data-breach-almost-500000-customers-data-compromised",
+          "published_date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-action-for-aids-singapore",
+      "organization": "Action for AIDS (AfA) Singapore",
+      "aliases": ["AfA Singapore", "Action for AIDS"],
+      "vendor_involved": null,
+      "sector": "Non-Profit & Community",
+      "breach_date": {
+        "start": null,
+        "end": "2026-12-27",
+        "display": "Up to 27 Dec 2026 (alleged)",
+        "precision": "unknown"
+      },
+      "discovered_date": "2026-12-28",
+      "reported_date": "2026-12-29",
+      "data_categories": ["Contact Info", "Health / Medical", "Personal / Identity"],
+      "data_fields_exposed": [
+        "Email Address (alleged)",
+        "Phone Number (alleged)",
+        "HIV Test Results (alleged)",
+        "Sexual History (alleged)",
+        "Gender & Age Range (alleged)"
+      ],
+      "data_confirmed_unaffected": [
+        "Claims regarding the database contents and authenticity remain under forensic investigation"
+      ],
+      "nric_exposed": "unknown",
+      "records_affected": {
+        "count": null,
+        "display": "Under investigation (~16,853 claimed)",
+        "unit": "booking records",
+        "is_estimate": true
+      },
+      "breach_vector": "Ransomware / Extortion",
+      "summary": "Action for AIDS (AfA) Singapore disclosed on 29 December 2026 that it received an anonymous ransom email on 28 December claiming data had been extracted from its Anonymous Testing Service (ATS) and Mobile Testing Service (MTS) registration systems. A dark web forum post offered an alleged database of 16,853 booking records (spanning July 2024 to December 2026) containing contact details, test results, and sexual history; AfA has engaged its IT vendor and reported the incident to SPF, MOH, and the Communicable Diseases Agency.",
+      "regulator_action": {
+        "regulator": "SPF / MOH / CDA",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "AfA reported the ransom demand and alleged data breach to the Singapore Police Force, Ministry of Health, and Communicable Diseases Agency, and began notifying potentially affected clients."
+      },
+      "recommended_actions": [
+        "Do not respond to, engage with, or pay any extortion or blackmail messages referencing HIV testing appointments; report any extortion attempts immediately to the Singapore Police Force.",
+        "Beware of phishing emails or SMSes impersonating healthcare clinics, NGOs, or authorities.",
+        "Check official communications directly from Action for AIDS Singapore for verified updates on the investigation."
+      ],
+      "status": "Developing",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Action for AIDS Singapore receives ransom demand over alleged data breach",
+          "url": "https://www.channelnewsasia.com/singapore/action-aids-singapore-receives-ransom-demand-over-alleged-data-breach-6741216",
+          "published_date": "2026-12-29"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Action for AIDS Singapore reports data breach, ransom demand",
+          "url": "https://www.straitstimes.com/singapore/test-results-sexual-history-potentially-extracted-in-data-breach-says-action-for-aids-singapore",
+          "published_date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-ihh-healthcare",
+      "organization": "IHH Healthcare Singapore",
+      "aliases": [
+        "IHH Healthcare",
+        "Gleneagles Hospital",
+        "Mount Elizabeth Hospital",
+        "Mount Elizabeth Novena Hospital",
+        "Parkway East Hospital"
+      ],
+      "vendor_involved": null,
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": null,
+        "end": "2026-12-25",
+        "display": "Dec 2026 (prior to 25 Dec)",
+        "precision": "month"
+      },
+      "discovered_date": null,
+      "reported_date": "2026-12-29",
+      "data_categories": ["Contact Info", "Personal / Identity"],
+      "data_fields_exposed": [
+        "Limited information submitted through website contact and feedback forms",
+        "Publicly available corporate and doctor details"
+      ],
+      "data_confirmed_unaffected": [
+        "Hospital clinical operations and in-person patient care",
+        "Gleneagles, Mount Elizabeth, Mount Elizabeth Novena, and Parkway East hospital websites (restricted strictly as a precaution)"
+      ],
+      "nric_exposed": "unknown",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed (limited web form data)",
+        "unit": "records",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Private healthcare group IHH Healthcare disclosed on 29 December 2026 that a cybersecurity review identified unauthorized access to select group websites involving limited information submitted through website contact and feedback forms, as well as publicly available corporate and doctor details. While the websites of Gleneagles, Mount Elizabeth, Mount Elizabeth Novena, and Parkway East hospitals were not breached, IHH temporarily restricted hospital websites and interactive features from 25 December as a precaution while clinical care continued unaffected.",
+      "regulator_action": {
+        "regulator": "Relevant Authorities (Notified)",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "IHH Healthcare notified relevant authorities and potentially affected individuals, and restricted online websites and forms from 25 December 2026 while carrying out security enhancements."
+      },
+      "recommended_actions": [
+        "Stay alert to phishing emails, SMSes, or calls impersonating IHH Healthcare, Gleneagles, Mount Elizabeth, or Parkway East hospital staff.",
+        "IHH has emphasized it will never ask for passwords, OTPs, or bank login details via unsolicited messages.",
+        "Verify any hospital appointment or billing notices directly through official hospital hotlines."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "IHH Healthcare, operator of Gleneagles and Mount Elizabeth hospitals, reports unauthorised website access",
+          "url": "https://www.channelnewsasia.com/singapore/gleneagles-mount-elizabeth-parkway-east-hospital-data-breach-ihh-healthcare-6740831",
+          "published_date": "2026-12-29"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "IHH sites breached: Websites of Mount Elizabeth and sister hospitals taken offline as precaution",
+          "url": "https://www.straitstimes.com/singapore/health/gleneagles-mount-elizabeth-and-parkway-east-hospital-sites-down-after-cyber-breach-discovered",
+          "published_date": "2026-12-29"
+        },
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "IHH sites breached: Websites of Mount Elizabeth and sister hospitals taken offline as precaution",
+          "url": "https://www.businesstimes.com.sg/singapore/ihh-sites-breached-websites-mount-elizabeth-and-sister-hospitals-taken-offline-precaution",
+          "published_date": "2026-12-29"
+        }
+      ]
+    },
     {
       "id": "2026-12-endowus",
       "organization": "Endowus",
@@ -196,6 +415,13 @@
       "status": "Confirmed",
       "last_verified": "2026-12-29",
       "sources": [
+        {
+          "type": "primary_org",
+          "publisher": "Mount Alvernia Hospital",
+          "title": "Update on IT Security Incident",
+          "url": "https://mtalvernia.sg/news/update-on-it-security-incident/",
+          "published_date": "2026-12-28"
+        },
         {
           "type": "news",
           "publisher": "The Straits Times",
