@@ -101,7 +101,7 @@
       "nric_exposed": "unknown",
       "records_affected": {
         "count": 1160,
-        "display": "~1,160 customers (138 suffered unauthorized transfers totaling S$227,000)",
+        "display": "~1,160 customers",
         "unit": "customers",
         "is_estimate": true
       },
@@ -757,7 +757,7 @@
       "nric_exposed": "no",
       "records_affected": {
         "count": 47820,
-        "display": "47,820 parking sessions (38,679 vehicles)",
+        "display": "47,820 parking sessions",
         "unit": "parking session records",
         "is_estimate": false
       },
@@ -1002,7 +1002,7 @@
       "nric_exposed": "no",
       "records_affected": {
         "count": 340000,
-        "display": "~340,000 diners (across 74 F&B merchants)",
+        "display": "~340,000 diners",
         "unit": "diners",
         "is_estimate": true
       },
@@ -1069,7 +1069,7 @@
       "nric_exposed": "yes",
       "records_affected": {
         "count": 95000,
-        "display": "~95,000 clients (revised up from 85,000 on 22 Dec)",
+        "display": "~95,000 clients",
         "unit": "clients",
         "is_estimate": true
       },
@@ -1204,7 +1204,7 @@
       "breach_date": {
         "start": "2023-07-24",
         "end": "2023-07-27",
-        "display": "Jul 2023 (PDPC decision Nov 2026)",
+        "display": "24 – 27 Jul 2023",
         "precision": "range"
       },
       "discovered_date": "2023-07-27",
@@ -1682,7 +1682,7 @@
       "nric_exposed": "no",
       "records_affected": {
         "count": 46000,
-        "display": "~46,000 booking records (~620 with contact/travel docs)",
+        "display": "~46,000 booking records",
         "unit": "booking records",
         "is_estimate": true
       },
@@ -1795,7 +1795,7 @@
       "breach_date": {
         "start": null,
         "end": null,
-        "display": "Pre-2026 (PDPC decision Oct 2026)",
+        "display": "Pre-2026",
         "precision": "unknown"
       },
       "discovered_date": null,
@@ -1904,7 +1904,7 @@
       "breach_date": {
         "start": "2022-09-01",
         "end": "2022-09-30",
-        "display": "Sep 2022 (PDPC decision Oct 2026)",
+        "display": "Sep 2022",
         "precision": "month"
       },
       "discovered_date": null,
@@ -1923,7 +1923,7 @@
       "nric_exposed": "yes",
       "records_affected": {
         "count": 946972,
-        "display": "946,972 individuals (941,513 customers + 5,459 employees)",
+        "display": "946,972 individuals",
         "unit": "individuals",
         "is_estimate": false
       },
@@ -2103,7 +2103,7 @@
       "breach_date": {
         "start": null,
         "end": null,
-        "display": "Pre-2026 (PDPC decision Feb 2026)",
+        "display": "Pre-2026",
         "precision": "unknown"
       },
       "discovered_date": null,
@@ -2121,7 +2121,7 @@
       "nric_exposed": "no",
       "records_affected": {
         "count": 39308,
-        "display": "~39,308 individuals (20,471 fuel-program + 18,837 B2B)",
+        "display": "~39,308 individuals",
         "unit": "individuals",
         "is_estimate": true
       },
@@ -2215,7 +2215,7 @@
       "breach_date": {
         "start": null,
         "end": null,
-        "display": "Pre-2026 (PDPC decision Jan 2026)",
+        "display": "Pre-2026",
         "precision": "unknown"
       },
       "discovered_date": null,
@@ -2273,7 +2273,7 @@
       "breach_date": {
         "start": "2024-04-29",
         "end": "2024-04-29",
-        "display": "Apr 2024 (PDPC decision Jan 2026)",
+        "display": "Apr 2024",
         "precision": "month"
       },
       "discovered_date": "2024-04-29",
@@ -2290,7 +2290,7 @@
       "nric_exposed": "yes",
       "records_affected": {
         "count": 119765,
-        "display": "~119,765 individuals (95,000 employees + 24,765 family/contacts)",
+        "display": "~119,765 individuals",
         "unit": "individuals",
         "is_estimate": true
       },

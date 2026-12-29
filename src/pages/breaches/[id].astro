@@ -36,6 +36,29 @@ if (breach.nric_exposed === 'yes' || breach.nric_exposed === 'encrypted') {
   tipsAnchor = '#credentials';
 }
 
+// Build chronologically accurate timeline steps
+const timelineNodes: { label: string; value: string }[] = [
+  { label: 'Breach Window', value: breach.breach_date.display },
+];
+if (breach.discovered_date) {
+  timelineNodes.push({ label: 'Detected', value: formatDate(breach.discovered_date) });
+}
+const decDate = breach.regulator_action.decision_date;
+const repDate = breach.reported_date;
+if (decDate) {
+  if (decDate < repDate) {
+    timelineNodes.push({ label: 'PDPC Decision', value: formatDate(decDate) });
+    timelineNodes.push({ label: 'Published', value: formatDate(repDate) });
+  } else if (decDate === repDate) {
+    timelineNodes.push({ label: 'Decision Published', value: formatDate(repDate) });
+  } else {
+    timelineNodes.push({ label: 'Reported', value: formatDate(repDate) });
+    timelineNodes.push({ label: 'PDPC Decision', value: formatDate(decDate) });
+  }
+} else {
+  timelineNodes.push({ label: 'Reported', value: formatDate(repDate) });
+}
+
 // Related incidents: same vendor first, then same sector
 const related = breaches
   .filter((other) => other.id !== breach.id)
@@ -111,41 +134,27 @@ const related = breaches
     <div class="container detail-layout">
       <div class="detail-main">
         <!-- Objective Summary -->
-        <div class="panel">
+        <div class="panel mob-order-1">
           <h2 class="section-heading">Incident Summary</h2>
           <p class="summary-lead">{breach.summary}</p>
 
           <div class="timeline-strip">
-            <div class="timeline-node">
-              <span class="tl-label mono">Breach Window</span>
-              <span class="tl-val">{breach.breach_date.display}</span>
-            </div>
-            <div class="timeline-arrow" aria-hidden="true">→</div>
-            <div class="timeline-node">
-              <span class="tl-label mono">Detected</span>
-              <span class="tl-val">{breach.discovered_date ? formatDate(breach.discovered_date) : 'Undisclosed'}</span>
-            </div>
-            <div class="timeline-arrow" aria-hidden="true">→</div>
-            <div class="timeline-node">
-              <span class="tl-label mono">Reported / Published</span>
-              <span class="tl-val">{formatDate(breach.reported_date)}</span>
-            </div>
             {
-              breach.regulator_action.decision_date && (
+              timelineNodes.map((node, idx) => (
                 <>
-                  <div class="timeline-arrow" aria-hidden="true">→</div>
+                  {idx > 0 && <div class="timeline-arrow" aria-hidden="true">→</div>}
                   <div class="timeline-node">
-                    <span class="tl-label mono">PDPC Decision</span>
-                    <span class="tl-val">{formatDate(breach.regulator_action.decision_date)}</span>
+                    <span class="tl-label mono">{node.label}</span>
+                    <span class="tl-val">{node.value}</span>
                   </div>
                 </>
-              )
+              ))
             }
           </div>
         </div>
 
         <!-- Data Exposure Breakdown -->
-        <div class="two-col">
+        <div class="two-col mob-order-2">
           <div class="panel exposure-box exposed">
             <h2 class="section-heading" style="color: var(--danger);">Data Confirmed / Potentially Exposed</h2>
             <div class="breach-tags" style="margin-bottom: 0.9rem;">
@@ -173,7 +182,7 @@ const related = breaches
         </div>
 
         <!-- Regulator Action -->
-        <div class="panel">
+        <div class="panel mob-order-4">
           <h2 class="section-heading">Regulatory & Enforcement Action</h2>
           <div class="reg-grid">
             <div>
@@ -203,7 +212,7 @@ const related = breaches
         </div>
 
         <!-- Authoritative Sources -->
-        <div class="panel">
+        <div class="panel mob-order-5">
           <h2 class="section-heading">Authoritative Sources ({breach.sources.length})</h2>
           <p style="margin: 0 0 1rem; font-size: 0.88rem; color: var(--text-muted);">
             Every claim on this page is backed exclusively by primary organization statements, Singapore government /
@@ -242,7 +251,7 @@ const related = breaches
 
       <!-- Sidebar: Protective Actions & Related -->
       <aside class="detail-sidebar">
-        <div class="panel action-card">
+        <div class="panel action-card mob-order-3">
           <div class="hero-eyebrow" style="margin-bottom: 0.65rem;">What You Should Do</div>
           <h2 class="section-heading" style="margin-bottom: 0.6rem;">Recommended Precautions</h2>
           <ul class="action-list">
@@ -253,7 +262,7 @@ const related = breaches
           </a>
         </div>
 
-        <div class="panel">
+        <div class="panel mob-order-6">
           <h3 class="section-heading" style="font-size: 0.95rem;">Spot an Update or Error?</h3>
           <p style="margin: 0 0 0.85rem; font-size: 0.86rem; color: var(--text-secondary);">
             Have a newer PDPC decision, updated record count, or official advisory for this incident? Submit a
@@ -272,7 +281,7 @@ const related = breaches
 
         {
           related.length > 0 && (
-            <div class="panel">
+            <div class="panel mob-order-7">
               <h3 class="section-heading" style="font-size: 0.95rem;">Related Incidents</h3>
               <ul class="related-list">
                 {related.map((r) => (
@@ -530,6 +539,17 @@ const related = breaches
     .detail-layout {
       grid-template-columns: 1fr;
     }
+    .detail-main,
+    .detail-sidebar {
+      display: contents;
+    }
+    .mob-order-1 { order: 1; }
+    .mob-order-2 { order: 2; }
+    .mob-order-3 { order: 3; }
+    .mob-order-4 { order: 4; }
+    .mob-order-5 { order: 5; }
+    .mob-order-6 { order: 6; }
+    .mob-order-7 { order: 7; }
   }
 
   @media (max-width: 640px) {

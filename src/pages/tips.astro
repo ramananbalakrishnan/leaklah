@@ -32,19 +32,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
         <div class="triage-tabs" role="tablist" aria-label="Exposed data type guides">
           <button type="button" role="tab" class="triage-tab active" data-panel="nric" aria-selected="true">
-            NRIC / FIN / Passport
+            NRIC / Passport
           </button>
           <button type="button" role="tab" class="triage-tab" data-panel="financial" aria-selected="false">
-            Bank / Card / Financial
+            Bank / Card
           </button>
           <button type="button" role="tab" class="triage-tab" data-panel="contact" aria-selected="false">
-            Phone / Email / Address
+            Phone / Email
           </button>
           <button type="button" role="tab" class="triage-tab" data-panel="credentials" aria-selected="false">
-            Passwords & Logins
+            Passwords
           </button>
           <button type="button" role="tab" class="triage-tab" data-panel="health" aria-selected="false">
-            Health / Medical Info
+            Health / Medical
           </button>
         </div>
 
@@ -287,7 +287,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
                 Track your own setup—saved privately in your browser (never sent to any server).
               </p>
             </div>
-            <div class="mono checklist-progress" id="checklist-progress">0 / 7 completed</div>
+            <div class="checklist-meta">
+              <div class="mono checklist-progress" id="checklist-progress">0 / 7 completed</div>
+              <button type="button" class="checklist-reset mono" id="checklist-reset" hidden>
+                Reset
+              </button>
+            </div>
           </div>
 
           <ul class="checklist" id="hygiene-checklist">
@@ -498,6 +503,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     margin-bottom: 1rem;
   }
 
+  .checklist-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
   .checklist-progress {
     font-size: 0.82rem;
     font-weight: 600;
@@ -506,6 +517,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     background: var(--accent-bg);
     border: 1px solid var(--accent-border);
     color: var(--accent);
+  }
+
+  .checklist-reset {
+    padding: 0.28rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .checklist-reset:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .checklist-reset[hidden] {
+    display: none;
   }
 
   .checklist {
@@ -559,24 +590,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
     .triage-tabs {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 0.75rem;
+      flex-wrap: wrap;
+      overflow-x: visible;
+      padding-bottom: 0.85rem;
       margin-bottom: 1rem;
-      gap: 0.4rem;
-    }
-
-    .triage-tabs::-webkit-scrollbar {
-      display: none;
+      gap: 0.38rem;
     }
 
     .triage-tab {
       flex: 0 0 auto;
-      min-height: 42px;
-      padding: 0.48rem 0.82rem;
-      font-size: 0.84rem;
+      min-height: 38px;
+      padding: 0.4rem 0.74rem;
+      font-size: 0.82rem;
     }
 
     .toolkit-grid {
@@ -631,6 +656,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     const STORAGE_KEY = 'leaklah-hygiene-checklist-v1';
     const checkboxes = Array.from(document.querySelectorAll('#hygiene-checklist input[type="checkbox"]'));
     const progressEl = document.getElementById('checklist-progress');
+    const resetBtn = document.getElementById('checklist-reset');
 
     let saved = {};
     try {
@@ -642,6 +668,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       if (progressEl) {
         progressEl.textContent = `${done} / ${checkboxes.length} completed`;
       }
+      if (resetBtn) {
+        resetBtn.hidden = done === 0;
+      }
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        checkboxes.forEach((cb) => {
+          cb.checked = false;
+        });
+        saved = {};
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (_) {}
+        updateProgress();
+      });
     }
 
     checkboxes.forEach((cb) => {

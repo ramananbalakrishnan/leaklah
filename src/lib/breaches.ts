@@ -127,11 +127,11 @@ export function getNricLabel(val: Breach['nric_exposed']): { text: string; tone:
     case 'yes':
       return { text: 'NRIC / FIN Exposed', tone: 'danger' };
     case 'encrypted':
-      return { text: 'NRIC Exposed (Encrypted)', tone: 'warn' };
+      return { text: 'NRIC (Encrypted)', tone: 'warn' };
     case 'no':
       return { text: 'No NRIC Exposed', tone: 'safe' };
     case 'unknown':
-      return { text: 'NRIC Exposure Unknown', tone: 'neutral' };
+      return { text: 'NRIC Unknown', tone: 'neutral' };
   }
 }
 

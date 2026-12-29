@@ -19,6 +19,18 @@ const DEFAULT_PAGE_SIZE = 10;
 const initialSlice = breaches.slice(0, DEFAULT_PAGE_SIZE);
 const initialTotalPages = Math.max(1, Math.ceil(breaches.length / DEFAULT_PAGE_SIZE));
 
+function formatShortDayMonth(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return dt.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+}
+
+function getSourcePillLabel(sources: { publisher: string; published_date: string }[], idx: number): string {
+  const pub = sources[idx].publisher;
+  const dupCount = sources.filter((s) => s.publisher === pub).length;
+  return dupCount > 1 ? `${pub} (${formatShortDayMonth(sources[idx].published_date)})` : pub;
+}
+
 // Group default SSR Page 1 view by Month-Year of reported_date
 const monthGroups = new Map<string, typeof breaches>();
 for (const b of initialSlice) {
@@ -160,10 +172,10 @@ for (const b of initialSlice) {
           </div>
 
           <div class="filter-chips" role="group" aria-label="Quick filters">
-            <button type="button" class="chip-btn active" data-filter="all">All</button>
-            <button type="button" class="chip-btn" data-filter="nric">NRIC / FIN</button>
-            <button type="button" class="chip-btn" data-filter="fined">PDPC Fined</button>
-            <button type="button" class="chip-btn" data-filter="vendor">3rd-Party Vendor</button>
+            <button type="button" class="chip-btn active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip-btn" data-filter="nric" aria-pressed="false">NRIC / FIN</button>
+            <button type="button" class="chip-btn" data-filter="fined" aria-pressed="false">PDPC Fined</button>
+            <button type="button" class="chip-btn" data-filter="vendor" aria-pressed="false">3rd-Party Vendor</button>
           </div>
         </div>
 
@@ -259,7 +271,7 @@ for (const b of initialSlice) {
                       <div class="breach-footer">
                         <div class="source-pills">
                           <span class="source-label">Sources:</span>
-                          {b.sources.map((src) => (
+                          {b.sources.map((src, sIdx) => (
                             <a
                               href={src.url}
                               target="_blank"
@@ -268,7 +280,7 @@ for (const b of initialSlice) {
                               data-tier={src.type}
                               title={`${getSourceTierLabel(src.type)}: ${src.title}`}
                             >
-                              {src.publisher} ↗
+                              {getSourcePillLabel(b.sources, sIdx)} ↗
                             </a>
                           ))}
                         </div>
@@ -751,7 +763,7 @@ for (const b of initialSlice) {
   @media (max-width: 640px) {
     .explorer-section {
       padding: 1.25rem 0 0.75rem;
-      scroll-margin-top: 112px;
+      scroll-margin-top: 16px;
     }
 
     .toolbar {
@@ -823,24 +835,21 @@ for (const b of initialSlice) {
       display: inline;
     }
 
-    /* Single-row swipeable quick filters strictly constrained to container width */
+    /* Wrap quick filters cleanly on mobile so every chip is visible with zero clipping */
     .filter-chips {
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 0.15rem;
-    }
-
-    .filter-chips::-webkit-scrollbar {
-      display: none;
+      flex-wrap: wrap;
+      overflow-x: visible;
+      gap: 0.35rem;
+      padding-bottom: 0;
     }
 
     .chip-btn {
-      min-height: 38px;
+      min-height: 36px;
+      padding: 0.32rem 0.68rem;
+      font-size: 0.74rem;
       flex: 0 0 auto;
     }
 
@@ -956,6 +965,23 @@ for (const b of initialSlice) {
       return 'S$' + Number(val).toLocaleString('en-SG');
     }
 
+    function formatShortDayMonth(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString('en-SG', {
+        day: 'numeric',
+        month: 'short',
+        timeZone: 'UTC',
+      });
+    }
+
+    function getSourcePillLabel(sources, idx) {
+      const pub = sources[idx].publisher;
+      const dupCount = sources.filter((s) => s.publisher === pub).length;
+      return dupCount > 1 ? `${pub} (${formatShortDayMonth(sources[idx].published_date)})` : pub;
+    }
+
     function getNricBadge(val) {
       if (val === 'yes') return { text: 'NRIC / FIN Exposed', tone: 'danger' };
       if (val === 'encrypted') return { text: 'NRIC (Encrypted)', tone: 'warn' };
@@ -985,10 +1011,11 @@ for (const b of initialSlice) {
         .map((c) => `<span class="data-chip">${escapeHtml(c)}</span>`)
         .join('');
 
-      const sourcesHtml = (b.sources || [])
+      const sources = b.sources || [];
+      const sourcesHtml = sources
         .map(
-          (src) =>
-            `<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="source-pill" data-tier="${escapeHtml(src.type)}" title="${escapeHtml(getTierLabel(src.type) + ': ' + src.title)}">${escapeHtml(src.publisher)} ↗</a>`
+          (src, idx) =>
+            `<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="source-pill" data-tier="${escapeHtml(src.type)}" title="${escapeHtml(getTierLabel(src.type) + ': ' + src.title)}">${escapeHtml(getSourcePillLabel(sources, idx))} ↗</a>`
         )
         .join('');
 
@@ -1280,47 +1307,51 @@ for (const b of initialSlice) {
         return;
       }
 
-      // Group the current page's items cleanly according to active tab
-      const groups = new Map();
-      if (state.tab === 'date') {
-        for (const b of pageItems) {
-          const label = formatMonthYear(b.reported_date.slice(0, 7));
-          if (!groups.has(label)) groups.set(label, []);
-          groups.get(label).push(b);
-        }
-      } else if (state.tab === 'sector') {
-        for (const b of pageItems) {
-          if (!groups.has(b.sector)) groups.set(b.sector, []);
-          groups.get(b.sector).push(b);
-        }
-      } else if (state.tab === 'datatype') {
-        if (state.subFilter) {
-          groups.set(state.subFilter, pageItems);
-        } else {
-          for (const b of pageItems) {
-            const primaryCat = (b.data_categories && b.data_categories[0]) || 'Other';
-            if (!groups.has(primaryCat)) groups.set(primaryCat, []);
-            groups.get(primaryCat).push(b);
-          }
-        }
-      }
-
+      // Render results cleanly according to active tab (avoids duplicate/contradictory headings across pages)
       if (resultsEl) {
-        resultsEl.innerHTML = [...groups.entries()]
-          .map(
-            ([label, items]) => `
+        if (state.tab === 'date') {
+          const groups = new Map();
+          for (const b of pageItems) {
+            const label = formatMonthYear(b.reported_date.slice(0, 7));
+            if (!groups.has(label)) groups.set(label, []);
+            groups.get(label).push(b);
+          }
+
+          resultsEl.innerHTML = [...groups.entries()]
+            .map(
+              ([label, items]) => `
+              <section class="group-section">
+                <div class="group-header">
+                  <h2 class="group-title">${escapeHtml(label)}</h2>
+                  <span class="badge badge-mono">${items.length} ${items.length === 1 ? 'incident' : 'incidents'}</span>
+                </div>
+                <div class="cards-grid">
+                  ${items.map(renderCard).join('')}
+                </div>
+              </section>
+            `
+            )
+            .join('');
+        } else {
+          const heading =
+            state.tab === 'sector'
+              ? state.subFilter || 'All Sectors'
+              : state.subFilter
+                ? `${state.subFilter} Exposed`
+                : 'All Data Types';
+
+          resultsEl.innerHTML = `
             <section class="group-section">
               <div class="group-header">
-                <h2 class="group-title">${escapeHtml(label)}</h2>
-                <span class="badge badge-mono">${items.length} ${items.length === 1 ? 'incident' : 'incidents'}</span>
+                <h2 class="group-title">${escapeHtml(heading)}</h2>
+                <span class="badge badge-mono">${totalItems} ${totalItems === 1 ? 'incident' : 'incidents'}</span>
               </div>
               <div class="cards-grid">
-                ${items.map(renderCard).join('')}
+                ${pageItems.map(renderCard).join('')}
               </div>
             </section>
-          `
-          )
-          .join('');
+          `;
+        }
       }
 
       renderPagination(totalItems, totalPages);
@@ -1373,7 +1404,11 @@ for (const b of initialSlice) {
       btn.addEventListener('click', () => {
         state.filter = btn.dataset.filter || 'all';
         state.page = 1;
-        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        filterButtons.forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-pressed', String(isAct));
+        });
         render(false);
       });
     });
