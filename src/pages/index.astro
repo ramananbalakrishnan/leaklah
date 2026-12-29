@@ -196,7 +196,7 @@ for (const b of initialSlice) {
                 {items.map((b) => {
                   const nric = getNricLabel(b.nric_exposed);
                   return (
-                    <article class="breach-card">
+                    <article class="breach-card" data-card-id={b.id}>
                       <div class="breach-card-top">
                         <div class="breach-org-wrap">
                           <h3 class="breach-org">
@@ -208,23 +208,20 @@ for (const b of initialSlice) {
                         </div>
                         <div class="breach-badges">
                           <span class="badge badge-accent">{b.sector}</span>
-                          <span
-                            class:list={[
-                              'badge',
-                              b.status === 'PDPC Decision Published'
-                                ? 'badge-info'
-                                : b.status === 'Developing'
-                                  ? 'badge-warn'
-                                  : '',
-                            ]}
-                          >
-                            {b.status}
-                          </span>
                           {b.regulator_action.fine_sgd && (
                             <span class="badge badge-danger badge-mono">
                               Fined {formatCurrencySGD(b.regulator_action.fine_sgd)}
                             </span>
                           )}
+                          <button
+                            type="button"
+                            class="card-expand-btn"
+                            aria-expanded="false"
+                            aria-controls={`desc-${b.id}`}
+                          >
+                            <span class="expand-label">Summary</span>
+                            <span class="expand-chevron" aria-hidden="true">▾</span>
+                          </button>
                         </div>
                       </div>
 
@@ -249,12 +246,14 @@ for (const b of initialSlice) {
                         </div>
                       </div>
 
-                      <p class="breach-summary">{b.summary}</p>
-
                       <div class="breach-tags" aria-label="Exposed data categories">
                         {b.data_categories.map((cat) => (
                           <span class="data-chip">{cat}</span>
                         ))}
+                      </div>
+
+                      <div id={`desc-${b.id}`} class="breach-details" hidden>
+                        <p class="breach-summary">{b.summary}</p>
                       </div>
 
                       <div class="breach-footer">
@@ -972,12 +971,6 @@ for (const b of initialSlice) {
 
     function renderCard(b) {
       const nric = getNricBadge(b.nric_exposed);
-      const statusClass =
-        b.status === 'PDPC Decision Published'
-          ? 'badge-info'
-          : b.status === 'Developing'
-            ? 'badge-warn'
-            : '';
 
       const fineHtml =
         b.regulator_action && b.regulator_action.fine_sgd
@@ -1000,7 +993,7 @@ for (const b of initialSlice) {
         .join('');
 
       return `
-        <article class="breach-card">
+        <article class="breach-card" data-card-id="${escapeHtml(b.id)}">
           <div class="breach-card-top">
             <div class="breach-org-wrap">
               <h3 class="breach-org">
@@ -1010,8 +1003,16 @@ for (const b of initialSlice) {
             </div>
             <div class="breach-badges">
               <span class="badge badge-accent">${escapeHtml(b.sector)}</span>
-              <span class="badge ${statusClass}">${escapeHtml(b.status)}</span>
               ${fineHtml}
+              <button
+                type="button"
+                class="card-expand-btn"
+                aria-expanded="false"
+                aria-controls="desc-${escapeHtml(b.id)}"
+              >
+                <span class="expand-label">Summary</span>
+                <span class="expand-chevron" aria-hidden="true">▾</span>
+              </button>
             </div>
           </div>
 
@@ -1034,9 +1035,11 @@ for (const b of initialSlice) {
             </div>
           </div>
 
-          <p class="breach-summary">${escapeHtml(b.summary)}</p>
-
           <div class="breach-tags" aria-label="Exposed data categories">${tagsHtml}</div>
+
+          <div id="desc-${escapeHtml(b.id)}" class="breach-details" hidden>
+            <p class="breach-summary">${escapeHtml(b.summary)}</p>
+          </div>
 
           <div class="breach-footer">
             <div class="source-pills">
@@ -1390,6 +1393,31 @@ for (const b of initialSlice) {
           state.subFilter = state.subFilter === val ? null : val;
           state.page = 1;
           render(false);
+        }
+      });
+    }
+
+    if (resultsEl) {
+      resultsEl.addEventListener('click', (e) => {
+        // Do not toggle expand when user clicks a link (org title, source pill, or View full report)
+        if (e.target.closest('a')) return;
+        // Also ignore text selection drags
+        const sel = window.getSelection && window.getSelection().toString();
+        if (sel && sel.length > 0) return;
+
+        const card = e.target.closest('.breach-card');
+        if (!card) return;
+        const details = card.querySelector('.breach-details');
+        const btn = card.querySelector('.card-expand-btn');
+        if (!details) return;
+
+        const willExpand = details.hidden;
+        details.hidden = !willExpand;
+        card.classList.toggle('expanded', willExpand);
+        if (btn) {
+          btn.setAttribute('aria-expanded', String(willExpand));
+          const lbl = btn.querySelector('.expand-label');
+          if (lbl) lbl.textContent = willExpand ? 'Hide' : 'Summary';
         }
       });
     }

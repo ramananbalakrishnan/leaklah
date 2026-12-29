@@ -45,8 +45,8 @@ function isActive(href: string, current: string): boolean {
         aria-label="Toggle light or dark theme"
         title="Switch light / dark theme"
       >
-        <span class="theme-icon" aria-hidden="true">☀</span>
-        <span class="theme-label">Light</span>
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Dark</span>
       </button>
     </div>
 
@@ -70,8 +70,8 @@ function isActive(href: string, current: string): boolean {
         aria-label="Toggle light or dark theme"
         title="Switch light / dark theme"
       >
-        <span class="theme-icon" aria-hidden="true">☀</span>
-        <span class="theme-label">Light</span>
+        <span class="theme-icon" aria-hidden="true">☾</span>
+        <span class="theme-label">Dark</span>
       </button>
     </nav>
   </div>
@@ -102,7 +102,7 @@ function isActive(href: string, current: string): boolean {
       });
     }
 
-    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const current = document.documentElement.getAttribute('data-theme') || 'light';
     syncThemeUI(current);
 
     buttons.forEach((btn) => {

@@ -10,7 +10,7 @@ An open-source, static public-education website documenting confirmed data breac
   3. **By Type of Data**
 - **Dedicated Incident Reports (`/breaches/<id>/`)**: Pre-rendered static SEO pages for every breach with incident timeline, exposed vs. confirmed-unaffected breakdown, PDPC/regulator action, tailored next steps, and verified authoritative sources.
 - **Protect Yourself (`/tips/`)**: Singapore-specific guidance by exposed data type (NRIC/FIN, financial, contact, credentials, health), local defense toolkit (ScamShield, Bank Money Lock, SMS Sender ID Registry, CBS/MLCB), and a private browser-saved security checklist.
-- **Light & Dark Mode**: Dark mode by default with a persistent manual Light/Dark toggle.
+- **Light & Dark Mode**: Light mode by default with a persistent manual Light/Dark toggle.
 - **Strict Authoritative Source Validation**: Automated JSON Schema + integrity check (`npm run validate`) ensuring every entry cites verified primary organization notices, Singapore regulators/government bodies, or established newsrooms.
 
 ## Local Development

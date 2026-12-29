@@ -62,18 +62,6 @@ const related = breaches
 
       <div class="detail-badges">
         <span class="badge badge-accent">{breach.sector}</span>
-        <span
-          class:list={[
-            'badge',
-            breach.status === 'PDPC Decision Published'
-              ? 'badge-info'
-              : breach.status === 'Developing'
-                ? 'badge-warn'
-                : '',
-          ]}
-        >
-          {breach.status}
-        </span>
         <span class={`badge badge-${nric.tone}`}>{nric.text}</span>
         {
           breach.regulator_action.fine_sgd && (
