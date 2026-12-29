@@ -1,5 +1,13 @@
 import dataset from '../../data/breaches.json';
 
+const rawBase = import.meta.env.BASE_URL || '/';
+export const BASE_PATH = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
+export function withBase(path: string): string {
+  const clean = path.replace(/^\/+/, '');
+  return `${BASE_PATH}${clean}`;
+}
+
 export interface BreachDate {
   start: string | null;
   end: string | null;

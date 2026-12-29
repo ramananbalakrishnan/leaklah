@@ -1,4 +1,6 @@
 ---
+import { withBase } from '../lib/breaches';
+
 interface Props {
   currentPath?: string;
 }
@@ -19,7 +21,7 @@ function isActive(href: string, current: string): boolean {
 
 <header class="site-header">
   <div class="container header-inner">
-    <a href="/" class="brand" aria-label="leaklah.sg home">
+    <a href={withBase('/')} class="brand" aria-label="leaklah.sg home">
       <span class="brand-mark" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 32 32" fill="none">
           <path
@@ -39,7 +41,7 @@ function isActive(href: string, current: string): boolean {
       {
         navItems.map((item) => (
           <a
-            href={item.href}
+            href={withBase(item.href)}
             class:list={['nav-link', { active: isActive(item.href, currentPath) }]}
             aria-current={isActive(item.href, currentPath) ? 'page' : undefined}
           >

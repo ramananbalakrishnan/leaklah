@@ -6,6 +6,7 @@ import {
   formatCurrencySGD,
   getNricLabel,
   getSourceTierLabel,
+  withBase,
   type Breach,
 } from '../../lib/breaches';
 
@@ -54,7 +55,7 @@ const related = breaches
   <section class="hero detail-hero">
     <div class="container">
       <nav class="breadcrumb mono" aria-label="Breadcrumb">
-        <a href="/">← Back to Breach Explorer</a>
+        <a href={withBase('/')}>← Back to Breach Explorer</a>
         <span>/</span>
         <span>{breach.sector}</span>
       </nav>
@@ -259,7 +260,7 @@ const related = breaches
           <ul class="action-list">
             {breach.recommended_actions.map((step) => <li>{step}</li>)}
           </ul>
-          <a href={`/tips/${tipsAnchor}`} class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
+          <a href={withBase(`/tips/${tipsAnchor}`)} class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">
             Open Full Singapore Protection Guide →
           </a>
         </div>
@@ -288,7 +289,7 @@ const related = breaches
               <ul class="related-list">
                 {related.map((r) => (
                   <li>
-                    <a href={`/breaches/${r.id}/`} class="related-link">
+                    <a href={withBase(`/breaches/${r.id}/`)} class="related-link">
                       <span class="related-org">{r.organization}</span>
                       <span class="mono related-meta">
                         {formatDate(r.reported_date)} · {r.records_affected.display}

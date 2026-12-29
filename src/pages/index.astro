@@ -10,6 +10,8 @@ import {
   formatCurrencySGD,
   getNricLabel,
   getSourceTierLabel,
+  BASE_PATH,
+  withBase,
 } from '../lib/breaches';
 
 const stats = computeSummaryStats(breaches);
@@ -43,8 +45,8 @@ for (const b of breaches) {
       </p>
       <div class="hero-actions">
         <a href="#explorer" class="btn btn-primary">Explore Breaches ↓</a>
-        <a href="/tips/" class="btn">Protect Yourself (SG Guide)</a>
-        <a href="/about/" class="btn">Verification Policy</a>
+        <a href={withBase('/tips/')} class="btn">Protect Yourself (SG Guide)</a>
+        <a href={withBase('/about/')} class="btn">Verification Policy</a>
       </div>
 
       <div class="kpi-grid" aria-label="Dataset summary statistics">
@@ -179,7 +181,7 @@ for (const b of breaches) {
                       <div class="breach-card-top">
                         <div class="breach-org-wrap">
                           <h3 class="breach-org">
-                            <a href={`/breaches/${b.id}/`}>{b.organization}</a>
+                            <a href={withBase(`/breaches/${b.id}/`)}>{b.organization}</a>
                           </h3>
                           {b.vendor_involved && (
                             <span class="breach-vendor">Via third-party: {b.vendor_involved}</span>
@@ -252,7 +254,7 @@ for (const b of breaches) {
                             </a>
                           ))}
                         </div>
-                        <a href={`/breaches/${b.id}/`} class="card-cta">
+                        <a href={withBase(`/breaches/${b.id}/`)} class="card-cta">
                           View full report →
                         </a>
                       </div>
@@ -268,7 +270,7 @@ for (const b of breaches) {
   </section>
 
   <!-- Embedded verified dataset for instant client-side search, tab grouping, filtering & sorting -->
-  <script id="breaches-data" type="application/json" set:html={JSON.stringify(breaches)} />
+  <script id="breaches-data" type="application/json" data-base={BASE_PATH} set:html={JSON.stringify(breaches)} />
 </BaseLayout>
 
 <style>
@@ -576,6 +578,7 @@ for (const b of breaches) {
     const rawEl = document.getElementById('breaches-data');
     if (!rawEl) return;
     const allBreaches = JSON.parse(rawEl.textContent || '[]');
+    const basePath = rawEl.dataset.base || '/';
 
     const searchInput = document.getElementById('breach-search');
     const sortSelect = document.getElementById('breach-sort');
@@ -677,7 +680,7 @@ for (const b of breaches) {
           <div class="breach-card-top">
             <div class="breach-org-wrap">
               <h3 class="breach-org">
-                <a href="/breaches/${escapeHtml(b.id)}/">${escapeHtml(b.organization)}</a>
+                <a href="${escapeHtml(basePath)}breaches/${escapeHtml(b.id)}/">${escapeHtml(b.organization)}</a>
               </h3>
               ${vendorHtml}
             </div>
@@ -716,7 +719,7 @@ for (const b of breaches) {
               <span class="source-label">Sources:</span>
               ${sourcesHtml}
             </div>
-            <a href="/breaches/${escapeHtml(b.id)}/" class="card-cta">View full report →</a>
+            <a href="${escapeHtml(basePath)}breaches/${escapeHtml(b.id)}/" class="card-cta">View full report →</a>
           </div>
         </article>
       `;

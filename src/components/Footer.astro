@@ -1,5 +1,5 @@
 ---
-import { metadata, formatDate } from '../lib/breaches';
+import { metadata, formatDate, withBase } from '../lib/breaches';
 ---
 
 <footer class="site-footer">
@@ -19,9 +19,9 @@ import { metadata, formatDate } from '../lib/breaches';
     </div>
 
     <div class="footer-links">
-      <a href="/">Breach Explorer</a>
-      <a href="/tips/">Protect Yourself</a>
-      <a href="/about/">Methodology & Sources</a>
+      <a href={withBase('/')}>Breach Explorer</a>
+      <a href={withBase('/tips/')}>Protect Yourself</a>
+      <a href={withBase('/about/')}>Methodology & Sources</a>
       <a href="https://github.com/ramananbalakrishnan/leaklah" target="_blank" rel="noopener noreferrer">
         GitHub / Contribute ↗
       </a>
