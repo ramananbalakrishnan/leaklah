@@ -1,12 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { breaches, metadata, formatDate } from '../lib/breaches';
+import { breaches, metadata, formatDate, withBase } from '../lib/breaches';
+
+const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://leaklah.sg').replace(/\/$/, '');
+const homeUrl = new URL(withBase('/'), `${siteOrigin}/`).toString();
+const pageUrl = new URL(withBase('/about/'), `${siteOrigin}/`).toString();
+
+const aboutJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: 'About & Sources — leaklah.sg',
+    description:
+      'Methodology, authoritative source verification standards, open-source data schema, and contribution guidelines for leaklah.sg.',
+    url: pageUrl,
+    inLanguage: 'en-SG',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Breach Explorer', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'About & Sources', item: pageUrl },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title="About & Sources"
   description="Methodology, authoritative source verification standards, open-source data schema, and contribution guidelines for leaklah.sg."
   currentPath="/about/"
+  jsonLd={aboutJsonLd}
 >
   <section class="hero">
     <div class="container">

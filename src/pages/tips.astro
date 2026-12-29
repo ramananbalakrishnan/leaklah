@@ -1,11 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/breaches';
+
+const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://leaklah.sg').replace(/\/$/, '');
+const homeUrl = new URL(withBase('/'), `${siteOrigin}/`).toString();
+const pageUrl = new URL(withBase('/tips/'), `${siteOrigin}/`).toString();
+
+const tipsJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'How to Protect Yourself After a Data Breach in Singapore',
+    description:
+      'Actionable, Singapore-specific guide on what to do if your NRIC, financial details, contact info, passwords, or health records were exposed in a data breach.',
+    url: pageUrl,
+    inLanguage: 'en-SG',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Breach Explorer', item: homeUrl },
+      { '@type': 'ListItem', position: 2, name: 'Protect Yourself', item: pageUrl },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title="Protect Yourself"
   description="Actionable, Singapore-specific guide on what to do if your NRIC, financial details, contact info, passwords, or health records were exposed in a data breach."
   currentPath="/tips/"
+  jsonLd={tipsJsonLd}
 >
   <section class="hero">
     <div class="container">

@@ -39,12 +39,56 @@ for (const b of initialSlice) {
   arr.push(b);
   monthGroups.set(key, arr);
 }
+const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://leaklah.sg').replace(/\/$/, '');
+const homeUrl = new URL(withBase('/'), `${siteOrigin}/`).toString();
+
+const homeJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'leaklah.sg',
+    alternateName: 'Singapore Data Breach Tracker',
+    url: homeUrl,
+    inLanguage: 'en-SG',
+    description: 'Objective, data-driven tracker of confirmed data breaches in Singapore.',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Dataset',
+    name: 'Singapore Confirmed Data Breaches Dataset (leaklah.sg)',
+    description:
+      'Structured, open-source dataset of confirmed cybersecurity data breaches and PDPC enforcement decisions affecting individuals and organizations in Singapore, backed strictly by authoritative primary disclosures, regulators, and established newsrooms.',
+    url: homeUrl,
+    sameAs: 'https://github.com/ramananbalakrishnan/leaklah',
+    isAccessibleForFree: true,
+    inLanguage: 'en-SG',
+    spatialCoverage: {
+      '@type': 'Place',
+      name: 'Singapore',
+    },
+    temporalCoverage: `${metadata.coverage_start}/..`,
+    dateModified: metadata.last_updated,
+    creator: {
+      '@type': 'Organization',
+      name: 'leaklah.sg',
+      url: homeUrl,
+    },
+    distribution: [
+      {
+        '@type': 'DataDownload',
+        encodingFormat: 'application/json',
+        contentUrl: 'https://raw.githubusercontent.com/ramananbalakrishnan/leaklah/main/data/breaches.json',
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title="leaklah.sg"
   description="Objective, data-driven tracker of confirmed data breaches in Singapore."
   currentPath="/"
+  jsonLd={homeJsonLd}
 >
   <section class="hero">
     <div class="container">

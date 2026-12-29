@@ -8,22 +8,33 @@ interface Props {
   title: string;
   description?: string;
   currentPath?: string;
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const {
   title,
   description = 'Public-interest tracker of confirmed data breaches in Singapore, backed by authoritative sources and actionable security guidance.',
   currentPath = '/',
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  noindex = false,
+  jsonLd,
 } = Astro.props;
 
 const fullTitle = title === 'leaklah.sg' ? 'leaklah.sg — Singapore Data Breach Tracker' : `${title} | leaklah.sg`;
 const siteOrigin = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https://leaklah.sg';
 const canonicalUrl = new URL(withBase(currentPath), `${siteOrigin}/`).toString();
 const ogImageUrl = new URL(withBase('/og-image.png'), `${siteOrigin}/`).toString();
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en-SG" data-theme="light">
   <head>
     <!-- Google tag (gtag.js) -->
     <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-H9X3NG7RC7"></script>
@@ -38,11 +49,15 @@ const ogImageUrl = new URL(withBase('/og-image.png'), `${siteOrigin}/`).toString
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={canonicalUrl} />
 
     <!-- Open Graph (WhatsApp, Reddit, Telegram, LinkedIn, Facebook, iMessage) -->
     <meta property="og:site_name" content="leaklah.sg" />
-    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_SG" />
+    <meta property="og:type" content={ogType} />
+    {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -63,8 +78,17 @@ const ogImageUrl = new URL(withBase('/og-image.png'), `${siteOrigin}/`).toString
     <meta id="meta-theme-color" name="theme-color" content="#f4f6f9" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="apple-touch-icon" sizes="180x180" href={withBase('/apple-touch-icon.png')} />
+    <link rel="manifest" href={withBase('/site.webmanifest')} />
+    <link rel="sitemap" type="application/xml" href={withBase('/sitemap.xml')} />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="leaklah.sg — Singapore Data Breaches RSS"
+      href={withBase('/rss.xml')}
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -72,6 +96,15 @@ const ogImageUrl = new URL(withBase('/og-image.png'), `${siteOrigin}/`).toString
       rel="stylesheet"
     />
     <title>{fullTitle}</title>
+    {
+      jsonLdList.map((schema) => (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
+        />
+      ))
+    }
     <script is:inline>
       (function () {
         try {

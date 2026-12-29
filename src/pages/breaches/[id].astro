@@ -68,12 +68,71 @@ const related = breaches
       other.sector === breach.sector
   )
   .slice(0, 3);
+const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://leaklah.sg').replace(/\/$/, '');
+const homeUrl = new URL(withBase('/'), `${siteOrigin}/`).toString();
+const pageUrl = new URL(withBase(`/breaches/${breach.id}/`), `${siteOrigin}/`).toString();
+const ogImageUrl = new URL(withBase('/og-image.png'), `${siteOrigin}/`).toString();
+const modifiedDate = breach.last_verified || breach.reported_date;
+
+const breachJsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: `${breach.organization} Data Breach`,
+    description: breach.summary,
+    datePublished: breach.reported_date,
+    dateModified: modifiedDate,
+    inLanguage: 'en-SG',
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': pageUrl,
+    },
+    image: ogImageUrl,
+    author: {
+      '@type': 'Organization',
+      name: 'leaklah.sg',
+      url: homeUrl,
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'leaklah.sg',
+      url: homeUrl,
+    },
+    about: [
+      { '@type': 'Organization', name: breach.organization },
+      { '@type': 'Thing', name: breach.sector },
+    ],
+    citation: breach.sources.map((s) => s.url),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Breach Explorer',
+        item: homeUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: `${breach.organization} Data Breach`,
+        item: pageUrl,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
   title={`${breach.organization} Data Breach`}
   description={breach.summary}
   currentPath={`/breaches/${breach.id}/`}
+  ogType="article"
+  publishedTime={breach.reported_date}
+  modifiedTime={modifiedDate}
+  jsonLd={breachJsonLd}
 >
   <section class="hero detail-hero">
     <div class="container">
