@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://leaklah.sg/schema/breaches.schema.json",
+  "title": "LeakLah.sg Data Breaches Dataset",
+  "description": "Schema for confirmed data breaches affecting individuals in Singapore, verified via authoritative sources.",
+  "type": "object",
+  "required": ["metadata", "breaches"],
+  "additionalProperties": false,
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["version", "last_updated", "coverage_start"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "type": "string" },
+        "last_updated": { "type": "string", "format": "date" },
+        "coverage_start": { "type": "string", "format": "date" },
+        "notes": { "type": "string" }
+      }
+    },
+    "breaches": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "organization",
+          "sector",
+          "breach_date",
+          "reported_date",
+          "data_categories",
+          "data_fields_exposed",
+          "nric_exposed",
+          "records_affected",
+          "breach_vector",
+          "summary",
+          "regulator_action",
+          "recommended_actions",
+          "status",
+          "last_verified",
+          "sources"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "organization": {
+            "type": "string",
+            "minLength": 2
+          },
+          "aliases": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "vendor_involved": {
+            "type": ["string", "null"]
+          },
+          "sector": {
+            "type": "string",
+            "enum": [
+              "Healthcare",
+              "Aviation & Transport",
+              "Telecom & Tech",
+              "Banking & Finance",
+              "Retail & E-Commerce",
+              "Government & Public",
+              "Education",
+              "Hospitality & Travel",
+              "Professional & B2B Services",
+              "Non-Profit & Community",
+              "Other"
+            ]
+          },
+          "breach_date": {
+            "type": "object",
+            "required": ["display", "precision"],
+            "additionalProperties": false,
+            "properties": {
+              "start": { "type": ["string", "null"], "format": "date" },
+              "end": { "type": ["string", "null"], "format": "date" },
+              "display": { "type": "string", "minLength": 2 },
+              "precision": {
+                "type": "string",
+                "enum": ["day", "month", "range", "unknown"]
+              }
+            }
+          },
+          "discovered_date": {
+            "type": ["string", "null"],
+            "format": "date"
+          },
+          "reported_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "data_categories": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "Personal / Identity",
+                "Contact Info",
+                "Financial",
+                "Health / Medical",
+                "Account Credentials",
+                "Employment / Education",
+                "Travel & Transactions",
+                "Other"
+              ]
+            }
+          },
+          "data_fields_exposed": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 2 }
+          },
+          "data_confirmed_unaffected": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "nric_exposed": {
+            "type": "string",
+            "enum": ["yes", "encrypted", "no", "unknown"]
+          },
+          "records_affected": {
+            "type": "object",
+            "required": ["count", "display", "unit", "is_estimate"],
+            "additionalProperties": false,
+            "properties": {
+              "count": { "type": ["integer", "null"], "minimum": 0 },
+              "display": { "type": "string", "minLength": 2 },
+              "unit": { "type": "string" },
+              "is_estimate": { "type": "boolean" }
+            }
+          },
+          "breach_vector": {
+            "type": "string",
+            "enum": [
+              "Unauthorized Access / Intrusion",
+              "Third-Party Vendor Breach",
+              "Ransomware / Extortion",
+              "Cloud / API Misconfiguration",
+              "Web Application Vulnerability",
+              "Unpatched / Legacy System",
+              "Phishing / Credential Compromise",
+              "Insider / Human Error",
+              "Unknown"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 20
+          },
+          "regulator_action": {
+            "type": "object",
+            "required": ["regulator", "status"],
+            "additionalProperties": false,
+            "properties": {
+              "regulator": { "type": ["string", "null"] },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "Under Investigation",
+                  "Notified",
+                  "Financial Penalty",
+                  "Directions Issued",
+                  "Voluntary Undertaking",
+                  "Warning",
+                  "None Reported"
+                ]
+              },
+              "fine_sgd": { "type": ["number", "null"], "minimum": 0 },
+              "decision_date": { "type": ["string", "null"], "format": "date" },
+              "case_ref": { "type": ["string", "null"] },
+              "notes": { "type": ["string", "null"] }
+            }
+          },
+          "recommended_actions": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 5 }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["Confirmed", "Developing", "PDPC Decision Published"]
+          },
+          "last_verified": {
+            "type": "string",
+            "format": "date"
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["type", "publisher", "title", "url", "published_date"],
+              "additionalProperties": false,
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["regulator", "primary_org", "news"]
+                },
+                "publisher": { "type": "string", "minLength": 2 },
+                "title": { "type": "string", "minLength": 5 },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "published_date": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

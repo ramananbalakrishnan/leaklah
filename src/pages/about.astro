@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { breaches, metadata, formatDate } from '../lib/breaches';
+---
+
+<BaseLayout
+  title="About & Sources"
+  description="Methodology, authoritative source verification standards, open-source data schema, and contribution guidelines for leaklah.sg."
+  currentPath="/about/"
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Methodology &amp; Editorial Standards
+      </div>
+      <h1 class="hero-title">Objective, Verifiable Public Breach Reporting</h1>
+      <p class="hero-subtitle">
+        <code>leaklah.sg</code> is an open-source public education project built to give Singapore residents a single,
+        searchable, neutral record of confirmed data breaches—paired with practical steps to stay safe.
+      </p>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container about-stack">
+      <div class="panel">
+        <h2>Authoritative Source Policy</h2>
+        <p>
+          Every incident published on <code>leaklah.sg</code> must cite <strong>at least one authoritative source</strong>
+          with a direct link and publication date. Our automated CI validation rejects unverified entries. We accept
+          three source tiers:
+        </p>
+        <div class="tier-grid">
+          <div class="tier-card">
+            <span class="badge badge-info">Tier 1 · Regulator / Gov</span>
+            <h3>Singapore Government &amp; Regulators</h3>
+            <p>
+              Official enforcement decisions, press releases, and advisories from PDPC, CSA / SingCERT, MAS, MOH, IMDA,
+              MOM, SPF, or GovTech / AskGov.
+            </p>
+          </div>
+          <div class="tier-card">
+            <span class="badge badge-accent">Tier 2 · Official Notice</span>
+            <h3>Primary Breached Organization</h3>
+            <p>
+              Direct breach notifications, media statements, SGX bourse filings, or security notices issued by the
+              affected organization or partner insurer.
+            </p>
+          </div>
+          <div class="tier-card">
+            <span class="badge">Tier 3 · News Report</span>
+            <h3>Established Newsrooms</h3>
+            <p>
+              Verified reporting from reputable outlets such as Channel NewsAsia (CNA), The Straits Times, The Business
+              Times, Reuters, or Bloomberg.
+            </p>
+          </div>
+        </div>
+        <p style="margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted);">
+          Unverified forum leaks, social media rumours, or ransomware leak-site claims without authoritative
+          confirmation are excluded.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>Scope &amp; Open Data Schema</h2>
+        <p>
+          Our initial registry begins from <strong>{formatDate(metadata.coverage_start)}</strong> and currently tracks
+          <strong>{breaches.length}</strong> confirmed incidents and PDPC enforcement publications (last verified
+          <strong>{formatDate(metadata.last_updated)}</strong>). We record both <em>when a breach occurred</em> and
+          <em>when it was publicly reported or published by the PDPC</em>, clearly distinguishing between confirmed
+          exposed data and data explicitly stated as unaffected.
+        </p>
+        <p>
+          All structured data is publicly auditable in GitHub under <code>data/breaches.json</code> and validated
+          against <code>data/schema.json</code> on every commit and pull request.
+        </p>
+        <div class="about-actions">
+          <a
+            href="https://github.com/ramananbalakrishnan/leaklah/blob/main/data/breaches.json"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+          >
+            Inspect breaches.json ↗
+          </a>
+          <a
+            href="https://github.com/ramananbalakrishnan/leaklah/blob/main/data/schema.json"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn"
+          >
+            View JSON Schema ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>Submit a Breach or Request a Correction</h2>
+        <p>
+          Spotted a newly confirmed Singapore data breach, a PDPC enforcement decision, or an update to an existing
+          entry (such as revised record counts or regulator findings)? Open a structured issue or Pull Request on GitHub
+          with your authoritative source URLs.
+        </p>
+        <div class="about-actions">
+          <a
+            href="https://github.com/ramananbalakrishnan/leaklah/issues/new/choose"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+          >
+            Submit Entry or Correction on GitHub ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="panel disclaimer-panel">
+        <h2>Disclaimer</h2>
+        <p style="margin-bottom: 0;">
+          <code>leaklah.sg</code> is an independent public-interest compilation for educational and informational
+          purposes only. It is not affiliated with the Personal Data Protection Commission (PDPC), the Cyber Security
+          Agency of Singapore (CSA), or any government body. Inclusion of an organization reflects publicly reported
+          incidents or published regulatory decisions from cited authoritative sources and does not constitute an
+          independent legal finding of liability or fault. If any factual detail is outdated or inaccurate, please submit
+          a correction with an authoritative reference and we will update it promptly.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .about-section {
+    padding: 2rem 0 1rem;
+  }
+
+  .about-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .about-stack h2 {
+    margin: 0 0 0.7rem;
+    font-size: 1.18rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .about-stack p {
+    margin: 0 0 0.85rem;
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  .about-stack code {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    padding: 0.1rem 0.36rem;
+    border-radius: 4px;
+    background: var(--bg-code);
+    color: var(--text);
+  }
+
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1rem;
+  }
+
+  .tier-card {
+    padding: 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+
+  .tier-card h3 {
+    margin: 0.2rem 0 0;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .tier-card p {
+    margin: 0;
+    font-size: 0.86rem;
+  }
+
+  .about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1rem;
+  }
+
+  .disclaimer-panel {
+    border-left: 3px solid var(--border-strong);
+  }
+
+  @media (max-width: 820px) {
+    .tier-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

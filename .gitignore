@@ -1,0 +1,15 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+.astro/
+
+# Logs & Environment
+npm-debug.log*
+.env
+.env.*
+
+# macOS Metadata
+.DS_Store
+Icon?
+Icon
+._*

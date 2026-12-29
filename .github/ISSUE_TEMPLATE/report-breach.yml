@@ -1,0 +1,71 @@
+name: Report or Update a Singapore Data Breach
+description: Submit a confirmed Singapore data breach or correction backed by authoritative sources.
+title: "[Breach] Organization Name (Month Year)"
+labels: ["data-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping keep **leaklah.sg** accurate and up to date!
+        **Important:** Only confirmed incidents backed by authoritative sources (the primary organization, Singapore regulators/government agencies such as PDPC/CSA/MAS/MOH, or established news outlets like CNA/The Straits Times) will be published.
+  - type: input
+    id: organization
+    attributes:
+      label: Organization Breached
+      placeholder: e.g., Example Corp Pte Ltd
+    validations:
+      required: true
+  - type: dropdown
+    id: sector
+    attributes:
+      label: Organization Sector
+      options:
+        - Healthcare
+        - Aviation & Transport
+        - Telecom & Tech
+        - Banking & Finance
+        - Retail & E-Commerce
+        - Government & Public
+        - Education
+        - Hospitality & Travel
+        - Professional & B2B Services
+        - Non-Profit & Community
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: Breach Date & Date Publicly Reported
+      placeholder: "Breach: ~Oct 2026 | Reported: 2026-11-06"
+    validations:
+      required: true
+  - type: input
+    id: records
+    attributes:
+      label: Number of Records Affected
+      placeholder: e.g., ~50,000 customers (or Undisclosed)
+    validations:
+      required: true
+  - type: textarea
+    id: data_exposed
+    attributes:
+      label: Data Fields Exposed (and whether NRIC / FIN was involved)
+      placeholder: List exact fields reported exposed, plus any data explicitly confirmed unaffected.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Authoritative Source URLs (Required)
+      description: Provide direct links to official notices, PDPC/CSA/MAS announcements, or CNA / Straits Times / Business Times articles.
+      placeholder: |
+        - https://www.pdpc.gov.sg/...
+        - https://www.channelnewsasia.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: regulator
+    attributes:
+      label: Regulator Action (Optional)
+      placeholder: e.g., PDPC notified / Under investigation / Fined S$50,000

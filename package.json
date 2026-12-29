@@ -1,0 +1,20 @@
+{
+  "name": "leaklah-sg",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public-interest static tracker of confirmed data breaches in Singapore (leaklah.sg)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run validate && astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/validate-data.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.7.0"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

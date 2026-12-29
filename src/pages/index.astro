@@ -1,0 +1,952 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  breaches,
+  metadata,
+  computeSummaryStats,
+  formatDate,
+  formatMonthYear,
+  formatNumberCompact,
+  formatCurrencySGD,
+  getNricLabel,
+  getSourceTierLabel,
+} from '../lib/breaches';
+
+const stats = computeSummaryStats(breaches);
+
+// Group default SSR view by Month-Year of reported_date
+const monthGroups = new Map<string, typeof breaches>();
+for (const b of breaches) {
+  const key = b.reported_date.slice(0, 7); // YYYY-MM
+  const arr = monthGroups.get(key) ?? [];
+  arr.push(b);
+  monthGroups.set(key, arr);
+}
+---
+
+<BaseLayout
+  title="leaklah.sg"
+  description="Objective, data-driven tracker of confirmed data breaches in Singapore since January 2026, backed strictly by authoritative sources."
+  currentPath="/"
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Singapore Data Breach Registry · Coverage from Jan 2026
+      </div>
+      <h1 class="hero-title">Confirmed Data Breaches in Singapore</h1>
+      <p class="hero-subtitle">
+        A public-interest, data-driven tracker documenting confirmed cybersecurity incidents and PDPC enforcement
+        decisions affecting people in Singapore. Every entry is verified strictly against authoritative primary
+        disclosures, regulators, or established newsrooms.
+      </p>
+      <div class="hero-actions">
+        <a href="#explorer" class="btn btn-primary">Explore Breaches ↓</a>
+        <a href="/tips/" class="btn">Protect Yourself (SG Guide)</a>
+        <a href="/about/" class="btn">Verification Policy</a>
+      </div>
+
+      <div class="kpi-grid" aria-label="Dataset summary statistics">
+        <div class="kpi-card">
+          <div class="kpi-label">Incidents Tracked</div>
+          <div class="kpi-value">{stats.totalIncidents}</div>
+          <div class="kpi-note">Reported / published since Jan 2026</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Known Records Affected</div>
+          <div class="kpi-value danger">{formatNumberCompact(stats.totalKnownRecords)}+</div>
+          <div class="kpi-note">
+            Across {stats.disclosedCountIncidents} incidents with disclosed counts
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">NRIC / FIN Exposed</div>
+          <div class="kpi-value warn">{stats.nricIncidents}</div>
+          <div class="kpi-note">Incidents exposing plain or encrypted IDs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">PDPC Fines Published</div>
+          <div class="kpi-value accent">{formatCurrencySGD(stats.totalFinesSgd)}</div>
+          <div class="kpi-note">Across {stats.finedCount} published 2026 decisions</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="explorer" class="explorer-section">
+    <div class="container">
+      <!-- Search, Quick Filters & Sort Toolbar -->
+      <div class="toolbar panel">
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"></circle>
+              <path d="M20 20l-3.8-3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+            </svg>
+            <input
+              id="breach-search"
+              type="search"
+              class="search-input"
+              placeholder="Search organization, vendor (e.g. Yotpo, Amadeus), NRIC, or exposed data..."
+              aria-label="Search data breaches by organization, vendor, or data type"
+              autocomplete="off"
+            />
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </div>
+
+          <div class="sort-wrap">
+            <label for="breach-sort" class="sort-label mono">Sort</label>
+            <select id="breach-sort" class="sort-select" aria-label="Sort incidents">
+              <option value="reported_desc">Newest Reported</option>
+              <option value="records_desc">Most Records Affected</option>
+              <option value="org_asc">Organization (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="tab-bar" role="tablist" aria-label="Categorize breaches">
+            <button
+              type="button"
+              role="tab"
+              class="tab-btn active"
+              data-tab="date"
+              aria-selected="true"
+            >
+              <span class="tab-icon" aria-hidden="true">◷</span>
+              By Date Reported
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="tab-btn"
+              data-tab="sector"
+              aria-selected="false"
+            >
+              <span class="tab-icon" aria-hidden="true">▦</span>
+              By Organization Sector
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="tab-btn"
+              data-tab="datatype"
+              aria-selected="false"
+            >
+              <span class="tab-icon" aria-hidden="true">◈</span>
+              By Type of Data
+            </button>
+          </div>
+
+          <div class="filter-chips" role="group" aria-label="Quick filters">
+            <button type="button" class="chip-btn active" data-filter="all">All</button>
+            <button type="button" class="chip-btn" data-filter="nric">NRIC / FIN</button>
+            <button type="button" class="chip-btn" data-filter="fined">PDPC Fined</button>
+            <button type="button" class="chip-btn" data-filter="vendor">3rd-Party Vendor</button>
+          </div>
+        </div>
+
+        <div class="status-bar">
+          <div id="result-status" class="mono">
+            Showing <strong>{breaches.length}</strong> of <strong>{breaches.length}</strong> verified incidents
+          </div>
+          <div class="mono status-meta">
+            Last verified: {formatDate(metadata.last_updated)}
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Overview Bar (shown dynamically for Sector & Data Type tabs) -->
+      <div id="group-overview" class="group-overview" hidden></div>
+
+      <!-- Results Container (SSR default = By Date Reported) -->
+      <div id="breach-results" class="results-root">
+        {
+          [...monthGroups.entries()].map(([ym, items]) => (
+            <section class="group-section">
+              <div class="group-header">
+                <h2 class="group-title">{formatMonthYear(`${ym}-01`)}</h2>
+                <span class="badge badge-mono">
+                  {items.length} {items.length === 1 ? 'incident' : 'incidents'}
+                </span>
+              </div>
+              <div class="cards-grid">
+                {items.map((b) => {
+                  const nric = getNricLabel(b.nric_exposed);
+                  return (
+                    <article class="breach-card">
+                      <div class="breach-card-top">
+                        <div class="breach-org-wrap">
+                          <h3 class="breach-org">
+                            <a href={`/breaches/${b.id}/`}>{b.organization}</a>
+                          </h3>
+                          {b.vendor_involved && (
+                            <span class="breach-vendor">Via third-party: {b.vendor_involved}</span>
+                          )}
+                        </div>
+                        <div class="breach-badges">
+                          <span class="badge badge-accent">{b.sector}</span>
+                          <span
+                            class:list={[
+                              'badge',
+                              b.status === 'PDPC Decision Published'
+                                ? 'badge-info'
+                                : b.status === 'Developing'
+                                  ? 'badge-warn'
+                                  : '',
+                            ]}
+                          >
+                            {b.status}
+                          </span>
+                          {b.regulator_action.fine_sgd && (
+                            <span class="badge badge-danger badge-mono">
+                              Fined {formatCurrencySGD(b.regulator_action.fine_sgd)}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div class="breach-metrics">
+                        <div class="metric-item">
+                          <span class="metric-k">Reported</span>
+                          <span class="metric-v">{formatDate(b.reported_date)}</span>
+                        </div>
+                        <div class="metric-item">
+                          <span class="metric-k">Breach Window</span>
+                          <span class="metric-v">{b.breach_date.display}</span>
+                        </div>
+                        <div class="metric-item">
+                          <span class="metric-k">Records Affected</span>
+                          <span class="metric-v">{b.records_affected.display}</span>
+                        </div>
+                        <div class="metric-item">
+                          <span class="metric-k">NRIC / FIN</span>
+                          <span class="metric-v">
+                            <span class={`badge badge-${nric.tone}`}>{nric.text}</span>
+                          </span>
+                        </div>
+                      </div>
+
+                      <p class="breach-summary">{b.summary}</p>
+
+                      <div class="breach-tags" aria-label="Exposed data categories">
+                        {b.data_categories.map((cat) => (
+                          <span class="data-chip">{cat}</span>
+                        ))}
+                      </div>
+
+                      <div class="breach-footer">
+                        <div class="source-pills">
+                          <span class="source-label">Sources:</span>
+                          {b.sources.map((src) => (
+                            <a
+                              href={src.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              class="source-pill"
+                              data-tier={src.type}
+                              title={`${getSourceTierLabel(src.type)}: ${src.title}`}
+                            >
+                              {src.publisher} ↗
+                            </a>
+                          ))}
+                        </div>
+                        <a href={`/breaches/${b.id}/`} class="card-cta">
+                          View full report →
+                        </a>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Embedded verified dataset for instant client-side search, tab grouping, filtering & sorting -->
+  <script id="breaches-data" type="application/json" set:html={JSON.stringify(breaches)} />
+</BaseLayout>
+
+<style>
+  .explorer-section {
+    padding: 2rem 0 1rem;
+  }
+
+  .toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .search-row {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .search-input-wrap {
+    position: relative;
+    flex: 1 1 320px;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.85rem;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 0.7rem 2.4rem 0.7rem 2.6rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-bg);
+  }
+
+  .search-kbd {
+    position: absolute;
+    right: 0.7rem;
+    padding: 0.12rem 0.42rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    pointer-events: none;
+  }
+
+  .sort-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .sort-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+
+  .sort-select {
+    padding: 0.66rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+  }
+
+  .tab-bar {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0.28rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-subtle);
+    border: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.48rem 0.85rem;
+    border-radius: 5px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--text);
+  }
+
+  .tab-btn.active {
+    background: var(--bg-elevated);
+    color: var(--accent);
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .filter-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.38rem;
+  }
+
+  .chip-btn {
+    padding: 0.38rem 0.72rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .chip-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .chip-btn.active {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .status-bar strong {
+    color: var(--text);
+  }
+
+  /* Group overview pills / breakdown bars */
+  .group-overview {
+    margin-bottom: 1.5rem;
+  }
+
+  :global(.overview-panel) {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  :global(.overview-title) {
+    margin: 0 0 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+
+  :global(.overview-bars) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 0.65rem;
+  }
+
+  :global(.overview-item) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    padding: 0.62rem 0.78rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.15s ease;
+  }
+
+  :global(.overview-item:hover) {
+    border-color: var(--accent);
+    text-decoration: none;
+  }
+
+  :global(.overview-item-top) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  :global(.overview-track) {
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+  }
+
+  :global(.overview-fill) {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--accent);
+  }
+
+  .results-root {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  :global(.group-section) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    scroll-margin-top: 84px;
+  }
+
+  :global(.group-header) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  :global(.group-title) {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  :global(.cards-grid) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem;
+  }
+
+  :global(.empty-state) {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    background: var(--bg-elevated);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+  }
+
+  :global(.empty-state h3) {
+    margin: 0 0 0.4rem;
+    color: var(--text);
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    const rawEl = document.getElementById('breaches-data');
+    if (!rawEl) return;
+    const allBreaches = JSON.parse(rawEl.textContent || '[]');
+
+    const searchInput = document.getElementById('breach-search');
+    const sortSelect = document.getElementById('breach-sort');
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn'));
+    const filterButtons = Array.from(document.querySelectorAll('.chip-btn'));
+    const resultsEl = document.getElementById('breach-results');
+    const overviewEl = document.getElementById('group-overview');
+    const statusEl = document.getElementById('result-status');
+
+    let state = {
+      query: '',
+      tab: 'date', // 'date' | 'sector' | 'datatype'
+      filter: 'all', // 'all' | 'nric' | 'fined' | 'vendor'
+      sort: 'reported_desc',
+    };
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function slugify(str) {
+      return 'grp-' + String(str).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    }
+
+    function formatDate(iso) {
+      if (!iso) return 'Unknown';
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      return dt.toLocaleDateString('en-SG', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+        timeZone: 'UTC',
+      });
+    }
+
+    function formatMonthYear(ym) {
+      const [y, m] = ym.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, 1));
+      return dt.toLocaleDateString('en-SG', {
+        month: 'long',
+        year: 'numeric',
+        timeZone: 'UTC',
+      });
+    }
+
+    function formatCurrency(val) {
+      return 'S$' + Number(val).toLocaleString('en-SG');
+    }
+
+    function getNricBadge(val) {
+      if (val === 'yes') return { text: 'NRIC / FIN Exposed', tone: 'danger' };
+      if (val === 'encrypted') return { text: 'NRIC Exposed (Encrypted)', tone: 'warn' };
+      if (val === 'no') return { text: 'No NRIC Exposed', tone: 'safe' };
+      return { text: 'NRIC Exposure Unknown', tone: 'neutral' };
+    }
+
+    function getTierLabel(type) {
+      if (type === 'regulator') return 'Regulator / Gov';
+      if (type === 'primary_org') return 'Official Notice';
+      return 'News Report';
+    }
+
+    function renderCard(b) {
+      const nric = getNricBadge(b.nric_exposed);
+      const statusClass =
+        b.status === 'PDPC Decision Published'
+          ? 'badge-info'
+          : b.status === 'Developing'
+            ? 'badge-warn'
+            : '';
+
+      const fineHtml = b.regulator_action && b.regulator_action.fine_sgd
+        ? `<span class="badge badge-danger badge-mono">Fined ${escapeHtml(formatCurrency(b.regulator_action.fine_sgd))}</span>`
+        : '';
+
+      const vendorHtml = b.vendor_involved
+        ? `<span class="breach-vendor">Via third-party: ${escapeHtml(b.vendor_involved)}</span>`
+        : '';
+
+      const tagsHtml = (b.data_categories || [])
+        .map((c) => `<span class="data-chip">${escapeHtml(c)}</span>`)
+        .join('');
+
+      const sourcesHtml = (b.sources || [])
+        .map(
+          (src) =>
+            `<a href="${escapeHtml(src.url)}" target="_blank" rel="noopener noreferrer" class="source-pill" data-tier="${escapeHtml(src.type)}" title="${escapeHtml(getTierLabel(src.type) + ': ' + src.title)}">${escapeHtml(src.publisher)} ↗</a>`
+        )
+        .join('');
+
+      return `
+        <article class="breach-card">
+          <div class="breach-card-top">
+            <div class="breach-org-wrap">
+              <h3 class="breach-org">
+                <a href="/breaches/${escapeHtml(b.id)}/">${escapeHtml(b.organization)}</a>
+              </h3>
+              ${vendorHtml}
+            </div>
+            <div class="breach-badges">
+              <span class="badge badge-accent">${escapeHtml(b.sector)}</span>
+              <span class="badge ${statusClass}">${escapeHtml(b.status)}</span>
+              ${fineHtml}
+            </div>
+          </div>
+
+          <div class="breach-metrics">
+            <div class="metric-item">
+              <span class="metric-k">Reported</span>
+              <span class="metric-v">${escapeHtml(formatDate(b.reported_date))}</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-k">Breach Window</span>
+              <span class="metric-v">${escapeHtml(b.breach_date.display)}</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-k">Records Affected</span>
+              <span class="metric-v">${escapeHtml(b.records_affected.display)}</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-k">NRIC / FIN</span>
+              <span class="metric-v"><span class="badge badge-${nric.tone}">${escapeHtml(nric.text)}</span></span>
+            </div>
+          </div>
+
+          <p class="breach-summary">${escapeHtml(b.summary)}</p>
+
+          <div class="breach-tags" aria-label="Exposed data categories">${tagsHtml}</div>
+
+          <div class="breach-footer">
+            <div class="source-pills">
+              <span class="source-label">Sources:</span>
+              ${sourcesHtml}
+            </div>
+            <a href="/breaches/${escapeHtml(b.id)}/" class="card-cta">View full report →</a>
+          </div>
+        </article>
+      `;
+    }
+
+    function applyFiltersAndSort() {
+      const q = state.query.trim().toLowerCase();
+
+      let list = allBreaches.filter((b) => {
+        if (state.filter === 'nric' && b.nric_exposed !== 'yes' && b.nric_exposed !== 'encrypted') {
+          return false;
+        }
+        if (state.filter === 'fined' && !(b.regulator_action && b.regulator_action.fine_sgd > 0)) {
+          return false;
+        }
+        if (state.filter === 'vendor' && !b.vendor_involved) {
+          return false;
+        }
+
+        if (!q) return true;
+
+        const haystack = [
+          b.organization,
+          ...(b.aliases || []),
+          b.vendor_involved || '',
+          b.sector,
+          b.breach_vector,
+          b.summary,
+          ...(b.data_categories || []),
+          ...(b.data_fields_exposed || []),
+          b.regulator_action ? b.regulator_action.regulator || '' : '',
+          b.regulator_action ? b.regulator_action.status || '' : '',
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        return haystack.includes(q);
+      });
+
+      list = [...list].sort((a, b) => {
+        if (state.sort === 'records_desc') {
+          const ac = a.records_affected.count ?? -1;
+          const bc = b.records_affected.count ?? -1;
+          if (bc !== ac) return bc - ac;
+          return b.reported_date.localeCompare(a.reported_date);
+        }
+        if (state.sort === 'org_asc') {
+          return a.organization.localeCompare(b.organization);
+        }
+        return b.reported_date.localeCompare(a.reported_date);
+      });
+
+      return list;
+    }
+
+    function render() {
+      const filtered = applyFiltersAndSort();
+
+      if (statusEl) {
+        statusEl.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${allBreaches.length}</strong> verified incidents`;
+      }
+
+      if (filtered.length === 0) {
+        if (overviewEl) {
+          overviewEl.hidden = true;
+          overviewEl.innerHTML = '';
+        }
+        if (resultsEl) {
+          resultsEl.innerHTML = `
+            <div class="empty-state">
+              <h3>No matching incidents found</h3>
+              <p>Try clearing your search term or switching the active filter pill.</p>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      const groups = new Map();
+
+      if (state.tab === 'date') {
+        for (const b of filtered) {
+          const ym = b.reported_date.slice(0, 7);
+          const label = formatMonthYear(ym);
+          if (!groups.has(label)) groups.set(label, []);
+          groups.get(label).push(b);
+        }
+        if (overviewEl) {
+          overviewEl.hidden = true;
+          overviewEl.innerHTML = '';
+        }
+      } else if (state.tab === 'sector') {
+        for (const b of filtered) {
+          if (!groups.has(b.sector)) groups.set(b.sector, []);
+          groups.get(b.sector).push(b);
+        }
+        const sortedEntries = [...groups.entries()].sort(
+          (a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])
+        );
+        groups.clear();
+        for (const [k, v] of sortedEntries) groups.set(k, v);
+
+        const maxCount = Math.max(...sortedEntries.map(([, v]) => v.length), 1);
+        if (overviewEl) {
+          overviewEl.hidden = false;
+          overviewEl.innerHTML = `
+            <div class="overview-panel">
+              <div class="overview-title">Incidents by Organization Sector — click to jump</div>
+              <div class="overview-bars">
+                ${sortedEntries
+                  .map(([sector, items]) => {
+                    const pct = Math.round((items.length / maxCount) * 100);
+                    return `
+                      <a href="#${slugify(sector)}" class="overview-item">
+                        <div class="overview-item-top">
+                          <span>${escapeHtml(sector)}</span>
+                          <span class="mono" style="color: var(--accent); font-size: 0.78rem;">${items.length}</span>
+                        </div>
+                        <div class="overview-track"><div class="overview-fill" style="width: ${pct}%"></div></div>
+                      </a>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        }
+      } else if (state.tab === 'datatype') {
+        for (const b of filtered) {
+          for (const cat of b.data_categories || []) {
+            if (!groups.has(cat)) groups.set(cat, []);
+            groups.get(cat).push(b);
+          }
+        }
+        const sortedEntries = [...groups.entries()].sort(
+          (a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0])
+        );
+        groups.clear();
+        for (const [k, v] of sortedEntries) groups.set(k, v);
+
+        const maxCount = Math.max(...sortedEntries.map(([, v]) => v.length), 1);
+        if (overviewEl) {
+          overviewEl.hidden = false;
+          overviewEl.innerHTML = `
+            <div class="overview-panel">
+              <div class="overview-title">Incidents by Type of Data Exposed (incidents may span multiple categories)</div>
+              <div class="overview-bars">
+                ${sortedEntries
+                  .map(([cat, items]) => {
+                    const pct = Math.round((items.length / maxCount) * 100);
+                    return `
+                      <a href="#${slugify(cat)}" class="overview-item">
+                        <div class="overview-item-top">
+                          <span>${escapeHtml(cat)}</span>
+                          <span class="mono" style="color: var(--accent); font-size: 0.78rem;">${items.length}</span>
+                        </div>
+                        <div class="overview-track"><div class="overview-fill" style="width: ${pct}%"></div></div>
+                      </a>
+                    `;
+                  })
+                  .join('')}
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      if (resultsEl) {
+        resultsEl.innerHTML = [...groups.entries()]
+          .map(
+            ([label, items]) => `
+            <section class="group-section" id="${slugify(label)}">
+              <div class="group-header">
+                <h2 class="group-title">${escapeHtml(label)}</h2>
+                <span class="badge badge-mono">${items.length} ${items.length === 1 ? 'incident' : 'incidents'}</span>
+              </div>
+              <div class="cards-grid">
+                ${items.map(renderCard).join('')}
+              </div>
+            </section>
+          `
+          )
+          .join('');
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        state.query = e.target.value || '';
+        render();
+      });
+    }
+
+    if (sortSelect) {
+      sortSelect.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        render();
+      });
+    }
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.tab = btn.dataset.tab || 'date';
+        tabButtons.forEach((b) => {
+          const isAct = b === btn;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-selected', String(isAct));
+        });
+        render();
+      });
+    });
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter || 'all';
+        filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        render();
+      });
+    });
+
+    // Keyboard shortcut "/" to focus search
+    document.addEventListener('keydown', (e) => {
+      if (
+        e.key === '/' &&
+        document.activeElement !== searchInput &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName || '')
+      ) {
+        e.preventDefault();
+        searchInput?.focus();
+      }
+    });
+  })();
+</script>

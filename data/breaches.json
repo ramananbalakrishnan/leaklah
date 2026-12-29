@@ -1,0 +1,1370 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "last_updated": "2026-12-29",
+    "coverage_start": "2026-01-01",
+    "notes": "Confirmed data breaches and PDPC enforcement publications reported in Singapore from January 2026 onwards. Every entry is verified against at least one authoritative source (primary breached organization, Singapore government/regulator, or established news outlet)."
+  },
+  "breaches": [
+    {
+      "id": "2026-12-mount-alvernia-hospital",
+      "organization": "Mount Alvernia Hospital",
+      "aliases": ["MAH"],
+      "vendor_involved": null,
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": "2026-12-24",
+        "end": "2026-12-24",
+        "display": "24 Dec 2026 (detected)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-24",
+      "reported_date": "2026-12-26",
+      "data_categories": ["Personal / Identity", "Contact Info"],
+      "data_fields_exposed": [
+        "Full Name",
+        "Phone Number",
+        "Encrypted NRIC Number",
+        "Date of Birth"
+      ],
+      "data_confirmed_unaffected": [
+        "Clinical and medical records",
+        "Financial and payment information"
+      ],
+      "nric_exposed": "encrypted",
+      "records_affected": {
+        "count": 12300,
+        "display": "~12,300 patient records",
+        "unit": "patient records",
+        "is_estimate": true
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Mount Alvernia Hospital detected unauthorized access to an online services portal on 24 December 2026. Forensic investigations indicated that roughly 12,300 patient records containing names, phone numbers, dates of birth, and encrypted NRIC numbers may have been accessed, while clinical medical records and financial data remained unaffected.",
+      "regulator_action": {
+        "regulator": "PDPC / CSA / MOH / SPF",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Hospital notified PDPC, CSA, MOH, and the Singapore Police Force; forensic investigation ongoing."
+      },
+      "recommended_actions": [
+        "Be alert to phishing calls, SMSes, or emails impersonating hospital staff or healthcare agencies.",
+        "Install and update the ScamShield app to filter suspicious calls and messages.",
+        "Do not share OTPs, Singpass credentials, or payment details over unsolicited phone calls."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "More than 12,000 patient records accessed in Mount Alvernia Hospital IT security incident",
+          "url": "https://www.straitstimes.com/singapore/more-than-12000-patient-records-accessed-in-mount-alvernia-hospital-it-security-incident",
+          "published_date": "2026-12-28"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Mount Alvernia Hospital experiencing IT security incident",
+          "url": "https://www.straitstimes.com/singapore/mount-alvernia-hospital-experiencing-it-security-incident",
+          "published_date": "2026-12-26"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-nhg-health",
+      "organization": "NHG Health",
+      "aliases": ["National Healthcare Group", "Synapxe"],
+      "vendor_involved": "External cloud feedback survey application vendor",
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": "2026-08-01",
+        "end": "2026-09-30",
+        "display": "Aug – Sep 2026 (three occasions)",
+        "precision": "range"
+      },
+      "discovered_date": "2026-12-22",
+      "reported_date": "2026-12-24",
+      "data_categories": ["Personal / Identity", "Contact Info", "Health / Medical"],
+      "data_fields_exposed": [
+        "Full Name",
+        "NRIC Number",
+        "Contact Details",
+        "Age",
+        "Administrative Codes for Chronic Diseases"
+      ],
+      "data_confirmed_unaffected": [
+        "Clinical patient medical records",
+        "Credit card details",
+        "Banking information"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 1100000,
+        "display": "~1,100,000 individuals",
+        "unit": "individuals",
+        "is_estimate": true
+      },
+      "breach_vector": "Web Application Vulnerability",
+      "summary": "Unauthorized access occurred across three occasions in August and September 2026 on NHG Health's Customer Relationship Management (CRM) system via an internet-facing feedback survey app hosted in an external cloud environment, involving session-key misuse. Approximately 1.1 million individuals had personal particulars and administrative chronic disease codes accessed; core medical records and banking details were stored separately and unaffected.",
+      "regulator_action": {
+        "regulator": "MOH / CSA / PDPC",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Jointly investigated with national healthtech agency Synapxe and cybersecurity authorities."
+      },
+      "recommended_actions": [
+        "Treat unsolicited health, insurance, or MOH/hospital calls referencing your NRIC or chronic conditions with high caution.",
+        "Enable ScamShield and verify official healthcare communications through HealthHub or published hospital hotlines.",
+        "Monitor your Singpass login activity and ensure biometric/app-based 2FA is active."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "NHG cybersecurity incident: Personal data of 1.1 million individuals accessed",
+          "url": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
+          "published_date": "2026-12-24"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Personal info of 1.1m people accessed in cyberbreach of NHG Health's customer management system",
+          "url": "https://www.straitstimes.com/singapore/personal-info-of-1-1m-people-accessed-in-cyberbreach-of-nhg-healths-customer-management-system",
+          "published_date": "2026-12-24"
+        },
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "Cyberattacks on NHG Health affect 1.1 million people",
+          "url": "https://www.businesstimes.com.sg/companies-markets/cyberattacks-nhg-health-affect-1-1-million-people",
+          "published_date": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-ikea-singapore",
+      "organization": "IKEA Singapore",
+      "aliases": ["IKEA"],
+      "vendor_involved": "Yotpo",
+      "sector": "Retail & E-Commerce",
+      "breach_date": {
+        "start": "2026-12-01",
+        "end": "2026-12-14",
+        "display": "Dec 2026 (notified 14 Dec)",
+        "precision": "month"
+      },
+      "discovered_date": "2026-12-14",
+      "reported_date": "2026-12-20",
+      "data_categories": ["Personal / Identity", "Contact Info", "Travel & Transactions"],
+      "data_fields_exposed": [
+        "First Name & Last Initial",
+        "Email Address",
+        "Country of Location",
+        "Product Reviews & Ratings",
+        "Order Numbers & Order Dates"
+      ],
+      "data_confirmed_unaffected": [
+        "Payment and credit card details",
+        "Account passwords",
+        "Government identification / NRIC numbers"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed (reviewers)",
+        "unit": "customers",
+        "is_estimate": false
+      },
+      "breach_vector": "Third-Party Vendor Breach",
+      "summary": "IKEA Singapore disclosed that customer information from product reviews submitted on its website and app was exposed following a third-party breach at reviews vendor Yotpo. Exposed records contained partial names, email addresses, review text, and order numbers, with no payment details or passwords affected.",
+      "regulator_action": {
+        "regulator": "PDPC / CSA",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "PDPC and CSA engaged affected retailers following the Yotpo supply-chain incident."
+      },
+      "recommended_actions": [
+        "Watch out for fake delivery, refund, or invoice emails quoting legitimate IKEA order numbers.",
+        "Verify order issues directly inside the official IKEA app or website rather than clicking email links."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "IKEA Singapore customer data exposed in data breach at third-party vendor Yotpo",
+          "url": "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826",
+          "published_date": "2026-12-20"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "IKEA customer info exposed after data breach at third-party vendor Yotpo",
+          "url": "https://www.straitstimes.com/singapore/ikea-customer-info-exposed-after-data-breach-at-third-party-vendor-yotpo",
+          "published_date": "2026-12-20"
+        },
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "IKEA customer info exposed after data breach at third-party vendor Yotpo",
+          "url": "https://www.businesstimes.com.sg/singapore/ikea-customer-info-exposed-after-data-breach-third-party-vendor-yotpo",
+          "published_date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-seedly",
+      "organization": "Seedly",
+      "aliases": ["Seedly Pte Ltd"],
+      "vendor_involved": null,
+      "sector": "Banking & Finance",
+      "breach_date": {
+        "start": "2026-12-15",
+        "end": "2026-12-15",
+        "display": "15 Dec 2026 (detected)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-15",
+      "reported_date": "2026-12-18",
+      "data_categories": ["Personal / Identity", "Contact Info", "Financial"],
+      "data_fields_exposed": [
+        "Full Name",
+        "Email Address",
+        "Phone Number",
+        "Linked Account Names & Types (legacy feature)",
+        "Account Balances & Transaction Records (legacy feature)",
+        "Account Numbers & Masked Card Details (legacy feature)"
+      ],
+      "data_confirmed_unaffected": [
+        "Seedly account passwords",
+        "Full unmasked credit card numbers"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed",
+        "unit": "users",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Personal finance community platform Seedly detected unauthorized access to user data on 15 December 2026 and contained the issue the same day. Beyond names, emails, and phone numbers, users of its retired expense-tracking feature had linked bank and insurance account balances, transaction logs, and account numbers exposed.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Seedly notified PDPC and disabled legacy financial aggregator connection paths."
+      },
+      "recommended_actions": [
+        "Enable Bank Money Lock and real-time transaction alerts on all Singapore bank accounts previously linked to Seedly.",
+        "Be wary of targeted bank-impersonation scams that accurately cite your bank name, account balance, or recent spending.",
+        "Review and revoke any unused third-party financial data connections."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Seedly hit by data breach; some users' financial account details and personal information exposed",
+          "url": "https://www.straitstimes.com/singapore/seedly-hit-by-data-breach-some-users-financial-account-details-personal-information-exposed",
+          "published_date": "2026-12-18"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Seedly hit by data breach affecting personal and financial account details",
+          "url": "https://www.channelnewsasia.com/singapore/seedly-data-breach-cyberattack-banking-finance-6726886",
+          "published_date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-moneymax",
+      "organization": "MoneyMax Financial Services",
+      "aliases": ["MoneyMax"],
+      "vendor_involved": null,
+      "sector": "Retail & E-Commerce",
+      "breach_date": {
+        "start": "2026-12-16",
+        "end": "2026-12-16",
+        "display": "16 Dec 2026 (detected)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-16",
+      "reported_date": "2026-12-18",
+      "data_categories": ["Other"],
+      "data_fields_exposed": [
+        "Under forensic investigation (server-stored data)"
+      ],
+      "data_confirmed_unaffected": [
+        "Core retail and pawnbroking operations remained operational"
+      ],
+      "nric_exposed": "unknown",
+      "records_affected": {
+        "count": null,
+        "display": "Under investigation",
+        "unit": "records",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "SGX-listed pawnbroker and luxury retailer MoneyMax disclosed on 18 December 2026 that it detected unauthorized access activity on certain servers on 16 December 2026. Containment measures were activated and digital forensics consultants were appointed to determine whether customer or employee personal data was accessed.",
+      "regulator_action": {
+        "regulator": "SGX / PDPC",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Disclosed via SGX filing; forensic assessment of personal data impact ongoing."
+      },
+      "recommended_actions": [
+        "Monitor official announcements from MoneyMax for updated scope findings.",
+        "Exercise caution with unexpected SMSes or calls claiming to be from pawnbroking or jewellery redemption desks."
+      ],
+      "status": "Developing",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "MoneyMax hit by cybersecurity breach, containment measures activated",
+          "url": "https://www.straitstimes.com/singapore/moneymax-hit-by-cybersecurity-breach-containment-measures-activated",
+          "published_date": "2026-12-18"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-robinsons",
+      "organization": "Robinsons Singapore",
+      "aliases": ["Robinsons", "R List"],
+      "vendor_involved": "Yotpo",
+      "sector": "Retail & E-Commerce",
+      "breach_date": {
+        "start": "2026-12-01",
+        "end": "2026-12-11",
+        "display": "Dec 2026 (alerted 11 Dec)",
+        "precision": "month"
+      },
+      "discovered_date": "2026-12-11",
+      "reported_date": "2026-12-17",
+      "data_categories": ["Personal / Identity", "Contact Info", "Travel & Transactions"],
+      "data_fields_exposed": [
+        "Full Name",
+        "Email Address",
+        "Mobile Number",
+        "Order & Product Details"
+      ],
+      "data_confirmed_unaffected": [
+        "Payment and financial details"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed (R List members)",
+        "unit": "loyalty members",
+        "is_estimate": false
+      },
+      "breach_vector": "Third-Party Vendor Breach",
+      "summary": "Online department store Robinsons notified R List loyalty members on 17 December 2026 that their personal and order details were exposed through a breach at third-party loyalty vendor Yotpo. Robinsons confirmed its internal systems and payment data were unaffected and rotated secure API connections.",
+      "regulator_action": {
+        "regulator": "PDPC / CSA",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Part of the broader December 2026 Yotpo third-party vendor breach affecting Singapore retailers."
+      },
+      "recommended_actions": [
+        "Watch for phishing emails or SMSes posing as Robinsons loyalty rewards or parcel delivery alerts.",
+        "Avoid clicking shortened links in unexpected order notifications."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Data breach at Robinsons' loyalty vendor Yotpo hits customer details; no payment data affected",
+          "url": "https://www.straitstimes.com/singapore/data-breach-at-robinsons-loyalty-vendor-yotpo-hits-customer-details-no-payment-data-affected",
+          "published_date": "2026-12-17"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-beyond-the-vines",
+      "organization": "Beyond The Vines",
+      "aliases": ["BTV"],
+      "vendor_involved": "Yotpo",
+      "sector": "Retail & E-Commerce",
+      "breach_date": {
+        "start": "2026-12-01",
+        "end": "2026-12-11",
+        "display": "Dec 2026 (alerted 11 Dec)",
+        "precision": "month"
+      },
+      "discovered_date": "2026-12-11",
+      "reported_date": "2026-12-16",
+      "data_categories": ["Personal / Identity", "Contact Info", "Travel & Transactions"],
+      "data_fields_exposed": [
+        "Email Address",
+        "Customer Name (where available)",
+        "Phone Number (where available)",
+        "Order Numbers, Dates & Purchased Products"
+      ],
+      "data_confirmed_unaffected": [
+        "Passwords",
+        "Payment card and banking details",
+        "NRIC / ID numbers",
+        "Postal addresses"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed (SG storefront)",
+        "unit": "customers",
+        "is_estimate": false
+      },
+      "breach_vector": "Third-Party Vendor Breach",
+      "summary": "Singapore design label Beyond The Vines published a security notice after third-party reviews and loyalty vendor Yotpo alerted it on 11 December 2026 to unauthorized access. Customer email addresses—and for some shoppers, names, phone numbers, and order histories—were exposed, while passwords, payment cards, and NRICs were unaffected.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Security notice issued directly on Beyond The Vines' website following Yotpo containment confirmation."
+      },
+      "recommended_actions": [
+        "Verify any order refund, giveaway, or loyalty emails directly at beyondthevines.com.",
+        "Remain alert to phishing messages referencing past purchases."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "primary_org",
+          "publisher": "Beyond The Vines",
+          "title": "Beyond The Vines Security Notice (Yotpo Third-Party Incident)",
+          "url": "https://www.beyondthevines.com/pages/security-notice",
+          "published_date": "2026-12-16"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Third-party vendor Yotpo breach affects Singapore retailers",
+          "url": "https://www.channelnewsasia.com/singapore/ikea-singapore-customer-data-exposed-data-breach-yotpo-6727826",
+          "published_date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-parking-sg",
+      "organization": "Parking.sg (Open Government Products)",
+      "aliases": ["OGP", "URA / HDB / JTC Parking.sg"],
+      "vendor_involved": "Auth0 (configuration gap)",
+      "sector": "Government & Public",
+      "breach_date": {
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "display": "12 Dec 2026 (7:47–8:00 PM)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-12",
+      "reported_date": "2026-12-15",
+      "data_categories": ["Travel & Transactions"],
+      "data_fields_exposed": [
+        "Vehicle Licence Plate Numbers",
+        "Parking Locations & Timestamps",
+        "Parking Fees Paid"
+      ],
+      "data_confirmed_unaffected": [
+        "Names, phone numbers, and email addresses",
+        "NRIC / FIN numbers",
+        "Credit card and payment details"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": 47820,
+        "display": "47,820 parking sessions (38,679 vehicles)",
+        "unit": "parking session records",
+        "is_estimate": false
+      },
+      "breach_vector": "Cloud / API Misconfiguration",
+      "summary": "An unauthorized actor accessed an internal agency administration portal for Parking.sg for 13 minutes on 12 December 2026 due to an Auth0 login configuration and API authorization gap. A total of 47,820 parking session records covering 38,679 unique vehicle numbers were viewed, with no personal contact, NRIC, or payment data exposed.",
+      "regulator_action": {
+        "regulator": "GovTech / OGP",
+        "status": "None Reported",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "OGP blocked access within an hour, published a technical post-mortem, and took the admin portal offline for migration to a government identity provider."
+      },
+      "recommended_actions": [
+        "Check the in-app banner inside the official Parking.sg app (yellow banner indicates affected sessions).",
+        "Ignore any SMS, email, or phone call claiming to collect parking fines or asking for payment details regarding this incident—authorities will not contact you externally."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "regulator",
+          "publisher": "AskGov (Parking.sg / OGP)",
+          "title": "Official FAQ on the 12 December 2026 Parking.sg incident",
+          "url": "https://ask.gov.sg/parkingsg/questions/f5xntzbeejaqqt7oajqgqltm",
+          "published_date": "2026-12-15"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Parking.sg admin portal breach: 47,820 parking session records accessed",
+          "url": "https://www.channelnewsasia.com/singapore/cna-now-dec-15-live-blog-parking-sg-breach-6714816",
+          "published_date": "2026-12-15"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-changi-airport-group",
+      "organization": "Changi Airport Group",
+      "aliases": ["CAG", "Changi Airport"],
+      "vendor_involved": null,
+      "sector": "Aviation & Transport",
+      "breach_date": {
+        "start": null,
+        "end": "2026-12-06",
+        "display": "On or before 6 Dec 2026",
+        "precision": "unknown"
+      },
+      "discovered_date": "2026-12-06",
+      "reported_date": "2026-12-10",
+      "data_categories": ["Personal / Identity", "Travel & Transactions"],
+      "data_fields_exposed": [
+        "Passenger Names",
+        "Passport Information (text fields)",
+        "Flight Booking Details (flights before 1 Aug 2026)"
+      ],
+      "data_confirmed_unaffected": [
+        "Credit card and banking details",
+        "Passport image scans",
+        "Flight operations and airport safety systems",
+        "Flights completed on or after 1 August 2026"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": 1700000,
+        "display": "~1,700,000 passengers",
+        "unit": "passengers",
+        "is_estimate": true
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Changi Airport Group detected unauthorized access on 6 December 2026 to a cloud-based computing environment hosting support systems, resulting in the theft of booking-related personal data and passport details for approximately 1.7 million passengers who completed flights before 1 August 2026. No banking data or passport scans were compromised.",
+      "regulator_action": {
+        "regulator": "CSA / PDPC / CAAS / SPF",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "CAG isolated affected systems, filed a police report, and is working with CSA, PDPC, and CAAS."
+      },
+      "recommended_actions": [
+        "Stay vigilant against travel, immigration, or airline phishing messages quoting your passport number or past flight details.",
+        "Never pay 'rebooking' or 'customs clearance' fees via links sent over SMS or WhatsApp.",
+        "Enable MFA on your frequent-flyer and email accounts."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "primary_org",
+          "publisher": "Changi Airport Group",
+          "title": "Media Statement: Cybersecurity Incident Involving Cloud-Based Support Environment",
+          "url": "https://www.changiairport.com/en/corporate/our-media-hub/newsroom/2026/cybersecurity-incident.html",
+          "published_date": "2026-12-10"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Changi Airport cybersecurity incident: Booking and passport data of 1.7 million passengers stolen",
+          "url": "https://www.channelnewsasia.com/singapore/changi-airport-cybersecurity-data-passport-6688226",
+          "published_date": "2026-12-10"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-fullerton-health",
+      "organization": "Fullerton Health",
+      "aliases": ["Fullerton Health Group", "Migrant Worker PCP Portal"],
+      "vendor_involved": null,
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": "2026-10-31",
+        "end": "2026-10-31",
+        "display": "31 Oct 2026 (detected)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-10-31",
+      "reported_date": "2026-11-09",
+      "data_categories": ["Personal / Identity", "Contact Info"],
+      "data_fields_exposed": [
+        "Full Name",
+        "Foreign Identification Number (FIN)",
+        "Date of Birth",
+        "Mobile Number",
+        "Email Address",
+        "Residential Address"
+      ],
+      "data_confirmed_unaffected": [
+        "Health and medical records",
+        "Personal financial and payment information"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 140000,
+        "display": "~140,000 work pass holders",
+        "unit": "work pass holder records",
+        "is_estimate": true
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Fullerton Health detected unauthorized access on 31 October 2026 to a standalone server supporting its Migrant Worker Primary Care Plan (PCP) portal, compromising personal particulars including FIN numbers for roughly 140,000 work pass holders (including ~43,000 expired passes). No medical or financial records were impacted.",
+      "regulator_action": {
+        "regulator": "PDPC / MOM",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Server was isolated and rebuilt from scratch in coordination with MOM and PDPC."
+      },
+      "recommended_actions": [
+        "Employers and work pass holders should watch for scams impersonating MOM, clinics, or government officers quoting FIN numbers.",
+        "Verify any work pass or medical appointment requests via official MOM/FWMOMCare channels."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Fullerton Health migrant worker care plan cybersecurity incident affects 140,000 records",
+          "url": "https://www.channelnewsasia.com/singapore/fullerton-health-migrant-worker-care-plan-cybersecurity-incident-6541451",
+          "published_date": "2026-11-14"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Records of 140,000 migrant workers hit by Fullerton Health portal breach; new server planned",
+          "url": "https://www.straitstimes.com/singapore/records-of-140000-migrant-workers-hit-by-fullerton-health-portal-breach-new-server-planned",
+          "published_date": "2026-11-14"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-m1",
+      "organization": "M1 Limited",
+      "aliases": ["M1"],
+      "vendor_involved": null,
+      "sector": "Telecom & Tech",
+      "breach_date": {
+        "start": "2026-10-30",
+        "end": "2026-10-30",
+        "display": "30 Oct 2026 (identified)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-10-30",
+      "reported_date": "2026-11-06",
+      "data_categories": ["Personal / Identity", "Contact Info"],
+      "data_fields_exposed": [
+        "Full Name",
+        "NRIC / FIN Number",
+        "Date of Birth",
+        "Mobile Number",
+        "Email Address",
+        "Residential Address"
+      ],
+      "data_confirmed_unaffected": [
+        "Payment card details",
+        "Banking and financial information",
+        "Customer account passwords and login access"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed",
+        "unit": "customers",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Telecommunications provider M1 announced on 6 November 2026 that it had identified a data breach on 30 October 2026 exposing personal particulars—including NRIC/FIN numbers, dates of birth, and home addresses—of affected customers. M1 confirmed the breach was contained quickly and no payment or account login data was compromised.",
+      "regulator_action": {
+        "regulator": "PDPC / IMDA",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Affected customers notified directly via email or letter."
+      },
+      "recommended_actions": [
+        "Guard against telco-impersonation and SIM-swap scams referencing your NRIC or address.",
+        "Enable ScamShield and ensure your telco account has a strong unique password and 2FA.",
+        "Check your Credit Bureau Singapore (CBS) report periodically if notified that your NRIC was exposed."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "primary_org",
+          "publisher": "M1 Limited",
+          "title": "M1 Discloses Data Breach",
+          "url": "https://www.m1.com.sg/about-us/news-releases/2026/m1-discloses-data-breach",
+          "published_date": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-doctor-anywhere",
+      "organization": "Doctor Anywhere (& Adept Health)",
+      "aliases": ["Doctor Anywhere", "Adept Health"],
+      "vendor_involved": null,
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": "2026-10-29",
+        "end": "2026-10-29",
+        "display": "29 Oct 2026 (detected)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-10-29",
+      "reported_date": "2026-11-06",
+      "data_categories": ["Personal / Identity", "Contact Info", "Financial"],
+      "data_fields_exposed": [
+        "Full Name",
+        "NRIC / FIN or Passport Number",
+        "Date of Birth, Gender & Nationality",
+        "Email Address & Phone Number",
+        "Emergency Contact Details",
+        "Bank Account Details (bank name & account number)",
+        "Corporate Insurance Policy & Claims Info (select members)"
+      ],
+      "data_confirmed_unaffected": [
+        "Clinical medical records",
+        "Account passwords and login credentials",
+        "Payment card details",
+        "Scanned images of identity documents"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed (incl. corporate partners)",
+        "unit": "individuals",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Telemedicine provider Doctor Anywhere disclosed on 6 November 2026 that an unknown third party gained unauthorized access to its systems (detected 29 October 2026), impacting app users and corporate health benefit members managed via subsidiary Adept Health—including policyholders of insurers such as HSBC Life Singapore and Income Insurance. Clinical medical records and passwords were unaffected.",
+      "regulator_action": {
+        "regulator": "PDPC / SPF / MOH",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Ensign InfoSecurity validated security patches on 30 October 2026; police report and PDPC notification filed."
+      },
+      "recommended_actions": [
+        "Monitor bank statements and enable transaction alerts if your bank account number was stored for medical claims reimbursement.",
+        "Be alert to insurance claim or clinic phishing scams referencing your NRIC, insurer, or employer.",
+        "Review official advisories from your corporate health insurer (e.g., HSBC Life, Income Insurance)."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Doctor Anywhere hit by data breach",
+          "url": "https://www.straitstimes.com/singapore/doctor-anywhere-hit-by-data-breach",
+          "published_date": "2026-11-06"
+        },
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "Doctor Anywhere hit by data breach due to malicious cyber incident involving unknown third party",
+          "url": "https://www.businesstimes.com.sg/companies-markets/doctor-anywhere-hit-data-breach-due-malicious-cyber-incident-involving-unknown-third-party",
+          "published_date": "2026-11-06"
+        },
+        {
+          "type": "primary_org",
+          "publisher": "HSBC Life Singapore",
+          "title": "Adept Health / Doctor Anywhere Cyber Incident Website Notice",
+          "url": "https://www.insurance.hsbc.com.sg/content/dam/hsbc/insn/documents/adept-health-cyber-incident-website-notice.pdf",
+          "published_date": "2026-11-06"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-singapore-airlines-amadeus",
+      "organization": "Singapore Airlines",
+      "aliases": ["SIA", "KrisFlyer"],
+      "vendor_involved": "Amadeus",
+      "sector": "Aviation & Transport",
+      "breach_date": {
+        "start": "2026-10-01",
+        "end": "2026-11-03",
+        "display": "Oct – Nov 2026",
+        "precision": "month"
+      },
+      "discovered_date": null,
+      "reported_date": "2026-11-03",
+      "data_categories": ["Personal / Identity", "Contact Info", "Travel & Transactions"],
+      "data_fields_exposed": [
+        "Passenger Name",
+        "Booking Reference (PNR) & Travel Itinerary",
+        "Booking Class",
+        "Email & Phone Number (~620 records)",
+        "Travel Document Details & KrisFlyer Number (~620 records)"
+      ],
+      "data_confirmed_unaffected": [
+        "Singapore Airlines internal IT systems",
+        "Bank account and credit card details",
+        "Flight bookings (none altered)"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": 46000,
+        "display": "~46,000 booking records (~620 with contact/travel docs)",
+        "unit": "booking records",
+        "is_estimate": true
+      },
+      "breach_vector": "Third-Party Vendor Breach",
+      "summary": "Singapore Airlines announced on 3 November 2026 that approximately 46,000 booking records were accessed without authorization via a vulnerability in third-party reservation platform Amadeus, which also impacted several other Asian carriers. Roughly 620 records included contact details, travel document data, and KrisFlyer numbers; no financial details were exposed.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "SIA notified affected passengers and regulators including PDPC."
+      },
+      "recommended_actions": [
+        "Verify any flight change, upgrade, or refund emails directly via singaporeair.com or the SingaporeAir app.",
+        "Enable 2FA on your KrisFlyer account and avoid sharing booking reference codes publicly."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "46,000 SIA booking records accessed illegally in data breach affecting software provider Amadeus",
+          "url": "https://www.straitstimes.com/singapore/46000-sia-booking-records-accessed-illegally-in-data-breach-affecting-software-provider-amadeus",
+          "published_date": "2026-11-03"
+        }
+      ]
+    },
+    {
+      "id": "2026-11-moneysmart",
+      "organization": "MoneySmart",
+      "aliases": ["MoneySmart Group"],
+      "vendor_involved": null,
+      "sector": "Banking & Finance",
+      "breach_date": {
+        "start": "2026-10-29",
+        "end": "2026-10-29",
+        "display": "29 Oct 2026 (detected)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-10-29",
+      "reported_date": "2026-11-03",
+      "data_categories": ["Personal / Identity", "Contact Info", "Financial"],
+      "data_fields_exposed": [
+        "Full Name",
+        "Email Address & Mobile Number",
+        "NRIC / FIN Number (select users)",
+        "Date of Birth & Nationality",
+        "Income Range & Financial Products Owned",
+        "Vehicle & Car Insurance Details"
+      ],
+      "data_confirmed_unaffected": [
+        "Core platform operations remained available"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed (SG & HK users)",
+        "unit": "customers",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Personal finance comparison platform MoneySmart discovered on 29 October 2026 that an unauthorized third party copied personal data from back-office systems storing user information submitted when comparing or applying for financial products in Singapore and Hong Kong. Exposed details varied by customer and potentially included NRIC numbers, income ranges, and financial product holdings.",
+      "regulator_action": {
+        "regulator": "PDPC / MAS",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "MoneySmart notified PDPC, MAS, and Hong Kong regulators and engaged external digital forensics experts."
+      },
+      "recommended_actions": [
+        "Be highly suspicious of credit card, loan, or insurance offers citing your income range or existing financial products.",
+        "Enable Bank Money Lock and monitor your Credit Bureau Singapore (CBS) credit report for unauthorized credit applications.",
+        "Verify any financial product representative via the MAS Register of Representatives."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "MoneySmart data breach security incident affects Singapore and Hong Kong customers",
+          "url": "https://www.channelnewsasia.com/singapore/moneysmart-data-breach-security-incident-6515356",
+          "published_date": "2026-11-03"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "MoneySmart data breach hits S'pore, HK users; IC numbers and financial info potentially exposed",
+          "url": "https://www.straitstimes.com/singapore/moneysmart-data-breach-hits-spore-hk-users-ic-numbers-financial-info-potentially-exposed",
+          "published_date": "2026-11-03"
+        },
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "MoneySmart hit by data breach; Singapore and Hong Kong customers affected",
+          "url": "https://www.businesstimes.com.sg/companies-markets/moneysmart-hit-data-breach-singapore-hong-kong-customers-affected",
+          "published_date": "2026-11-03"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-courts-singapore-pdpc",
+      "organization": "Courts (Singapore) Pte Ltd",
+      "aliases": ["Courts", "Courts Singapore"],
+      "vendor_involved": null,
+      "sector": "Retail & E-Commerce",
+      "breach_date": {
+        "start": "2022-09-01",
+        "end": "2022-09-30",
+        "display": "Sep 2022 (PDPC decision Oct 2026)",
+        "precision": "month"
+      },
+      "discovered_date": null,
+      "reported_date": "2026-10-26",
+      "data_categories": ["Personal / Identity", "Contact Info", "Financial", "Employment / Education"],
+      "data_fields_exposed": [
+        "Customer Names & Identification Numbers (941,513 customers)",
+        "Residential Addresses & Phone Numbers",
+        "Last 4 Digits of Credit Card Numbers (select customers)",
+        "Employee Bank Account & Creditworthiness Data (5,459 employees)",
+        "Employee ID / Passport Numbers & Employment Details"
+      ],
+      "data_confirmed_unaffected": [
+        "Full credit card numbers"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 946972,
+        "display": "946,972 individuals (941,513 customers + 5,459 employees)",
+        "unit": "individuals",
+        "is_estimate": false
+      },
+      "breach_vector": "Unpatched / Legacy System",
+      "summary": "In an enforcement decision published on 26 October 2026 ([2026] SGPDPC 2), the PDPC fined Courts (Singapore) S$178,000—its third PDPA breach since 2019—after ransomware attackers exploited two unpatched, internet-facing backup servers in September 2022 and spread across 26 internal servers holding personal data of nearly one million customers and employees.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Financial Penalty",
+        "fine_sgd": 178000,
+        "decision_date": "2026-08-11",
+        "case_ref": "[2026] SGPDPC 2",
+        "notes": "Fined S$178,000 under the Expedited Decision Procedure for breaching the Protection Obligation; repeat offender (third PDPA breach since 2019)."
+      },
+      "recommended_actions": [
+        "If you shopped at or worked for Courts prior to late 2022, stay vigilant against phishing referencing your address or ID number.",
+        "Monitor bank statements and credit reports for unauthorized instalment or hire-purchase applications."
+      ],
+      "status": "PDPC Decision Published",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "regulator",
+          "publisher": "PDPC Singapore",
+          "title": "Enforcement Decision: Breach of the Protection Obligation by Courts (Singapore) Pte Ltd [2026] SGPDPC 2",
+          "url": "https://www.pdpc.gov.sg/assets/212d471b-723f-4ba2-b7ce-ce0754e71b85.pdf",
+          "published_date": "2026-10-26"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Courts fined $178,000 for massive data leak affecting close to 1 million customers, employees",
+          "url": "https://www.straitstimes.com/singapore/courts-fined-178000-for-massive-data-leak-affecting-close-to-1-million-customers-employees",
+          "published_date": "2026-11-03"
+        }
+      ]
+    },
+    {
+      "id": "2026-10-alliance-medinet",
+      "organization": "Alliance Medinet (Alliance Healthcare Group)",
+      "aliases": ["Alliance Medinet", "Alliance Healthcare Group"],
+      "vendor_involved": null,
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": "2026-10-01",
+        "end": "2026-10-24",
+        "display": "Oct 2026",
+        "precision": "month"
+      },
+      "discovered_date": null,
+      "reported_date": "2026-10-24",
+      "data_categories": ["Personal / Identity", "Contact Info", "Employment / Education", "Financial", "Health / Medical"],
+      "data_fields_exposed": [
+        "Full Name",
+        "NRIC / FIN Number",
+        "Date of Birth & Contact Details",
+        "Employment & Corporate Insurance Policy Particulars",
+        "Bank Account Details (7 members)",
+        "Medical Diagnosis (1 member)"
+      ],
+      "data_confirmed_unaffected": [
+        "General clinical medical records for 99.99% of members"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 110000,
+        "display": "~110,000 corporate health members",
+        "unit": "members",
+        "is_estimate": true
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Alliance Healthcare Group disclosed via SGX on 24 October 2026 that its corporate healthcare benefits administrator, Alliance Medinet, suffered unauthorized access to its membership database impacting roughly 110,000 members—including policyholders of Singlife, HSBC Life, Great Eastern, and Income Insurance. Bank details of 7 members and 1 medical diagnosis were also potentially impacted.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Forensic specialists (KPMG) engaged to secure access paths; PDPC investigation initiated."
+      },
+      "recommended_actions": [
+        "Check advisories from your employer or group insurer (Singlife, HSBC Life, Great Eastern, Income).",
+        "Be wary of impersonation scams citing your company name, insurer, or NRIC.",
+        "Enable ScamShield and monitor your bank accounts if notified of financial data exposure."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Alliance Medinet cyber incident affects policyholders of HSBC Life, Singlife, Income Insurance",
+          "url": "https://www.channelnewsasia.com/singapore/alliance-medinet-cyber-incident-hsbc-life-singlife-income-insurance-6489076",
+          "published_date": "2026-10-24"
+        },
+        {
+          "type": "primary_org",
+          "publisher": "Singlife",
+          "title": "Official Customer Advisory: Alliance Medinet Cyber Incident",
+          "url": "https://singlife.com/en/about-us/newsroom/2026/alliance-medinet-cyber-incident",
+          "published_date": "2026-10-24"
+        }
+      ]
+    },
+    {
+      "id": "2026-07-love-bonito",
+      "organization": "Love, Bonito",
+      "aliases": ["Love Bonito"],
+      "vendor_involved": null,
+      "sector": "Retail & E-Commerce",
+      "breach_date": {
+        "start": "2026-07-26",
+        "end": "2026-07-26",
+        "display": "26 Jul 2026 (identified & fixed)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-07-26",
+      "reported_date": "2026-07-30",
+      "data_categories": ["Personal / Identity", "Contact Info", "Financial", "Travel & Transactions"],
+      "data_fields_exposed": [
+        "Full Name",
+        "Date of Birth",
+        "Email Address & Phone Number",
+        "Shipping Address",
+        "Order History",
+        "Card Type, Expiry Date & Last 4 Digits (direct card users)"
+      ],
+      "data_confirmed_unaffected": [
+        "Full credit card numbers and CVVs",
+        "Apple Pay, GrabPay, and bank transfer details"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed",
+        "unit": "customers",
+        "is_estimate": false
+      },
+      "breach_vector": "Web Application Vulnerability",
+      "summary": "Singapore fashion retailer Love, Bonito identified and fixed a website vulnerability on 26 July 2026 that allowed unauthorized access to customer account details, order histories, and partial card details (last 4 digits and expiry date). Full card numbers and CVVs were not stored by Love, Bonito and remained unaffected.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "PDPC confirmed awareness of the incident and launched an investigation."
+      },
+      "recommended_actions": [
+        "Watch for phishing emails or SMSes quoting your shipping address, order history, or last 4 card digits.",
+        "Update your Love, Bonito password if you reused it across other websites."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Love, Bonito customers' data potentially exposed after website security vulnerability",
+          "url": "https://www.channelnewsasia.com/singapore/love-bonito-customers-data-potentially-exposed-6289821",
+          "published_date": "2026-07-30"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Love, Bonito customers' personal information possibly exposed in data breach",
+          "url": "https://www.straitstimes.com/singapore/love-bonito-customers-personal-information-possibly-exposed-in-data-breach",
+          "published_date": "2026-07-30"
+        }
+      ]
+    },
+    {
+      "id": "2026-02-sesami-abecha-pdpc",
+      "organization": "SESAMi (Singapore) & Abecha",
+      "aliases": ["SESAMi", "Abecha Pte Ltd"],
+      "vendor_involved": null,
+      "sector": "Professional & B2B Services",
+      "breach_date": {
+        "start": null,
+        "end": null,
+        "display": "Pre-2026 (PDPC decision Feb 2026)",
+        "precision": "unknown"
+      },
+      "discovered_date": null,
+      "reported_date": "2026-02-26",
+      "data_categories": ["Personal / Identity", "Financial"],
+      "data_fields_exposed": [
+        "Full Name",
+        "GIRO Bank Account Details",
+        "Full Credit Card Numbers & Expiry Dates (encrypted on NAS; no exfiltration found)"
+      ],
+      "data_confirmed_unaffected": [
+        "Card CVV codes",
+        "No evidence of external data exfiltration found by PDPC"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": 39308,
+        "display": "~39,308 individuals (20,471 fuel-program + 18,837 B2B)",
+        "unit": "individuals",
+        "is_estimate": true
+      },
+      "breach_vector": "Ransomware / Extortion",
+      "summary": "In an enforcement decision published on 26 February 2026, the PDPC fined B2B e-commerce provider SESAMi S$8,750 and issued compliance directions to SESAMi and subsidiary Abecha after a ransomware attack encrypted a shared network drive holding names, GIRO bank details, and credit card numbers of ~39,308 individuals. Lapses included missing admin MFA, unpatched security software, and lack of file-level encryption.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Financial Penalty",
+        "fine_sgd": 8750,
+        "decision_date": "2025-12-29",
+        "case_ref": "PDPC Decision (Published 26 Feb 2026)",
+        "notes": "S$8,750 financial penalty on SESAMi plus compliance directions to both SESAMi and Abecha."
+      },
+      "recommended_actions": [
+        "Review GIRO and credit card statements regularly for unfamiliar debits if you enrolled in Abecha's fuel-discount or SESAMi B2B services.",
+        "Enable instant card transaction notifications with your issuing bank."
+      ],
+      "status": "PDPC Decision Published",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "regulator",
+          "publisher": "PDPC Singapore",
+          "title": "Breach of the Protection Obligation by SESAMi (Singapore) Pte Ltd and Abecha Pte Ltd",
+          "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-sesami-singapore-pte-ltd-and-abecha-pte-ltd",
+          "published_date": "2026-02-26"
+        }
+      ]
+    },
+    {
+      "id": "2026-02-sg-telcos-unc3886",
+      "organization": "Singapore Telcos — Singtel, StarHub, M1 & SIMBA (UNC3886)",
+      "aliases": ["Singtel", "StarHub", "M1", "SIMBA Telecom", "Operation CYBER GUARDIAN"],
+      "vendor_involved": null,
+      "sector": "Telecom & Tech",
+      "breach_date": {
+        "start": null,
+        "end": "2026-02-09",
+        "display": "2025 – early 2026 (disclosed 9 Feb 2026)",
+        "precision": "unknown"
+      },
+      "discovered_date": null,
+      "reported_date": "2026-02-09",
+      "data_categories": ["Other"],
+      "data_fields_exposed": [
+        "Limited network and technical configuration data"
+      ],
+      "data_confirmed_unaffected": [
+        "Customer personal data (none confirmed exfiltrated)",
+        "Telecom service availability"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": null,
+        "display": "Limited technical data (4 major telcos targeted)",
+        "unit": "network records",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "On 9 February 2026, CSA and IMDA publicly detailed Operation CYBER GUARDIAN, Singapore's largest multi-agency cyber defense operation countering advanced persistent threat (APT) actor UNC3886's targeting of all four major local telcos via zero-day perimeter firewall exploits. Authorities confirmed the threat was contained with only limited technical data exfiltrated.",
+      "regulator_action": {
+        "regulator": "CSA / IMDA",
+        "status": "None Reported",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": "Operation CYBER GUARDIAN",
+        "notes": "Joint national cyber defense operation led by CSA and IMDA; no customer personal data breach confirmed."
+      },
+      "recommended_actions": [
+        "Keep home routers, phones, and apps updated with the latest security patches.",
+        "Use app-based 2FA or passkeys instead of SMS OTPs where available."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "regulator",
+          "publisher": "Cyber Security Agency of Singapore (CSA)",
+          "title": "Largest Multi-Agency Cyber Operation Mounted to Counter Threat Posed by APT Actor UNC3886 to Singapore's Telecommunications Sector",
+          "url": "https://www.csa.gov.sg/news-events/press-releases/largest-multi-agency-cyber-operation-mounted-to-counter-threat-posed-by-advanced-persistent-threat--apt--actor-unc3886-to-singapore-s-telecommunications-sector/",
+          "published_date": "2026-02-09"
+        }
+      ]
+    },
+    {
+      "id": "2026-01-air-sino-euro-travel-pdpc",
+      "organization": "Air Sino-Euro Associates Travel Pte Ltd",
+      "aliases": ["ASA Holidays", "Air Sino-Euro Associates Travel"],
+      "vendor_involved": null,
+      "sector": "Hospitality & Travel",
+      "breach_date": {
+        "start": null,
+        "end": null,
+        "display": "Pre-2026 (PDPC decision Jan 2026)",
+        "precision": "unknown"
+      },
+      "discovered_date": null,
+      "reported_date": "2026-01-08",
+      "data_categories": ["Personal / Identity", "Contact Info", "Financial", "Travel & Transactions"],
+      "data_fields_exposed": [
+        "Full Name & Residential Address",
+        "NRIC Number & Date of Birth",
+        "Email Address & Phone Number",
+        "Full Scans of Passports, NRICs & Birth Certificates (at least 100 individuals)",
+        "Masked Payment Records"
+      ],
+      "data_confirmed_unaffected": [
+        "Full unmasked credit card details"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 336759,
+        "display": "336,759 individuals",
+        "unit": "individuals",
+        "is_estimate": false
+      },
+      "breach_vector": "Unpatched / Legacy System",
+      "summary": "Published by the PDPC on 8 January 2026, Air Sino-Euro Associates Travel was fined S$47,000 for breaching both Accountability and Protection Obligations after an attacker accessed a legacy booking system running end-of-support Windows Server 2012 without MFA, exfiltrating data of 336,759 individuals including scans of passports and NRICs.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Financial Penalty",
+        "fine_sgd": 47000,
+        "decision_date": "2025-10-31",
+        "case_ref": "PDPC Decision (Published 8 Jan 2026)",
+        "notes": "Fined S$47,000 plus corrective directions; organization had no DPO or data protection policies prior to the breach."
+      },
+      "recommended_actions": [
+        "If you previously booked travel with ASA Holidays, stay alert to identity-theft attempts and travel/immigration phishing.",
+        "Monitor your Credit Bureau Singapore (CBS) credit report if your NRIC or passport copy was submitted."
+      ],
+      "status": "PDPC Decision Published",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "regulator",
+          "publisher": "PDPC Singapore",
+          "title": "Breach of the Accountability and Protection Obligations by Air Sino-Euro Associates Travel Pte Ltd",
+          "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-accountability-and-protection-obligations-by-air-sino-euro-associates-travel-pte-ltd",
+          "published_date": "2026-01-08"
+        }
+      ]
+    },
+    {
+      "id": "2026-01-people-central-pdpc",
+      "organization": "People Central Pte Ltd",
+      "aliases": ["People Central"],
+      "vendor_involved": null,
+      "sector": "Professional & B2B Services",
+      "breach_date": {
+        "start": "2024-04-29",
+        "end": "2024-04-29",
+        "display": "Apr 2024 (PDPC decision Jan 2026)",
+        "precision": "month"
+      },
+      "discovered_date": "2024-04-29",
+      "reported_date": "2026-01-08",
+      "data_categories": ["Personal / Identity", "Contact Info", "Financial", "Employment / Education"],
+      "data_fields_exposed": [
+        "Employee Names, NRIC Numbers & Pass Types (95,000 employees)",
+        "Salaries & Bank Account Numbers",
+        "Dates/Places of Birth, Nationality, Religion & Marital Status",
+        "Mobile Numbers, Emails & Home Addresses",
+        "Emergency Contact & Children Details (24,765 individuals)"
+      ],
+      "data_confirmed_unaffected": [],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 119765,
+        "display": "~119,765 individuals (95,000 employees + 24,765 family/contacts)",
+        "unit": "individuals",
+        "is_estimate": true
+      },
+      "breach_vector": "Web Application Vulnerability",
+      "summary": "In a PDPC decision published on 8 January 2026, cloud HR software provider People Central was fined S$17,500 and issued directions after an extortion actor exploited SQL injection flaws and missing MFA on AWS servers in April 2024, exfiltrating and offering for sale sensitive HR, NRIC, salary, and bank data of ~119,765 client employees and family contacts.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Financial Penalty",
+        "fine_sgd": 17500,
+        "decision_date": null,
+        "case_ref": "PDPC Decision (Published 8 Jan 2026)",
+        "notes": "Fined S$17,500 with compliance directions for Protection Obligation lapses (SQL injection, lack of MFA, no periodic vulnerability testing)."
+      },
+      "recommended_actions": [
+        "Enable Bank Money Lock and account alerts if your employer used People Central for payroll.",
+        "Guard against targeted HR, IRAS, or MOM impersonation scams citing your salary, NRIC, or emergency contact details.",
+        "Consider checking your Credit Bureau Singapore (CBS) report periodically."
+      ],
+      "status": "PDPC Decision Published",
+      "last_verified": "2026-12-29",
+      "sources": [
+        {
+          "type": "regulator",
+          "publisher": "PDPC Singapore",
+          "title": "Breach of the Protection Obligation by People Central Pte Ltd",
+          "url": "https://www.pdpc.gov.sg/organisations/regulations-decisions/enforcement-decisions/breach-of-the-protection-obligation-by-people-central-pte-ltd",
+          "published_date": "2026-01-08"
+        }
+      ]
+    }
+  ]
+}

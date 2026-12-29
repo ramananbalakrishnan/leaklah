@@ -1,0 +1,30 @@
+---
+import { metadata, formatDate } from '../lib/breaches';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <div style="font-weight: 700; color: var(--text); margin-bottom: 0.35rem;">
+        leaklah<span style="color: var(--danger);">.sg</span> — Singapore Public Data Breach Registry
+      </div>
+      <div style="max-width: 60ch;">
+        Independent, open-source public education project tracking confirmed data breaches in Singapore using
+        authoritative sources only (primary organizations, regulators, and established newsrooms). Not affiliated with
+        any government agency.
+      </div>
+      <div class="mono" style="font-size: 0.76rem; margin-top: 0.55rem;">
+        Dataset updated: {formatDate(metadata.last_updated)} · Coverage: {formatDate(metadata.coverage_start)} onwards
+      </div>
+    </div>
+
+    <div class="footer-links">
+      <a href="/">Breach Explorer</a>
+      <a href="/tips/">Protect Yourself</a>
+      <a href="/about/">Methodology & Sources</a>
+      <a href="https://github.com/ramananbalakrishnan/leaklah" target="_blank" rel="noopener noreferrer">
+        GitHub / Contribute ↗
+      </a>
+    </div>
+  </div>
+</footer>

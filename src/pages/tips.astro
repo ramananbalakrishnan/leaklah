@@ -1,0 +1,624 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Protect Yourself"
+  description="Actionable, Singapore-specific guide on what to do if your NRIC, financial details, contact info, passwords, or health records were exposed in a data breach."
+  currentPath="/tips/"
+>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Singapore Public Defense Playbook
+      </div>
+      <h1 class="hero-title">How to Protect Yourself After a Data Breach</h1>
+      <p class="hero-subtitle">
+        Finding out your data was caught in a breach can be stressful—but practical steps dramatically cut your risk of
+        account takeover and scams. Select the type of data exposed below for immediate actions tailored to Singapore.
+      </p>
+    </div>
+  </section>
+
+  <section class="tips-section">
+    <div class="container">
+      <!-- Interactive "What Was Exposed?" Triage -->
+      <div class="panel triage-panel">
+        <div class="triage-header">
+          <h2 class="section-title">1. Immediate Steps by Exposed Data Type</h2>
+          <p class="section-sub">Choose what was compromised in the breach notice you received.</p>
+        </div>
+
+        <div class="triage-tabs" role="tablist" aria-label="Exposed data type guides">
+          <button type="button" role="tab" class="triage-tab active" data-panel="nric" aria-selected="true">
+            NRIC / FIN / Passport
+          </button>
+          <button type="button" role="tab" class="triage-tab" data-panel="financial" aria-selected="false">
+            Bank / Card / Financial
+          </button>
+          <button type="button" role="tab" class="triage-tab" data-panel="contact" aria-selected="false">
+            Phone / Email / Address
+          </button>
+          <button type="button" role="tab" class="triage-tab" data-panel="credentials" aria-selected="false">
+            Passwords & Logins
+          </button>
+          <button type="button" role="tab" class="triage-tab" data-panel="health" aria-selected="false">
+            Health / Medical Info
+          </button>
+        </div>
+
+        <div class="triage-panels">
+          <article id="nric" class="triage-content active" data-panel-content="nric">
+            <div class="risk-banner danger">
+              <strong>Primary Risk:</strong> Targeted government/bank impersonation scams and unauthorized credit or telco
+              applications using your identity particulars.
+            </div>
+            <ol class="step-list">
+              <li>
+                <strong>Never assume an NRIC proves a caller is legitimate.</strong> Scammers routinely read out leaked
+                NRIC numbers, addresses, and dates of birth to sound like SPF, MAS, ICA, MOH, or bank officers.
+              </li>
+              <li>
+                <strong>Never use your NRIC as a password or PIN.</strong> Under PDPC guidelines, organizations are
+                phasing out NRIC-based authentication by end-2026—change any old portal password that still uses your
+                NRIC or DOB.
+              </li>
+              <li>
+                <strong>Lock down Singpass:</strong> Ensure your Singpass app uses biometrics/PIN, never approve
+                unprompted Singpass login requests, and periodically inspect your login history inside the Singpass app.
+              </li>
+              <li>
+                <strong>Monitor credit & loan activity:</strong> Request a credit report from
+                <a href="https://www.creditbureau.com.sg/" target="_blank" rel="noopener noreferrer">
+                  Credit Bureau Singapore (CBS) ↗
+                </a>
+                and consider setting up free self-exclusion on the
+                <a href="https://www.mlcb.com.sg/" target="_blank" rel="noopener noreferrer">
+                  Moneylenders Credit Bureau (MLCB) ↗
+                </a>
+                if you do not intend to borrow from licensed moneylenders.
+              </li>
+              <li>
+                <strong>Passport number exposed?</strong> You generally do not need to replace a Singapore passport
+                solely because the number leaked in text form—biometric chip and border checks protect physical travel—but
+                stay alert to fake ICA or airline emails quoting your passport number.
+              </li>
+            </ol>
+          </article>
+
+          <article id="financial" class="triage-content" data-panel-content="financial">
+            <div class="risk-banner danger">
+              <strong>Primary Risk:</strong> Fraudulent card charges, unauthorized bank transfers, or convincing
+              bank-impersonation scams citing your real account balance or bank name.
+            </div>
+            <ol class="step-list">
+              <li>
+                <strong>Enable Bank Money Lock immediately:</strong> Set up Money Lock (DBS/POSB, OCBC, UOB, and
+                participating SG banks) to ring-fence savings so they cannot be transferred digitally even if a scammer
+                tricks you or compromises your phone.
+              </li>
+              <li>
+                <strong>Replace compromised cards:</strong> If full card numbers or CVVs were exposed, request an
+                immediate card replacement. If only the <em>last 4 digits</em> leaked, replacement is usually
+                unnecessary, but watch closely for phishing calls quoting those digits.
+              </li>
+              <li>
+                <strong>Lower daily transfer limits & turn on real-time alerts:</strong> Reduce PayNow/FAST limits to
+                only what you regularly need, and enable push notifications for every S$1+ transaction.
+              </li>
+              <li>
+                <strong>Know your bank's Kill Switch:</strong> Memorize or bookmark the official fraud hotline on the
+                back of your bank card so you can freeze digital banking immediately if you spot suspicious activity.
+              </li>
+            </ol>
+          </article>
+
+          <article id="contact" class="triage-content" data-panel-content="contact">
+            <div class="risk-banner warn">
+              <strong>Primary Risk:</strong> Personalized phishing emails, smishing texts, fake parcel/order scams, and
+              spam calls leveraging real order numbers or home addresses.
+            </div>
+            <ol class="step-list">
+              <li>
+                <strong>Install the ScamShield app (iOS / Android):</strong> Automatically blocks known scam numbers and
+                filters scam SMSes on Singapore mobile lines.
+              </li>
+              <li>
+                <strong>Check SMS Sender IDs:</strong> Legitimate Singapore government SMSes arrive under the single
+                <code>gov.sg</code> sender ID. Treat messages marked <code>Likely-SCAM</code> or coming from random
+                mobile numbers claiming to be banks, couriers, or agencies with extreme suspicion.
+              </li>
+              <li>
+                <strong>Never click links in unexpected delivery or refund messages:</strong> Even if an email cites a
+                real order number (common in third-party vendor breaches like Yotpo), navigate manually to the retailer's
+                official app or website to verify.
+              </li>
+              <li>
+                <strong>Verify before acting:</strong> Use the 24/7 ScamShield Helpline (<code>1799</code>) or the
+                ScamShield app to check suspicious calls, links, or messages.
+              </li>
+            </ol>
+          </article>
+
+          <article id="credentials" class="triage-content" data-panel-content="credentials">
+            <div class="risk-banner danger">
+              <strong>Primary Risk:</strong> Credential stuffing—attackers automatically test your leaked email and
+              password pair against Gmail, banking, e-commerce, and social media accounts.
+            </div>
+            <ol class="step-list">
+              <li>
+                <strong>Change the password immediately</strong> on the breached site—and on <strong>every other
+                website</strong> where you reused that same or similar password.
+              </li>
+              <li>
+                <strong>Use a password manager:</strong> Tools like Bitwarden, 1Password, or built-in Apple Passwords /
+                Google Password Manager generate unique, long passwords for every account.
+              </li>
+              <li>
+                <strong>Switch to Passkeys or Authenticator-App 2FA:</strong> Prefer passkeys or TOTP apps (e.g., Aegis,
+                Google/Microsoft Authenticator) over SMS OTPs whenever supported.
+              </li>
+              <li>
+                <strong>Check historical exposure:</strong> Enter your email address on
+                <a href="https://haveibeenpwned.com/" target="_blank" rel="noopener noreferrer">
+                  Have I Been Pwned ↗
+                </a>
+                to see if your address appeared in previously indexed global breaches.
+              </li>
+            </ol>
+          </article>
+
+          <article id="health" class="triage-content" data-panel-content="health">
+            <div class="risk-banner warn">
+              <strong>Primary Risk:</strong> Targeted medical billing, insurance claims, or clinic impersonation scams
+              exploiting knowledge of your hospital visits, employer insurer, or chronic conditions.
+            </div>
+            <ol class="step-list">
+              <li>
+                <strong>Verify medical or insurance calls independently:</strong> Hang up and call the hospital,
+                clinic, or insurer using the official number on their website or inside the HealthHub app.
+              </li>
+              <li>
+                <strong>Watch for fake Medisave / MediShield Life refund scams:</strong> Government agencies will never
+                ask you to transfer money, disclose banking passwords, or install third-party APK files to claim a
+                subsidy or refund.
+              </li>
+              <li>
+                <strong>Review insurance E-statements:</strong> Check your corporate or personal insurance portal for
+                unfamiliar claims submitted under your name.
+              </li>
+            </ol>
+          </article>
+        </div>
+      </div>
+
+      <!-- Singapore Essential Toolkit -->
+      <div class="section-block">
+        <h2 class="section-title">2. Essential Singapore Security Toolkit</h2>
+        <p class="section-sub">Official local tools and safeguards every resident in Singapore should know.</p>
+        <div class="toolkit-grid">
+          <div class="panel tool-card">
+            <div class="badge badge-accent badge-mono">SPF &amp; OGP</div>
+            <h3>ScamShield App &amp; 1799 Helpline</h3>
+            <p>
+              Blocks scam calls and filters scam SMSes automatically. Call <strong>1799</strong> (24/7) anytime you are
+              unsure whether a message, call, or website is a scam.
+            </p>
+            <a href="https://www.scamshield.gov.sg/" target="_blank" rel="noopener noreferrer" class="tool-link">
+              scamshield.gov.sg ↗
+            </a>
+          </div>
+
+          <div class="panel tool-card">
+            <div class="badge badge-info badge-mono">ABS / SG Banks</div>
+            <h3>Bank Money Lock</h3>
+            <p>
+              Lock a portion of your savings in DBS/POSB, OCBC, UOB, and other major Singapore banks so funds cannot be
+              moved digitally without in-person or ATM verification.
+            </p>
+            <a
+              href="https://www.abs.org.sg/consumer-banking/consumers/money-lock"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tool-link"
+            >
+              ABS Money Lock Info ↗
+            </a>
+          </div>
+
+          <div class="panel tool-card">
+            <div class="badge badge-info badge-mono">IMDA</div>
+            <h3>SMS Sender ID Registry</h3>
+            <p>
+              All Singapore government agency SMSes come from the single <code>gov.sg</code> sender ID. Unregistered
+              alphanumeric IDs are tagged <code>Likely-SCAM</code>.
+            </p>
+            <a href="https://www.sms.gov.sg/" target="_blank" rel="noopener noreferrer" class="tool-link">
+              sms.gov.sg ↗
+            </a>
+          </div>
+
+          <div class="panel tool-card">
+            <div class="badge badge-warn badge-mono">Credit &amp; ID</div>
+            <h3>CBS &amp; MLCB Self-Exclusion</h3>
+            <p>
+              Check your Credit Bureau Singapore report for unfamiliar credit inquiries, and opt into free Moneylenders
+              Credit Bureau self-exclusion to block unauthorized moneylender loans.
+            </p>
+            <a href="https://www.mlcb.com.sg/" target="_blank" rel="noopener noreferrer" class="tool-link">
+              mlcb.com.sg ↗
+            </a>
+          </div>
+
+          <div class="panel tool-card">
+            <div class="badge badge-accent badge-mono">PDPC</div>
+            <h3>Report a Data Breach</h3>
+            <p>
+              If you suspect an organization mishandled your personal data or failed to protect it under the PDPA, you
+              can lodge a concern directly with the PDPC.
+            </p>
+            <a href="https://www.pdpc.gov.sg/" target="_blank" rel="noopener noreferrer" class="tool-link">
+              pdpc.gov.sg ↗
+            </a>
+          </div>
+
+          <div class="panel tool-card">
+            <div class="badge badge-accent badge-mono">CSA / SingCERT</div>
+            <h3>Cyber Security Alerts</h3>
+            <p>
+              Follow official SingCERT advisories for emerging phishing campaigns, malware alerts, and software
+              vulnerability updates relevant to Singapore users.
+            </p>
+            <a href="https://www.csa.gov.sg/alerts-and-advisories/" target="_blank" rel="noopener noreferrer" class="tool-link">
+              csa.gov.sg/alerts ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Personal Cyber Hygiene Checklist -->
+      <div class="section-block">
+        <div class="panel checklist-panel">
+          <div class="checklist-top">
+            <div>
+              <h2 class="section-title" style="margin-bottom: 0.2rem;">3. Personal Security Checklist</h2>
+              <p class="section-sub" style="margin: 0;">
+                Track your own setup—saved privately in your browser (never sent to any server).
+              </p>
+            </div>
+            <div class="mono checklist-progress" id="checklist-progress">0 / 7 completed</div>
+          </div>
+
+          <ul class="checklist" id="hygiene-checklist">
+            <li>
+              <label>
+                <input type="checkbox" data-check="scamshield" />
+                <span>Installed the official <strong>ScamShield</strong> app and enabled SMS/call filtering</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check="moneylock" />
+                <span>Activated <strong>Money Lock</strong> and lowered daily PayNow/FAST limits on primary bank accounts</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check="pwdmgr" />
+                <span>Using a <strong>password manager</strong> with unique passwords for email, banking, and telco accounts</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check="mfa" />
+                <span>Enabled <strong>Passkeys or Authenticator-App 2FA</strong> on primary email (Gmail/iCloud/Outlook)</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check="singpass" />
+                <span>Reviewed recent <strong>Singpass</strong> login activity and confirmed biometric/PIN protection</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check="hibp" />
+                <span>Checked primary email address(es) on <strong>Have I Been Pwned</strong> for older leaks</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="checkbox" data-check="updates" />
+                <span>Enabled automatic OS &amp; browser security updates on phone and laptop (and blocked sideloaded APKs)</span>
+              </label>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .tips-section {
+    padding: 2rem 0 1rem;
+  }
+
+  .section-title {
+    margin: 0 0 0.35rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  .section-sub {
+    margin: 0 0 1.15rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
+
+  .section-block {
+    margin-top: 2.4rem;
+  }
+
+  .triage-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1.15rem;
+  }
+
+  .triage-tab {
+    padding: 0.52rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.87rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .triage-tab:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+  }
+
+  .triage-tab.active {
+    background: var(--accent-bg);
+    border-color: var(--accent-border);
+    color: var(--accent);
+  }
+
+  .triage-content {
+    display: none;
+  }
+
+  .triage-content.active {
+    display: block;
+  }
+
+  .risk-banner {
+    padding: 0.85rem 1rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border);
+  }
+
+  .risk-banner.danger {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--text);
+  }
+
+  .risk-banner.warn {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--text);
+  }
+
+  .step-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.72rem;
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+  }
+
+  .step-list strong {
+    color: var(--text);
+  }
+
+  .step-list code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    padding: 0.1rem 0.36rem;
+    border-radius: 4px;
+    background: var(--bg-code);
+    color: var(--text);
+  }
+
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    align-items: flex-start;
+  }
+
+  .tool-card h3 {
+    margin: 0.15rem 0 0;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .tool-card p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    flex: 1;
+  }
+
+  .tool-card code {
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    padding: 0.08rem 0.32rem;
+    border-radius: 4px;
+    background: var(--bg-code);
+  }
+
+  .tool-link {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+  }
+
+  .checklist-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+
+  .checklist-progress {
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+  }
+
+  .checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .checklist label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-subtle);
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+  }
+
+  .checklist label:hover {
+    border-color: var(--border-strong);
+  }
+
+  .checklist input[type='checkbox'] {
+    margin-top: 0.22rem;
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .checklist strong {
+    color: var(--text);
+  }
+
+  @media (max-width: 900px) {
+    .toolkit-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .toolkit-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    // Triage tabs + hash navigation (#nric, #financial, #contact, #credentials, #health)
+    const tabs = Array.from(document.querySelectorAll('.triage-tab'));
+    const panels = Array.from(document.querySelectorAll('.triage-content'));
+
+    function activatePanel(key) {
+      if (!panels.some((p) => p.dataset.panelContent === key)) return;
+      tabs.forEach((t) => {
+        const active = t.dataset.panel === key;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach((p) => {
+        p.classList.toggle('active', p.dataset.panelContent === key);
+      });
+    }
+
+    tabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        const key = t.dataset.panel;
+        if (!key) return;
+        activatePanel(key);
+        history.replaceState(null, '', '#' + key);
+      });
+    });
+
+    const initialHash = window.location.hash.replace('#', '');
+    if (initialHash) activatePanel(initialHash);
+
+    // LocalStorage hygiene checklist
+    const STORAGE_KEY = 'leaklah-hygiene-checklist-v1';
+    const checkboxes = Array.from(document.querySelectorAll('#hygiene-checklist input[type="checkbox"]'));
+    const progressEl = document.getElementById('checklist-progress');
+
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch (_) {}
+
+    function updateProgress() {
+      const done = checkboxes.filter((c) => c.checked).length;
+      if (progressEl) {
+        progressEl.textContent = `${done} / ${checkboxes.length} completed`;
+      }
+    }
+
+    checkboxes.forEach((cb) => {
+      const key = cb.dataset.check;
+      if (key && saved[key]) cb.checked = true;
+      cb.addEventListener('change', () => {
+        if (key) saved[key] = cb.checked;
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+        } catch (_) {}
+        updateProgress();
+      });
+    });
+
+    updateProgress();
+  })();
+</script>
