@@ -1,11 +1,150 @@
 {
   "metadata": {
     "version": "1.3.0",
-    "last_updated": "2026-12-30",
+    "last_updated": "2026-12-31",
     "coverage_start": "2026-01-01",
     "notes": "Confirmed data breaches and PDPC enforcement publications reported in Singapore from January 2026 onwards. Every entry is verified against at least one authoritative source (primary breached organization, Singapore government/regulator, or established news outlet)."
   },
   "breaches": [
+    {
+      "id": "2026-12-singapore-police-force",
+      "organization": "Singapore Police Force (SPF)",
+      "aliases": ["SPF", "Singapore Police", "EDDIES", "SONAR"],
+      "vendor_involved": "Third-party IT system vendor",
+      "sector": "Government & Public",
+      "breach_date": {
+        "start": "2026-10-05",
+        "end": "2026-12-26",
+        "display": "5 Oct – 26 Dec 2026",
+        "precision": "range"
+      },
+      "discovered_date": "2026-12-26",
+      "reported_date": "2026-12-30",
+      "data_categories": ["Personal / Identity", "Contact Info", "Other"],
+      "data_fields_exposed": [
+        "Full Name",
+        "NRIC / FIN Number",
+        "Date of Birth",
+        "Driving Licence Details (Class, Status, Expiry)",
+        "Driving Disqualification & Suspension Records",
+        "Email Address",
+        "Company Address"
+      ],
+      "data_confirmed_unaffected": [
+        "Other data on EDDIES and SONAR platforms",
+        "All other police e-services and operational databases"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 200,
+        "display": ">200 individuals",
+        "unit": "individuals",
+        "is_estimate": true
+      },
+      "breach_vector": "Third-Party Vendor Breach",
+      "summary": "The Singapore Police Force (SPF) disclosed on 30 December 2026 that an IT system vendor's misconfiguration of two online services exposed personal information of over 200 people. Unauthorised access to the Electronic Driver Data Information and Enquiry System (EDDIES) occurred on 5 October and 3, 25, and 26 December, compromising names, NRIC/FIN numbers, dates of birth, licence classes, and suspension/disqualification records. The Suspicious Transaction Reporting Office's Online Notices And Reporting platform (SONAR) was accessed on 25 and 26 December, compromising names, NRICs, dates of birth, emails, and company addresses. The vulnerability was remediated and affected individuals are being contacted directly.",
+      "regulator_action": {
+        "regulator": "SPF / CSA",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "SPF took immediate action on 26 December to block anomalous requests, fixed the vendor misconfiguration, and initiated direct notifications via email and SMS to affected individuals."
+      },
+      "recommended_actions": [
+        "Beware of phishing communications or scam callers quoting driving licence records, demerit points, or suspicious transaction filings; never assume caller authenticity solely from quoted personal details.",
+        "Call the 24/7 ScamShield helpline at 1799 or use the ScamShield app to verify any unexpected call claiming to be from the Police or government.",
+        "Report suspicious impersonation attempts or demands for Singpass passwords / money transfers via the Police Hotline (1800-255-0000) or i-Witness portal (police.gov.sg/iwitness)."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-31",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Two SPF e-services hit by cybersecurity incident; personal information of more than 200 people accessed",
+          "url": "https://www.channelnewsasia.com/singapore/spf-e-services-cybersecurity-incident-personal-information-6743491",
+          "published_date": "2026-12-30"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Police e-services breach exposes personal data of 200 people",
+          "url": "https://www.straitstimes.com/singapore/personal-data-of-more-than-200-people-compromised-in-police-e-services-breach",
+          "published_date": "2026-12-30"
+        },
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "Personal data of more than 200 people compromised in police e-services breach",
+          "url": "https://www.businesstimes.com.sg/singapore/personal-data-more-200-people-compromised-police-e-services-breach",
+          "published_date": "2026-12-30"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-thomson-medical",
+      "organization": "Thomson Medical",
+      "aliases": ["Thomson Medical Group", "TMG", "Thomson Medical Centre"],
+      "vendor_involved": null,
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": "2026-12-29",
+        "end": "2026-12-29",
+        "display": "29 Dec 2026 (detected)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-29",
+      "reported_date": "2026-12-30",
+      "data_categories": ["Other"],
+      "data_fields_exposed": [
+        "Under forensic investigation (IT systems)"
+      ],
+      "data_confirmed_unaffected": [
+        "Hospital operations and patient care remained fully operational",
+        "No material financial or business disruption"
+      ],
+      "nric_exposed": "unknown",
+      "records_affected": {
+        "count": null,
+        "display": "Under investigation",
+        "unit": "records",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "SGX mainboard-listed healthcare operator Thomson Medical Group disclosed on 30 December 2026 that it detected unauthorized access to its IT systems on 29 December 2026. Hospital operations, maternity wards, and patient care remain unaffected with no material financial impact. Forensic investigations and containment measures were initiated alongside notifications to relevant regulatory authorities.",
+      "regulator_action": {
+        "regulator": "MOH / CSA / PDPC",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Thomson Medical notified relevant authorities, filed an announcement on SGXNet on 30 December 2026, and engaged cybersecurity specialists to assess the incident scope."
+      },
+      "recommended_actions": [
+        "Stay alert for unsolicited emails, phone calls, or WhatsApp messages claiming to represent Thomson Medical requesting personal particulars or payment details.",
+        "Verify appointment bookings or hospital admission correspondence directly through Thomson Medical's official enquiry hotline (6250-2222) or official email (contact@thomsonmedical.com).",
+        "Use ScamShield to filter and report suspicious healthcare-related communication."
+      ],
+      "status": "Developing",
+      "last_verified": "2026-12-31",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Thomson Medical latest to suffer cyberbreach, says investigations under way",
+          "url": "https://www.straitstimes.com/singapore/thomson-medical-latest-to-suffer-cyberbreach-says-investigations-under-way",
+          "published_date": "2026-12-30"
+        },
+        {
+          "type": "news",
+          "publisher": "AsiaOne",
+          "title": "Thomson Medical hit by cybersecurity incident; IT systems accessed illegally",
+          "url": "https://www.asiaone.com/singapore/thomson-medical-cybersecurity-incident",
+          "published_date": "2026-12-30"
+        }
+      ]
+    },
     {
       "id": "2026-12-ntuc-health",
       "organization": "NTUC Health",
@@ -356,7 +495,7 @@
         "Verify any account alerts directly inside the official Endowus app."
       ],
       "status": "Confirmed",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-31",
       "sources": [
         {
           "type": "news",
@@ -370,6 +509,13 @@
           "publisher": "The Business Times",
           "title": "Endowus latest to be hit by data breach amid wave of cyberattacks",
           "url": "https://www.businesstimes.com.sg/companies-markets/endowus-latest-be-hit-data-breach-amid-wave-cyberattacks",
+          "published_date": "2026-12-29"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Endowus hit by data breach after security incident involving third-party vendor",
+          "url": "https://www.straitstimes.com/singapore/endowus-hit-by-data-breach-after-security-incident-involving-third-party-vendor",
           "published_date": "2026-12-29"
         }
       ]
@@ -476,14 +622,14 @@
         "is_estimate": true
       },
       "breach_vector": "Unauthorized Access / Intrusion",
-      "summary": "Maybank Singapore detected unusual activity on its Maybank2u SG web banking platform on 24 December 2026, affecting approximately 1,160 customers—including 138 customers who experienced unauthorized fund transfers totaling S$227,000. Maybank restricted web banking access from 25 December, imposed temporary transfer caps, and committed to fully reimbursing affected customers while MAS, CSA, and SPF investigate.",
+      "summary": "Maybank Singapore detected unusual activity on its Maybank2u SG web banking platform on 24 December 2026, affecting approximately 1,160 customers—including 138 customers who experienced unauthorized fund transfers totaling S$227,000. On 30 December 2026, MAS and CSA revealed that weaknesses in Maybank's proprietary authentication process enabled attackers to bypass 2FA and initiate transfers. Maybank remediated the flaw, restricted web banking, required in-person branch credential resets, and committed to fully reimbursing affected customers under the banking code framework.",
       "regulator_action": {
         "regulator": "MAS / CSA / SPF",
         "status": "Under Investigation",
         "fine_sgd": null,
         "decision_date": null,
         "case_ref": null,
-        "notes": "Joint digital forensics investigation underway with MAS, CSA, and Singapore Police Force. On 30 December 2026, the Association of Banks in Singapore (ABS) reiterated that banks will compensate customers for losses arising from breaches of bank or outsourced-vendor cybersecurity defences."
+        "notes": "On 30 December 2026, MAS and CSA issued a joint regulatory statement confirming that forensic review identified vulnerabilities in Maybank's consumer internet banking authentication process which allowed transaction initiation and 2FA bypass. Other Singapore retail banks confirmed they do not share this vulnerability. ABS confirmed customer reimbursement."
       },
       "recommended_actions": [
         "Check your Maybank account statements immediately via the official Maybank2u SG mobile app and report any unfamiliar transactions.",
@@ -491,7 +637,7 @@
         "Beware of fake 'Maybank reimbursement' calls or SMSes asking for OTPs or login passwords."
       ],
       "status": "Developing",
-      "last_verified": "2026-12-30",
+      "last_verified": "2026-12-31",
       "sources": [
         {
           "type": "primary_org",
@@ -513,6 +659,27 @@
           "title": "Maybank Singapore cyberattack: What customers need to know",
           "url": "https://www.straitstimes.com/singapore/maybank-singapore-cyberattack-what-customers-need-to-know",
           "published_date": "2026-12-27"
+        },
+        {
+          "type": "regulator",
+          "publisher": "Monetary Authority of Singapore (MAS)",
+          "title": "MAS and CSA Work with Financial Institutions to Reinforce Cyber Defences",
+          "url": "https://www.mas.gov.sg/news/media-releases/2026/mas-and-csa-work-with-financial-institutions-to-reinforce-cyber-defences",
+          "published_date": "2026-12-30"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Weaknesses in Maybank authentication process enabled cyberattack; 2FA bypassed: MAS, CSA",
+          "url": "https://www.channelnewsasia.com/singapore/maybank-cyberattack-weaknesses-authentication-process-csa-mas-6743336",
+          "published_date": "2026-12-30"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Maybank cyberbreach stemmed from weakness in bank's authentication process: MAS, CSA",
+          "url": "https://www.straitstimes.com/singapore/maybank-cyberbreach-stemmed-from-weakness-in-banks-authentication-process-mas-csa",
+          "published_date": "2026-12-30"
         }
       ]
     },
