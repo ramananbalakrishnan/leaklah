@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import MonthlyTrendChart from '../components/MonthlyTrendChart.astro';
 import {
   breaches,
   metadata,
@@ -137,6 +138,9 @@ const homeJsonLd = [
 
   <section id="explorer" class="explorer-section">
     <div class="container">
+      <!-- Month-on-Month Incident Trend Time Series -->
+      <MonthlyTrendChart breaches={breaches} coverageStart={metadata.coverage_start} />
+
       <!-- Search, Quick Filters & Sort Toolbar -->
       <div class="toolbar panel">
         <div class="search-row">
@@ -963,11 +967,17 @@ const homeJsonLd = [
     const overviewEl = document.getElementById('group-overview');
     const statusEl = document.getElementById('result-status');
     const paginationEl = document.getElementById('pagination-bar');
+    const trendCols = Array.from(document.querySelectorAll('.trend-col'));
+    const trendBars = Array.from(document.querySelectorAll('[data-bar-month]'));
+    const trendReadout = document.getElementById('trend-readout');
+    const trendClearBtn = document.getElementById('trend-clear-btn');
+    const trendClearLabel = document.getElementById('trend-clear-label');
 
     let state = {
       query: '',
       tab: 'date', // 'date' | 'sector' | 'datatype'
       filter: 'all', // 'all' | 'nric' | 'fined' | 'vendor'
+      monthFilter: null, // 'YYYY-MM' when user clicks a month on the trend chart
       subFilter: null, // selected sector or data category when clicking overview bar
       sort: 'reported_desc',
       pageSize: 10, // number | 'all'
@@ -1127,6 +1137,9 @@ const homeJsonLd = [
       const q = state.query.trim().toLowerCase();
 
       let list = allBreaches.filter((b) => {
+        if (state.monthFilter && b.reported_date.slice(0, 7) !== state.monthFilter) {
+          return false;
+        }
         if (state.filter === 'nric' && b.nric_exposed !== 'yes' && b.nric_exposed !== 'encrypted') {
           return false;
         }
@@ -1329,12 +1342,13 @@ const homeJsonLd = [
       const pageItems = filtered.slice(startIdx, endIdx);
 
       if (statusEl) {
+        const monthSuffix = state.monthFilter ? ` in <strong>${escapeHtml(formatMonthYear(state.monthFilter))}</strong>` : '';
         if (totalItems === 0) {
-          statusEl.innerHTML = `Showing <strong>0</strong> of <strong>${allBreaches.length}</strong> incidents`;
+          statusEl.innerHTML = `Showing <strong>0</strong> of <strong>${allBreaches.length}</strong> incidents${monthSuffix}`;
         } else if (totalPages === 1) {
-          statusEl.innerHTML = `Showing <strong>${totalItems}</strong> of <strong>${allBreaches.length}</strong> incidents`;
+          statusEl.innerHTML = `Showing <strong>${totalItems}</strong> of <strong>${allBreaches.length}</strong> incidents${monthSuffix}`;
         } else {
-          statusEl.innerHTML = `Showing <strong>${startIdx + 1}–${endIdx}</strong> of <strong>${totalItems}</strong> incidents · Page <strong>${state.page}</strong> of <strong>${totalPages}</strong>`;
+          statusEl.innerHTML = `Showing <strong>${startIdx + 1}–${endIdx}</strong> of <strong>${totalItems}</strong> incidents${monthSuffix} · Page <strong>${state.page}</strong> of <strong>${totalPages}</strong>`;
         }
       }
 
@@ -1514,6 +1528,74 @@ const homeJsonLd = [
           state.page = Number(target) || 1;
         }
         render(true);
+      });
+    }
+
+    // Interactive Month-on-Month Trend Chart hover readout & click-to-filter
+    function updateTrendUi() {
+      let activeCol = null;
+      trendCols.forEach((col) => {
+        const isAct = state.monthFilter && col.dataset.month === state.monthFilter;
+        col.classList.toggle('is-active', Boolean(isAct));
+        col.setAttribute('aria-pressed', String(Boolean(isAct)));
+        if (isAct) activeCol = col;
+      });
+      trendBars.forEach((bar) => {
+        bar.classList.toggle('is-selected', Boolean(state.monthFilter && bar.dataset.barMonth === state.monthFilter));
+      });
+      if (trendClearBtn && trendClearLabel) {
+        if (activeCol) {
+          trendClearLabel.textContent = `Filtered: ${activeCol.dataset.label}`;
+          trendClearBtn.hidden = false;
+        } else {
+          trendClearBtn.hidden = true;
+        }
+      }
+      if (trendReadout) {
+        if (activeCol) {
+          const cnt = Number(activeCol.dataset.count || 0);
+          const nricCnt = Number(activeCol.dataset.nric || 0);
+          trendReadout.textContent = `${activeCol.dataset.label}: ${cnt} ${cnt === 1 ? 'incident' : 'incidents'} · ${nricCnt} NRIC/FIN · ${activeCol.dataset.records}`;
+        } else {
+          trendReadout.textContent = trendReadout.dataset.default || '';
+        }
+      }
+    }
+
+    function toggleMonthFilter(monthKey) {
+      state.monthFilter = state.monthFilter === monthKey ? null : monthKey;
+      state.page = 1;
+      updateTrendUi();
+      render(false);
+    }
+
+    trendCols.forEach((col) => {
+      col.addEventListener('mouseenter', () => {
+        if (!trendReadout) return;
+        const cnt = Number(col.dataset.count || 0);
+        const nricCnt = Number(col.dataset.nric || 0);
+        trendReadout.textContent = `${col.dataset.label}: ${cnt} ${cnt === 1 ? 'incident' : 'incidents'} · ${nricCnt} NRIC/FIN · ${col.dataset.records}`;
+      });
+      col.addEventListener('mouseleave', () => {
+        updateTrendUi();
+      });
+      col.addEventListener('click', () => {
+        if (col.dataset.month) toggleMonthFilter(col.dataset.month);
+      });
+      col.addEventListener('keydown', (e) => {
+        if ((e.key === 'Enter' || e.key === ' ') && col.dataset.month) {
+          e.preventDefault();
+          toggleMonthFilter(col.dataset.month);
+        }
+      });
+    });
+
+    if (trendClearBtn) {
+      trendClearBtn.addEventListener('click', () => {
+        state.monthFilter = null;
+        state.page = 1;
+        updateTrendUi();
+        render(false);
       });
     }
 
