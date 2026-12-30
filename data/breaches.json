@@ -1,7 +1,7 @@
 {
   "metadata": {
-    "version": "1.2.0",
-    "last_updated": "2026-12-29",
+    "version": "1.2.1",
+    "last_updated": "2026-12-30",
     "coverage_start": "2026-01-01",
     "notes": "Confirmed data breaches and PDPC enforcement publications reported in Singapore from January 2026 onwards. Every entry is verified against at least one authoritative source (primary breached organization, Singapore government/regulator, or established news outlet)."
   },
@@ -49,7 +49,7 @@
         "fine_sgd": null,
         "decision_date": null,
         "case_ref": null,
-        "notes": "Singapore Pools contained the unauthorized access on the night of 26 December 2026, suspended the affected Customer Onboarding Module, notified relevant authorities, and began notifying affected customers."
+        "notes": "Singapore Pools contained the unauthorized access on the night of 26 December 2026, suspended the affected Customer Onboarding Module, notified relevant authorities, and began emailing affected customers from 30 December 2026."
       },
       "recommended_actions": [
         "Be on high alert for scam calls, SMSes, or emails impersonating Singapore Pools, banks, or government agencies citing your NRIC, address, or date of birth.",
@@ -57,8 +57,15 @@
         "Install and update ScamShield and never share OTPs, Singpass approvals, or passwords over unsolicited calls or links."
       ],
       "status": "Confirmed",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "type": "primary_org",
+          "publisher": "Singapore Pools",
+          "title": "Statement Regarding Cybersecurity Incident Involving Singapore Pools' Customer Onboarding Module",
+          "url": "https://www.singaporepools.com.sg/en/pr/Pages/Cybersecurity2026.aspx",
+          "published_date": "2026-12-29"
+        },
         {
           "type": "news",
           "publisher": "Channel NewsAsia (CNA)",
@@ -413,13 +420,20 @@
         "Do not share OTPs, Singpass credentials, or payment details over unsolicited phone calls."
       ],
       "status": "Confirmed",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "sources": [
         {
           "type": "primary_org",
           "publisher": "Mount Alvernia Hospital",
           "title": "Update on IT Security Incident",
           "url": "https://mtalvernia.sg/news/update-on-it-security-incident/",
+          "published_date": "2026-12-28"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "About 12,300 Mount Alvernia Hospital patient records potentially compromised in IT security incident",
+          "url": "https://www.channelnewsasia.com/singapore/mount-alvernia-hospital-data-breach-patient-records-6739411",
           "published_date": "2026-12-28"
         },
         {
@@ -510,6 +524,86 @@
           "title": "Cyberattacks on NHG Health affect 1.1 million people",
           "url": "https://www.businesstimes.com.sg/companies-markets/cyberattacks-nhg-health-affect-1-1-million-people",
           "published_date": "2026-12-24"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-capitastar",
+      "organization": "CapitaStar (CapitaLand)",
+      "aliases": ["CapitaLand", "eCapitaVoucher"],
+      "vendor_involved": null,
+      "sector": "Retail & E-Commerce",
+      "breach_date": {
+        "start": "2026-12-20",
+        "end": "2026-12-21",
+        "display": "20 – 21 Dec 2026 (detected)",
+        "precision": "range"
+      },
+      "discovered_date": "2026-12-20",
+      "reported_date": "2026-12-23",
+      "data_categories": ["Personal / Identity", "Contact Info", "Financial"],
+      "data_fields_exposed": [
+        "Full Name",
+        "Email Address",
+        "Mobile Number",
+        "Unauthorized eCapitaVoucher Redemptions (certain member accounts)"
+      ],
+      "data_confirmed_unaffected": [
+        "Payment card details (no indication of compromise)",
+        "Account credentials and passwords (no indication of compromise)"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed (certain members)",
+        "unit": "members",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "CapitaLand's lifestyle and shopping rewards platform CapitaStar disclosed on 23 December 2026 that unauthorized access to its mobile app—first identified on 20 December and taken offline on 21 December—exposed certain members' names, email addresses, and mobile numbers, alongside unauthorized eCapitaVoucher redemptions. CapitaStar engaged Ensign InfoSecurity, notified PDPC and CSA, lodged a police report, and began restoring affected members' voucher balances.",
+      "regulator_action": {
+        "regulator": "PDPC / CSA / SPF",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Notified PDPC and CSA on 22 December 2026 and lodged a police report; Singapore Police Force confirmed investigations are ongoing."
+      },
+      "recommended_actions": [
+        "Check your CapitaStar app and eCapitaVoucher transaction history immediately for any unfamiliar redemptions and contact CapitaStar support if affected.",
+        "Beware of phishing SMSes or emails offering fake eCapitaVoucher refunds or loyalty rewards.",
+        "Update your CapitaStar password if you reused it across other retail or loyalty accounts."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-30",
+      "sources": [
+        {
+          "type": "primary_org",
+          "publisher": "CapitaLand",
+          "title": "Notice Regarding Unauthorised Access Involving CapitaStar Platform",
+          "url": "https://www.capitaland.com/en/about-capitaland/newsroom/news-releases/international/2026/december/notice-regarding-unauthorised-access-involving-capitastar-platform.html",
+          "published_date": "2026-12-23"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "CapitaStar rewards app hit by cyber breach; unauthorised e-voucher redemptions detected",
+          "url": "https://www.channelnewsasia.com/singapore/capitaland-capitastar-app-cybersecurity-incident-6733361",
+          "published_date": "2026-12-23"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "CapitaStar app back online after data breach",
+          "url": "https://www.straitstimes.com/singapore/capitastar-rewards-app-back-up-after-data-breach-some-unauthorised-voucher-redemptions-made",
+          "published_date": "2026-12-23"
+        },
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "CapitaLand's rewards programme latest to be hit by security breach",
+          "url": "https://www.businesstimes.com.sg/companies-markets/capitalands-rewards-programme-latest-be-hit-security-breach",
+          "published_date": "2026-12-23"
         }
       ]
     },
