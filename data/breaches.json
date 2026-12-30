@@ -1,11 +1,77 @@
 {
   "metadata": {
-    "version": "1.2.1",
+    "version": "1.3.0",
     "last_updated": "2026-12-30",
     "coverage_start": "2026-01-01",
     "notes": "Confirmed data breaches and PDPC enforcement publications reported in Singapore from January 2026 onwards. Every entry is verified against at least one authoritative source (primary breached organization, Singapore government/regulator, or established news outlet)."
   },
   "breaches": [
+    {
+      "id": "2026-12-ntuc-health",
+      "organization": "NTUC Health",
+      "aliases": ["NTUC Health Co-operative", "NTUC Health Nursing Homes"],
+      "vendor_involved": null,
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": "2026-12-18",
+        "end": "2026-12-18",
+        "display": "18 Dec 2026 (detected)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-18",
+      "reported_date": "2026-12-30",
+      "data_categories": ["Personal / Identity", "Contact Info"],
+      "data_fields_exposed": [
+        "Full Name",
+        "NRIC Number",
+        "Phone Number",
+        "Date of Birth"
+      ],
+      "data_confirmed_unaffected": [
+        "Core care systems and clinical / medical records",
+        "Financial records"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 4000,
+        "display": "~4,000 profiles",
+        "unit": "profiles",
+        "is_estimate": true
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Eldercare provider NTUC Health announced on 30 December 2026 that unauthorized access to its Visitor Management System (VMS)—detected on 18 December—potentially exposed roughly 4,000 profiles of clients, visitors, and staff across its six nursing homes (including co-located day rehabilitation and senior care centres). Exposed data includes names, NRIC numbers, phone numbers, and dates of birth, while core care systems, clinical records, and financial data were unaffected.",
+      "regulator_action": {
+        "regulator": "MOH / CSA / PDPC",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "NTUC Health took the VMS self-registration portal offline, engaged external forensic specialists, notified MOH, CSA, and PDPC, and began contacting affected individuals directly."
+      },
+      "recommended_actions": [
+        "Alert elderly family members and caregivers who visited or stayed at NTUC Health nursing homes to watch out for scam calls impersonating healthcare staff or government officials citing their NRIC or date of birth.",
+        "Install and enable ScamShield on family members' phones to filter suspicious calls and SMSes.",
+        "Verify any care or billing messages directly through NTUC Health's official hotlines."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-30",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "4,000 NTUC Health profiles potentially exposed in cybersecurity incident",
+          "url": "https://www.channelnewsasia.com/singapore/ntuc-health-nursing-homes-data-breach-cybersecurity-6742681",
+          "published_date": "2026-12-30"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "NTUC Health data breach exposes 4,000 profiles",
+          "url": "https://www.straitstimes.com/singapore/ntuc-health-hit-by-cybersecurity-incident-4000-profiles-potentially-exposed",
+          "published_date": "2026-12-30"
+        }
+      ]
+    },
     {
       "id": "2026-12-singapore-pools",
       "organization": "Singapore Pools",
@@ -137,8 +203,15 @@
         "Check official communications directly from Action for AIDS Singapore for verified updates on the investigation."
       ],
       "status": "Developing",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "type": "primary_org",
+          "publisher": "Action for AIDS (AfA) Singapore",
+          "title": "Media Statement – Alleged Data Breach on Monday, 28 December 2026",
+          "url": "https://afa.org.sg/2026-12-29-alleged-data-breach-on-monday-28-december-2026/",
+          "published_date": "2026-12-29"
+        },
         {
           "type": "news",
           "publisher": "Channel NewsAsia (CNA)",
@@ -339,7 +412,7 @@
         "fine_sgd": null,
         "decision_date": null,
         "case_ref": null,
-        "notes": "Joint digital forensics investigation underway with MAS, CSA, and Singapore Police Force."
+        "notes": "Joint digital forensics investigation underway with MAS, CSA, and Singapore Police Force. On 30 December 2026, the Association of Banks in Singapore (ABS) reiterated that banks will compensate customers for losses arising from breaches of bank or outsourced-vendor cybersecurity defences."
       },
       "recommended_actions": [
         "Check your Maybank account statements immediately via the official Maybank2u SG mobile app and report any unfamiliar transactions.",
@@ -347,7 +420,7 @@
         "Beware of fake 'Maybank reimbursement' calls or SMSes asking for OTPs or login passwords."
       ],
       "status": "Developing",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "sources": [
         {
           "type": "primary_org",
@@ -678,6 +751,74 @@
           "title": "IKEA customer info exposed after data breach at third-party vendor Yotpo",
           "url": "https://www.businesstimes.com.sg/singapore/ikea-customer-info-exposed-after-data-breach-third-party-vendor-yotpo",
           "published_date": "2026-12-20"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-myrepublic",
+      "organization": "MyRepublic",
+      "aliases": ["MyRepublic Singapore"],
+      "vendor_involved": "Third-party customer support service provider",
+      "sector": "Telecom & Tech",
+      "breach_date": {
+        "start": "2026-12-14",
+        "end": "2026-12-14",
+        "display": "14 Dec 2026 (detected)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-14",
+      "reported_date": "2026-12-18",
+      "data_categories": ["Personal / Identity", "Contact Info"],
+      "data_fields_exposed": [
+        "Full Name",
+        "NRIC / FIN Number (mobile customers & 4 broadband customers)",
+        "Email Address",
+        "Phone Number",
+        "Uploaded Supporting Documents (fewer than 20 mobile customers)"
+      ],
+      "data_confirmed_unaffected": [
+        "Payment card details and banking information",
+        "Customer account passwords",
+        "Residential addresses (broadband-only customers)"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 18450,
+        "display": "18,450+ customers",
+        "unit": "customers",
+        "is_estimate": true
+      },
+      "breach_vector": "Third-Party Vendor Breach",
+      "summary": "MyRepublic detected unauthorized access to a customer support system on 14 December 2026, initially disclosing on 18 December that past and present mobile subscribers' names, NRIC/FIN numbers, phone numbers, email addresses, and documents for fewer than 20 customers were exposed. On 28 December, MyRepublic expanded its disclosure after forensic investigations found 18,450 broadband-only customers—including four whose NRIC numbers were exposed—were also impacted via historical records retained in a third-party supplier's database.",
+      "regulator_action": {
+        "regulator": "PDPC / IMDA",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "MyRepublic contained the unauthorized access on 14 December 2026, notified PDPC and IMDA, began emailing affected customers from 17 December, and arranged for the third-party supplier to delete residual historical records."
+      },
+      "recommended_actions": [
+        "Be wary of scam calls, SMSes, or emails impersonating MyRepublic, IMDA, or telco support citing your phone number, email, or NRIC.",
+        "Enable ScamShield and never share OTPs, Singpass approvals, or remote-access codes over unsolicited support calls.",
+        "Check your email for an official notification from MyRepublic confirming whether your mobile or broadband account was affected."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-30",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "MyRepublic data breach exposes customer personal details",
+          "url": "https://www.straitstimes.com/singapore/personal-info-of-some-myrepublic-customers-accessed-in-security-breach",
+          "published_date": "2026-12-19"
+        },
+        {
+          "type": "news",
+          "publisher": "Lianhe Zaobao",
+          "title": "MyRepublic data breach also affects over 18,000 broadband customers, exposes four identity card numbers",
+          "url": "https://www.zaobao.com.sg/en/news/singapore/myrepublic-data-breach-also-affects-over-18000-broadband-customers-exposes-four-identity-card",
+          "published_date": "2026-12-28"
         }
       ]
     },
