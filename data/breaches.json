@@ -375,6 +375,77 @@
       ]
     },
     {
+      "id": "2026-12-advancer-global",
+      "organization": "Advancer Global Limited",
+      "aliases": ["Advancer Global"],
+      "vendor_involved": null,
+      "sector": "Professional & B2B Services",
+      "breach_date": {
+        "start": null,
+        "end": null,
+        "display": "Dec 2026",
+        "precision": "unknown"
+      },
+      "discovered_date": "2026-12-28",
+      "reported_date": "2026-12-29",
+      "data_categories": [
+        "Personal / Identity",
+        "Contact Info",
+        "Financial",
+        "Employment / Education"
+      ],
+      "data_fields_exposed": [
+        "Full Name",
+        "Personal Identification Number (NRIC)",
+        "Contact Details",
+        "Bank Account Details"
+      ],
+      "data_confirmed_unaffected": [
+        "Accounting and financial reporting systems",
+        "Core business operations"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": 8000,
+        "display": "~8,000 individuals",
+        "unit": "individuals",
+        "is_estimate": true
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "SGX-listed workforce solutions and facilities management firm Advancer Global Limited announced on 29 December 2026 that an unauthorized third party accessed systems within its enterprise resource planning (ERP), facilities management dashboard, and time management platforms. Approximately 8,000 employees and customers were affected, with exposed data potentially including names, personal identification numbers, contact information, and bank details.",
+      "regulator_action": {
+        "regulator": "SPF / PDPC",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Advancer Global activated incident response procedures, engaged independent cybersecurity and digital forensic specialists, and notified the Singapore Police Force on 28 December 2026 and PDPC on 29 December 2026."
+      },
+      "recommended_actions": [
+        "Employees and clients of Advancer Global should monitor bank accounts and transaction alerts closely for unauthorized activity.",
+        "Stay vigilant against phishing emails, SMSes, or calls impersonating Advancer Global, HR personnel, or banks requesting passwords or OTPs.",
+        "Activate Bank Money Lock and install ScamShield to block malicious calls and messages."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2026-12-30",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "Maybank, Singapore Pools: What you need to know about the cyberattacks hitting the city-state",
+          "url": "https://www.businesstimes.com.sg/startups-tech/technology/maybank-singapore-pools-what-you-need-know-about-cyberattacks-hitting-city-state",
+          "published_date": "2026-12-30"
+        },
+        {
+          "type": "news",
+          "publisher": "Lianhe Zaobao",
+          "title": "Data of about 8,000 employees and customers accessed in Advancer Global cyber breach",
+          "url": "https://www.zaobao.com.sg/en/finance/singapore/data-about-8000-employees-and-customers-accessed-advancer-global-cyber-breach",
+          "published_date": "2026-12-29"
+        }
+      ]
+    },
+    {
       "id": "2026-12-maybank-singapore",
       "organization": "Maybank Singapore",
       "aliases": ["Maybank", "Maybank2u SG"],
@@ -545,7 +616,10 @@
         "NRIC Number",
         "Contact Details",
         "Age",
-        "Administrative Codes for Chronic Diseases"
+        "Administrative Codes for Chronic Diseases",
+        "Healthier SG Screening Results (blood pressure, blood glucose, cholesterol)",
+        "Healthier SG Health Goals & Activity Plans (exercise and weight management plans)",
+        "Healthier SG Preventive Vaccination Details"
       ],
       "data_confirmed_unaffected": [
         "Clinical patient medical records",
@@ -555,12 +629,12 @@
       "nric_exposed": "yes",
       "records_affected": {
         "count": 1100000,
-        "display": "~1,100,000 individuals",
+        "display": "~1,100,000 individuals (~246,000 with Healthier SG data)",
         "unit": "individuals",
         "is_estimate": true
       },
       "breach_vector": "Web Application Vulnerability",
-      "summary": "Unauthorized access occurred across three occasions in August and September 2026 on NHG Health's Customer Relationship Management (CRM) system via an internet-facing feedback survey app hosted in an external cloud environment, involving session-key misuse. Approximately 1.1 million individuals had personal particulars and administrative chronic disease codes accessed; core medical records and banking details were stored separately and unaffected.",
+      "summary": "Unauthorized access occurred across three occasions in August and September 2026 on NHG Health's Customer Relationship Management (CRM) system via an internet-facing feedback survey app hosted in an external cloud environment, involving session-key misuse. Approximately 1.1 million individuals had personal particulars and administrative chronic disease codes accessed; core medical records and banking details were stored separately and unaffected. On 30 December 2026, NHG Health further disclosed that approximately 246,000 of the affected individuals also had their Healthier SG information leaked from the CRM system, including screening results (blood pressure, blood glucose, cholesterol), health goals and activity plans (exercise and weight management), and preventive vaccination details.",
       "regulator_action": {
         "regulator": "MOH / CSA / PDPC",
         "status": "Under Investigation",
@@ -575,8 +649,22 @@
         "Monitor your Singpass login activity and ensure biometric/app-based 2FA is active."
       ],
       "status": "Confirmed",
-      "last_verified": "2026-12-29",
+      "last_verified": "2026-12-30",
       "sources": [
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "NHG Health data breach: Healthier SG information of 246,000 people, including screening results, also accessed",
+          "url": "https://www.channelnewsasia.com/singapore/nhg-health-cybersecurity-incident-data-breach-6742701",
+          "published_date": "2026-12-30"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "About 246,000 individuals had Healthier SG info leaked from NHG Health's system",
+          "url": "https://www.straitstimes.com/singapore/health/about-246000-individuals-had-healthier-sg-info-leaked-from-nhg-healths-system",
+          "published_date": "2026-12-30"
+        },
         {
           "type": "news",
           "publisher": "Channel NewsAsia (CNA)",
