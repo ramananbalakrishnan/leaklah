@@ -1,11 +1,220 @@
 {
   "metadata": {
     "version": "1.3.0",
-    "last_updated": "2026-12-31",
+    "last_updated": "2027-01-01",
     "coverage_start": "2026-01-01",
     "notes": "Confirmed data breaches and PDPC enforcement publications reported in Singapore from January 2026 onwards. Every entry is verified against at least one authoritative source (primary breached organization, Singapore government/regulator, or established news outlet)."
   },
   "breaches": [
+    {
+      "id": "2026-12-pick-network",
+      "organization": "Pick Network",
+      "aliases": ["Pick! Network", "Pick Network Pte Ltd"],
+      "vendor_involved": "Systems operation vendor",
+      "sector": "Telecom & Tech",
+      "breach_date": {
+        "start": "2026-12-28",
+        "end": "2026-12-28",
+        "display": "28 Dec 2026",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-28",
+      "reported_date": "2026-12-31",
+      "data_categories": ["Personal / Identity", "Contact Info", "Travel & Transactions"],
+      "data_fields_exposed": [
+        "Mobile Phone Number",
+        "Email Address",
+        "Parcel Transaction Records",
+        "Driver Records"
+      ],
+      "data_confirmed_unaffected": [
+        "Payment details and credit card numbers",
+        "Singpass credentials or other identity particulars"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": 274,
+        "display": "274 records (224 parcel transactions, 50 drivers)",
+        "unit": "records",
+        "is_estimate": false
+      },
+      "breach_vector": "Third-Party Vendor Breach",
+      "summary": "Pick! Network, a wholly owned subsidiary of the Infocomm Media Development Authority (IMDA) operating 1,000 nationwide parcel lockers, announced late on 31 December 2026 that its systems operation vendor detected unauthorized access to its integration system on 28 December 2026. The incident exposed 224 parcel transaction records and 50 driver records containing mobile phone numbers and email addresses. No payment details or other sensitive personal information were compromised. Pick! Network disabled the affected portal, strengthened access controls, and notified the Personal Data Protection Commission (PDPC) and affected logistics partners.",
+      "regulator_action": {
+        "regulator": "PDPC / IMDA",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Pick! Network notified the Personal Data Protection Commission (PDPC) and is working closely with IMDA to investigate the incident and strengthen cybersecurity measures."
+      },
+      "recommended_actions": [
+        "Beware of unsolicited delivery SMSes, emails, or phone calls claiming parcel arrival or requiring unpaid fees; never click unverified links.",
+        "Verify parcel collection statuses solely through official courier tracking apps (SingPost, Ninja Van, J&T Express) or merchant purchase history.",
+        "Filter and report suspicious delivery notifications using the ScamShield app or call the 1799 anti-scam helpline."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2027-01-01",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Pick! Network hit by cyberbreach",
+          "url": "https://www.straitstimes.com/singapore/pick-network-hit-by-cyberbreach",
+          "published_date": "2026-12-31"
+        },
+        {
+          "type": "news",
+          "publisher": "Lianhe Zaobao",
+          "title": "Pick! Network breach may have exposed 274 parcel transaction and courier records",
+          "url": "https://www.zaobao.com.sg/en/news/singapore/pick-network-breach-may-have-exposed-274-parcel-transaction-and-courier-records",
+          "published_date": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-mhc-medical-network",
+      "organization": "Income Insurance & MSIG Singapore (MHC Medical Network)",
+      "aliases": ["MHC Medical Network", "Income Insurance", "MSIG Singapore", "MHC Asia Group"],
+      "vendor_involved": "MHC Medical Network Pte Ltd",
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": null,
+        "end": "2026-12-24",
+        "display": "24 Dec 2026 (contained)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-24",
+      "reported_date": "2026-12-31",
+      "data_categories": ["Personal / Identity", "Contact Info", "Financial", "Health / Medical"],
+      "data_fields_exposed": [
+        "Full Name",
+        "NRIC / FIN Number",
+        "Contact Details (Phone Number, Email Address)",
+        "Bank Account Details",
+        "Medical Diagnoses & Clinic Details",
+        "Policy & Claim Transaction Records"
+      ],
+      "data_confirmed_unaffected": [
+        "Income Insurance internal core systems were not compromised",
+        "MSIG Singapore internal systems were not compromised",
+        "No evidence data was published on the dark web or public websites"
+      ],
+      "nric_exposed": "yes",
+      "records_affected": {
+        "count": null,
+        "display": "Under investigation (Income & MSIG policyholders)",
+        "unit": "policyholders",
+        "is_estimate": false
+      },
+      "breach_vector": "Third-Party Vendor Breach",
+      "summary": "Income Insurance and MSIG Singapore alerted customers on 31 December 2026 that their third-party healthcare administrator, MHC Medical Network, suffered unauthorized access to administrative applications used to manage member healthcare benefits. MHC contained the incident on 24 December 2026 and engaged external cybersecurity specialists. Data potentially exposed includes names, NRIC numbers, phone numbers, emails, bank account numbers, policy and claims details, clinic names, and medical diagnoses. Neither insurer's core internal systems were breached, both notified the PDPC, and direct notifications to affected policyholders were initiated.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "MHC Medical Network notified the Personal Data Protection Commission (PDPC) and engaged an independent digital forensics firm. Income Insurance and MSIG Singapore activated incident response protocols upon being informed on 24 December 2026."
+      },
+      "recommended_actions": [
+        "Income Insurance and MSIG Singapore policyholders should monitor bank and insurance statements closely for unauthorized activity.",
+        "Be vigilant against impersonation scams or phishing attempts quoting your NRIC, policy number, clinic visits, or diagnoses.",
+        "Never disclose Singpass passwords, bank PINs, or one-time passwords (OTPs) to anyone over phone, SMS, or messaging platforms.",
+        "Verify suspicious correspondence directly via official helplines (Income Insurance at 6788-1777, MHC at 6305-8640, or MSIG Singapore customer service).",
+        "Activate Bank Money Lock on your savings accounts and install ScamShield on mobile devices."
+      ],
+      "status": "Developing",
+      "last_verified": "2027-01-01",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Income Insurance and MSIG Singapore hit by cyberbreach",
+          "url": "https://www.straitstimes.com/singapore/income-insurance-says-external-vendor-hit-by-cyberbreach-but-no-indication-own-systems-compromised",
+          "published_date": "2026-12-31"
+        },
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "Income Insurance says external vendor hit by cyberbreach, but no indication own systems compromised",
+          "url": "https://www.businesstimes.com.sg/companies-markets/income-insurance-says-external-vendor-hit-cyberbreach-no-indication-own-systems-compromised",
+          "published_date": "2026-12-31"
+        },
+        {
+          "type": "news",
+          "publisher": "Lianhe Zaobao",
+          "title": "Income Insurance and MSIG policyholders' data may have been exposed in healthcare provider breach",
+          "url": "https://www.zaobao.com.sg/en/news/singapore/income-insurance-and-msig-policyholders-data-may-have-been-exposed-healthcare-provider-breach",
+          "published_date": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-cordlife",
+      "organization": "Cordlife Group",
+      "aliases": ["Cordlife", "Cordlife Group Limited"],
+      "vendor_involved": null,
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": null,
+        "end": "2026-12-27",
+        "display": "Dec 2026 (prior to 27 Dec)",
+        "precision": "month"
+      },
+      "discovered_date": "2026-12-31",
+      "reported_date": "2026-12-31",
+      "data_categories": ["Personal / Identity", "Contact Info", "Health / Medical"],
+      "data_fields_exposed": [
+        "Under forensic investigation (unauthorized business application access)",
+        "Sample dark web listings allege parent names, NRIC numbers, phone numbers, addresses, baby birth hospital details, and cord blood plan details (513 sample records)"
+      ],
+      "data_confirmed_unaffected": [
+        "Laboratory operations, finance functions, and biological sample storage facilities",
+        "Subsidiary company operations"
+      ],
+      "nric_exposed": "unknown",
+      "records_affected": {
+        "count": null,
+        "display": "Under investigation",
+        "unit": "records",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Cordlife Group Limited announced on 31 December 2026 that it experienced an information technology security incident involving unauthorized access to one of its business applications. The private cord blood bank isolated the affected system, engaged cybersecurity specialists, and notified regulatory authorities. The disclosure followed dark web forum listings offering alleged Cordlife client data—including parent names, NRIC numbers, phone numbers, addresses, baby delivery hospitals, and cord blood plan details—by the same threat actor linked to the Action for AIDS Singapore extortion incident. Cordlife stated that laboratory, finance, and biological sample storage systems were not affected.",
+      "regulator_action": {
+        "regulator": "MOH / CSA / PDPC",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Cordlife shut and isolated the compromised application, commenced containment and forensic investigations, and notified relevant authorities including PDPC and MOH."
+      },
+      "recommended_actions": [
+        "Cordlife clients should stay alert for phishing attempts, spoofed phone calls, or blackmail messages referencing cord blood banking contracts, infant delivery details, or hospital stays.",
+        "Never disclose Singpass login details, passwords, or one-time passwords (OTPs) over unsolicited communications.",
+        "Verify any unexpected communications directly with Cordlife through official customer support channels.",
+        "Enable ScamShield to detect and block suspicious calls and SMS messages."
+      ],
+      "status": "Developing",
+      "last_verified": "2027-01-01",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Cordlife hit by cyberbreach, data offered for sale online by same person behind Action for AIDS listing",
+          "url": "https://www.straitstimes.com/singapore/cordlife-hit-by-cyberbreach-data-offered-for-sale-online-by-same-person-behind-action-for-aids",
+          "published_date": "2026-12-31"
+        },
+        {
+          "type": "news",
+          "publisher": "Lianhe Zaobao",
+          "title": "Cordlife reports unauthorised access to business application in cyber breach",
+          "url": "https://www.zaobao.com.sg/en/finance/singapore/cordlife-reports-unauthorised-access-business-application-cyber-breach",
+          "published_date": "2026-12-31"
+        }
+      ]
+    },
     {
       "id": "2026-12-singapore-police-force",
       "organization": "Singapore Police Force (SPF)",
@@ -112,14 +321,14 @@
         "is_estimate": false
       },
       "breach_vector": "Unauthorized Access / Intrusion",
-      "summary": "SGX mainboard-listed healthcare operator Thomson Medical Group disclosed on 30 December 2026 that it detected unauthorized access to its IT systems on 29 December 2026. Hospital operations, maternity wards, and patient care remain unaffected with no material financial impact. Forensic investigations and containment measures were initiated alongside notifications to relevant regulatory authorities.",
+      "summary": "SGX mainboard-listed healthcare operator Thomson Medical Group disclosed on 30 December 2026 that it detected unauthorized access to its IT systems on 29 December 2026. Hospital operations, maternity wards, and patient care remain unaffected with no material financial impact. Forensic investigations and containment measures were initiated alongside notifications to relevant regulatory authorities. On 31 December 2026, the Personal Data Protection Commission (PDPC) confirmed it is aware of the incident and reaching out for information, while Thomson Medical reiterated that patient data security remains its utmost priority.",
       "regulator_action": {
         "regulator": "MOH / CSA / PDPC",
         "status": "Under Investigation",
         "fine_sgd": null,
         "decision_date": null,
         "case_ref": null,
-        "notes": "Thomson Medical notified relevant authorities, filed an announcement on SGXNet on 30 December 2026, and engaged cybersecurity specialists to assess the incident scope."
+        "notes": "Thomson Medical notified relevant authorities and filed an announcement on SGXNet on 30 December 2026. On 31 December 2026, PDPC confirmed it was aware of the incident and actively reaching out to Thomson Medical for details while forensic investigations continue."
       },
       "recommended_actions": [
         "Stay alert for unsolicited emails, phone calls, or WhatsApp messages claiming to represent Thomson Medical requesting personal particulars or payment details.",
@@ -127,7 +336,7 @@
         "Use ScamShield to filter and report suspicious healthcare-related communication."
       ],
       "status": "Developing",
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-01",
       "sources": [
         {
           "type": "news",
@@ -142,6 +351,13 @@
           "title": "Thomson Medical hit by cybersecurity incident; IT systems accessed illegally",
           "url": "https://www.asiaone.com/singapore/thomson-medical-cybersecurity-incident",
           "published_date": "2026-12-30"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Thomson Medical hit by cybersecurity incident involving IT systems",
+          "url": "https://www.channelnewsasia.com/singapore/thomson-medical-cybersecurity-incident-it-systems-6744071",
+          "published_date": "2026-12-31"
         }
       ]
     },
@@ -702,14 +918,14 @@
         "is_estimate": true
       },
       "breach_vector": "Unauthorized Access / Intrusion",
-      "summary": "Maybank Singapore detected unusual activity on its Maybank2u SG web banking platform on 24 December 2026, affecting approximately 1,160 customers—including 138 customers who experienced unauthorized fund transfers totaling S$227,000. On 30 December 2026, MAS and CSA revealed that weaknesses in Maybank's proprietary authentication process enabled attackers to bypass 2FA and initiate transfers. Maybank remediated the flaw, restricted web banking, required in-person branch credential resets, and committed to fully reimbursing affected customers under the banking code framework.",
+      "summary": "Maybank Singapore detected unusual activity on its Maybank2u SG web banking platform on 24 December 2026, affecting approximately 1,160 customers—including 138 customers who experienced unauthorized fund transfers totaling S$227,000. On 30 December 2026, MAS and CSA revealed that weaknesses in Maybank's proprietary authentication process enabled attackers to bypass 2FA and initiate transfers. Maybank confirmed that full reimbursement of unauthorized fund transfers was completed for all affected customers. Digital banking access was disabled for affected accounts pending in-person branch credential reset, with six key branches operating on 1 and 3 January 2027 with extended hours on 2 January 2027 to assist customers.",
       "regulator_action": {
         "regulator": "MAS / CSA / SPF",
         "status": "Under Investigation",
         "fine_sgd": null,
         "decision_date": null,
         "case_ref": null,
-        "notes": "On 30 December 2026, MAS and CSA issued a joint regulatory statement confirming that forensic review identified vulnerabilities in Maybank's consumer internet banking authentication process which allowed transaction initiation and 2FA bypass. Other Singapore retail banks confirmed they do not share this vulnerability. ABS confirmed customer reimbursement."
+        "notes": "On 30 December 2026, MAS and CSA issued a joint regulatory statement confirming that forensic review identified vulnerabilities in Maybank's consumer internet banking authentication process which allowed transaction initiation and 2FA bypass. Other Singapore retail banks confirmed they do not share this vulnerability. ABS confirmed customer reimbursement, and Maybank completed full restitution to affected clients."
       },
       "recommended_actions": [
         "Check your Maybank account statements immediately via the official Maybank2u SG mobile app and report any unfamiliar transactions.",
@@ -717,7 +933,7 @@
         "Beware of fake 'Maybank reimbursement' calls or SMSes asking for OTPs or login passwords."
       ],
       "status": "Developing",
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-01",
       "sources": [
         {
           "type": "primary_org",
@@ -760,6 +976,20 @@
           "title": "Maybank cyberbreach stemmed from weakness in bank's authentication process: MAS, CSA",
           "url": "https://www.straitstimes.com/singapore/maybank-cyberbreach-stemmed-from-weakness-in-banks-authentication-process-mas-csa",
           "published_date": "2026-12-30"
+        },
+        {
+          "type": "primary_org",
+          "publisher": "Maybank Singapore",
+          "title": "Update on cybersecurity incident",
+          "url": "https://www.maybank2u.com.sg/en/personal/about_us/important-notices/2026/update-on-cybersecurity-incident-30dec2026.page",
+          "published_date": "2026-12-30"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Maybank reimburses customers after cyberattack",
+          "url": "https://www.straitstimes.com/singapore/maybank-has-reimbursed-customers-whose-funds-were-transferred-without-authorisation-in-cyberattack",
+          "published_date": "2026-12-31"
         }
       ]
     },
@@ -1012,6 +1242,78 @@
           "title": "CapitaLand's rewards programme latest to be hit by security breach",
           "url": "https://www.businesstimes.com.sg/companies-markets/capitalands-rewards-programme-latest-be-hit-security-breach",
           "published_date": "2026-12-23"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-aspial-lifestyle",
+      "organization": "Aspial Lifestyle",
+      "aliases": ["Aspial Lifestyle Limited", "Maxi-Cash", "Goldheart", "Lee Hwa Jewellery"],
+      "vendor_involved": null,
+      "sector": "Retail & E-Commerce",
+      "breach_date": {
+        "start": "2026-12-12",
+        "end": "2026-12-12",
+        "display": "12 Dec 2026 (approx.)",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-12",
+      "reported_date": "2026-12-21",
+      "data_categories": ["Personal / Identity", "Other"],
+      "data_fields_exposed": [
+        "Application-related information",
+        "Application user information",
+        "Under ongoing investigation for customer personal data impact"
+      ],
+      "data_confirmed_unaffected": [
+        "Core retail and pawnbroking business operations remained functional",
+        "No material financial impact on group operations"
+      ],
+      "nric_exposed": "unknown",
+      "records_affected": {
+        "count": null,
+        "display": "Under investigation",
+        "unit": "users",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "SGX Mainboard-listed retailer and financial services group Aspial Lifestyle Limited (parent company of Maxi-Cash, Goldheart, and Lee Hwa Jewellery) disclosed on 21 December 2026 that an IT incident on or around 12 December 2026 resulted in unauthorized access to its IT systems. Forensic investigations confirmed on 17 December 2026 that certain data, including application-related and app user information, had been extracted. The company engaged external cybersecurity specialists to contain the breach and assess whether customer personal data was compromised.",
+      "regulator_action": {
+        "regulator": "PDPC / CSA",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Aspial Lifestyle notified relevant authorities including PDPC and filed an SGXNet announcement on 21 December 2026 while continuing containment and remediation efforts."
+      },
+      "recommended_actions": [
+        "Users of Aspial Lifestyle brand apps (including Maxi-Cash and retail membership apps) should update their passwords and ensure credentials are not reused elsewhere.",
+        "Be cautious of unsolicited marketing calls, emails, or SMSes impersonating Maxi-Cash, Goldheart, or Lee Hwa Jewellery.",
+        "Install ScamShield to filter suspected scam calls and phishing SMSes."
+      ],
+      "status": "Developing",
+      "last_verified": "2027-01-01",
+      "sources": [
+        {
+          "type": "primary_org",
+          "publisher": "Singapore Exchange (SGX)",
+          "title": "General Announcement::Cybersecurity Incident",
+          "url": "https://links.sgx.com/1.0.0/corporate-announcements/8PGWX9IZTKD5MSFF/0f5059579fcfddcdd024bdfceae726e5ce77f0807e89ae176e4dc1095bd369ea",
+          "published_date": "2026-12-21"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Aspial Lifestyle app user data exposed in cyber incident",
+          "url": "https://www.straitstimes.com/singapore/singapores-aspial-lifestyle-says-app-user-data-exposed-in-cyber-incident",
+          "published_date": "2026-12-21"
+        },
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "Pawnbrokers Aspial Lifestyle, MoneyMax latest to be hit by cyberattacks",
+          "url": "https://www.businesstimes.com.sg/companies-markets/pawnbrokers-aspial-lifestyle-moneymax-latest-be-hit-cyberattacks",
+          "published_date": "2026-12-18"
         }
       ]
     },
