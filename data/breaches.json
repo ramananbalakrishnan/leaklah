@@ -303,46 +303,48 @@
       "breach_date": {
         "start": null,
         "end": "2026-12-27",
-        "display": "Up to 27 Dec 2026 (alleged)",
+        "display": "Up to 27 Dec 2026",
         "precision": "unknown"
       },
       "discovered_date": "2026-12-28",
       "reported_date": "2026-12-29",
-      "data_categories": ["Contact Info", "Health / Medical", "Personal / Identity"],
+      "data_categories": ["Personal / Identity", "Contact Info", "Health / Medical"],
       "data_fields_exposed": [
-        "Email Address (alleged)",
-        "Phone Number (alleged)",
-        "HIV Test Results (alleged)",
-        "Sexual History (alleged)",
-        "Gender & Age Range (alleged)"
+        "Mobile Phone Number",
+        "Email Address",
+        "HIV & STI Test Results",
+        "Demographic Details (Age group, Gender, Race, Nationality)",
+        "Sexual Health & Behaviour Details"
       ],
       "data_confirmed_unaffected": [
-        "Claims regarding the database contents and authenticity remain under forensic investigation"
+        "AfA does not routinely collect clients' names or NRIC numbers",
+        "Communicable Diseases Agency (CDA) systems remain separate and unaffected",
+        "Remaining client records do not contain identifying contact information"
       ],
-      "nric_exposed": "unknown",
+      "nric_exposed": "no",
       "records_affected": {
-        "count": null,
-        "display": "Under investigation (~16,853 claimed)",
-        "unit": "booking records",
+        "count": 2100,
+        "display": "~2,100 client profiles",
+        "unit": "client profiles",
         "is_estimate": true
       },
       "breach_vector": "Ransomware / Extortion",
-      "summary": "Action for AIDS (AfA) Singapore disclosed on 29 December 2026 that it received an anonymous ransom email on 28 December claiming data had been extracted from its Anonymous Testing Service (ATS) and Mobile Testing Service (MTS) registration systems. A dark web forum post offered an alleged database of 16,853 booking records (spanning July 2024 to December 2026) containing contact details, test results, and sexual history; AfA has engaged its IT vendor and reported the incident to SPF, MOH, and the Communicable Diseases Agency.",
+      "summary": "Action for AIDS (AfA) Singapore disclosed on 29 December 2026 that it received a ransom demand claiming data was extracted from its Anonymous Testing Service (ATS) and Mobile Testing Service (MTS) registration systems. On 31 December 2026, AfA confirmed that approximately 2,100 client profiles in the system contain potentially identifiable data (mobile numbers and email addresses). AfA clarified that its anonymous testing services do not routinely collect clients' names or NRIC numbers, and the Communicable Diseases Agency (CDA) confirmed its separate public health systems were unaffected. The incident is under joint investigation by SPF, CSA, and MOH.",
       "regulator_action": {
         "regulator": "SPF / MOH / CDA",
         "status": "Under Investigation",
         "fine_sgd": null,
         "decision_date": null,
         "case_ref": null,
-        "notes": "AfA reported the ransom demand and alleged data breach to the Singapore Police Force, Ministry of Health, and Communicable Diseases Agency, and began notifying potentially affected clients."
+        "notes": "AfA reported the incident to the Singapore Police Force, Cyber Security Agency of Singapore (CSA), Ministry of Health, and Communicable Diseases Agency. AfA refused to pay the ransom and began individually notifying affected clients."
       },
       "recommended_actions": [
         "Do not respond to, engage with, or pay any extortion or blackmail messages referencing HIV testing appointments; report any extortion attempts immediately to the Singapore Police Force.",
         "Beware of phishing emails or SMSes impersonating healthcare clinics, NGOs, or authorities.",
         "Check official communications directly from Action for AIDS Singapore for verified updates on the investigation."
       ],
-      "status": "Developing",
-      "last_verified": "2026-12-30",
+      "status": "Confirmed",
+      "last_verified": "2026-12-31",
       "sources": [
         {
           "type": "primary_org",
@@ -350,6 +352,20 @@
           "title": "Media Statement – Alleged Data Breach on Monday, 28 December 2026",
           "url": "https://afa.org.sg/2026-12-29-alleged-data-breach-on-monday-28-december-2026/",
           "published_date": "2026-12-29"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "About 2,100 clients have potentially identifiable data in Action for AIDS system amid suspected breach",
+          "url": "https://www.channelnewsasia.com/singapore/action-aids-singapore-suspected-data-breach-6744336",
+          "published_date": "2026-12-31"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "AfA Singapore data breach: Potentially identifiable data of about 2,100 people leaked",
+          "url": "https://www.straitstimes.com/singapore/action-for-aids-singapore-data-breach-potentially-identifiable-data-of-about-2100-people-leaked",
+          "published_date": "2026-12-31"
         },
         {
           "type": "news",
@@ -363,6 +379,70 @@
           "publisher": "The Straits Times",
           "title": "Action for AIDS Singapore reports data breach, ransom demand",
           "url": "https://www.straitstimes.com/singapore/test-results-sexual-history-potentially-extracted-in-data-breach-says-action-for-aids-singapore",
+          "published_date": "2026-12-29"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-ntuc-learninghub",
+      "organization": "NTUC LearningHub",
+      "aliases": ["NTUC LHUB", "NTUC LearningHub Pte Ltd"],
+      "vendor_involved": "Unnamed third-party service provider",
+      "sector": "Education",
+      "breach_date": {
+        "start": null,
+        "end": "2026-12-27",
+        "display": "Dec 2026",
+        "precision": "month"
+      },
+      "discovered_date": "2026-12-27",
+      "reported_date": "2026-12-29",
+      "data_categories": ["Personal / Identity", "Employment / Education"],
+      "data_fields_exposed": [
+        "Learner Full Name",
+        "Course-Related Details"
+      ],
+      "data_confirmed_unaffected": [
+        "NTUC LearningHub core internal systems were not compromised",
+        "No financial or payment card data reported compromised"
+      ],
+      "nric_exposed": "unknown",
+      "records_affected": {
+        "count": null,
+        "display": "Under investigation",
+        "unit": "learners",
+        "is_estimate": false
+      },
+      "breach_vector": "Third-Party Vendor Breach",
+      "summary": "NTUC LearningHub confirmed on 29 December 2026 that it was notified of a cybersecurity incident involving unauthorized access to an employee account at an external third-party service provider. The incident resulted in the unauthorized copying of certain database backups, application logs, and support documents containing learners' names and course-related information. NTUC LearningHub stated that its own internal systems were not compromised, notified the Personal Data Protection Commission (PDPC), and began issuing advisory letters to affected learners.",
+      "regulator_action": {
+        "regulator": "PDPC",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "NTUC LearningHub notified the Personal Data Protection Commission (PDPC) and is cooperating with authorities while conducting forensic reviews of the vendor incident."
+      },
+      "recommended_actions": [
+        "Be vigilant against unsolicited communications or phishing attempts referencing NTUC LearningHub courses or training programmes.",
+        "Verify any notices regarding courses, certificates, or payments directly via official NTUC LearningHub channels (ntuclearninghub.com or hotline 6336 5482).",
+        "Report suspicious SMSes, calls, or WhatsApp messages using the ScamShield app or call the 1799 anti-scam helpline."
+      ],
+      "status": "Developing",
+      "last_verified": "2026-12-31",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "AsiaOne",
+          "title": "NTUC LearningHub letter circulating online claims learners' data hit in cybersecurity incident",
+          "url": "https://www.asiaone.com/singapore/ntuc-learninghub-letter-learners-data-cybersecurity-incident",
+          "published_date": "2026-12-29"
+        },
+        {
+          "type": "news",
+          "publisher": "Stomp",
+          "title": "NTUC LearningHub confirms cybersecurity incident involving third-party provider, learners' data may be affected",
+          "url": "https://www.stomp.sg/trending-now/ntuc-learninghub-confirms-cybersecurity-incident-involving-third-party-provider-learners-data-may-be",
           "published_date": "2026-12-29"
         }
       ]
