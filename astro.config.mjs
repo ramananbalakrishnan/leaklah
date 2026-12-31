@@ -9,5 +9,6 @@ export default defineConfig({
   output: 'static',
   build: {
     format: 'directory',
+    inlineStylesheets: 'always',
   },
 });

@@ -40,6 +40,32 @@ for (const b of initialSlice) {
   arr.push(b);
   monthGroups.set(key, arr);
 }
+
+// Trim detail-page-only fields from the homepage client JSON payload
+const clientBreaches = breaches.map((b) => ({
+  id: b.id,
+  organization: b.organization,
+  ...(b.aliases?.length ? { aliases: b.aliases } : {}),
+  ...(b.vendor_involved ? { vendor_involved: b.vendor_involved } : {}),
+  sector: b.sector,
+  breach_date: { display: b.breach_date.display },
+  reported_date: b.reported_date,
+  data_categories: b.data_categories,
+  data_fields_exposed: b.data_fields_exposed,
+  nric_exposed: b.nric_exposed,
+  records_affected: {
+    count: b.records_affected.count,
+    display: b.records_affected.display,
+  },
+  breach_vector: b.breach_vector,
+  summary: b.summary,
+  regulator_action: {
+    regulator: b.regulator_action.regulator,
+    status: b.regulator_action.status,
+    ...(b.regulator_action.fine_sgd ? { fine_sgd: b.regulator_action.fine_sgd } : {}),
+  },
+  sources: b.sources,
+}));
 const siteOrigin = (Astro.site ? Astro.site.toString() : 'https://leaklah.sg').replace(/\/$/, '');
 const homeUrl = new URL(withBase('/'), `${siteOrigin}/`).toString();
 
@@ -372,7 +398,12 @@ const homeJsonLd = [
   </section>
 
   <!-- Embedded verified dataset for instant client-side search, tab grouping, filtering, sorting & pagination -->
-  <script id="breaches-data" type="application/json" data-base={BASE_PATH} set:html={JSON.stringify(breaches)} />
+  <script
+    id="breaches-data"
+    type="application/json"
+    data-base={BASE_PATH}
+    set:html={JSON.stringify(clientBreaches).replace(/</g, '\\u003c')}
+  />
 </BaseLayout>
 
 <style>
