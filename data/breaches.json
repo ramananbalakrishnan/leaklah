@@ -1,7 +1,7 @@
 {
   "metadata": {
     "version": "1.3.0",
-    "last_updated": "2027-01-01",
+    "last_updated": "2027-01-02",
     "coverage_start": "2026-01-01",
     "notes": "Confirmed data breaches and PDPC enforcement publications reported in Singapore from January 2026 onwards. Every entry is verified against at least one authoritative source (primary breached organization, Singapore government/regulator, or established news outlet)."
   },
@@ -75,6 +75,70 @@
       ]
     },
     {
+      "id": "2026-12-toku",
+      "organization": "Toku",
+      "aliases": ["Toku Ltd.", "Toku Pte Ltd", "投酷有限公司"],
+      "vendor_involved": null,
+      "sector": "Telecom & Tech",
+      "breach_date": {
+        "start": "2026-12-30",
+        "end": null,
+        "display": "30 Dec 2026",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-31",
+      "reported_date": "2026-12-31",
+      "data_categories": ["Personal / Identity", "Account Credentials"],
+      "data_fields_exposed": [
+        "Personal data (under investigation)",
+        "System credentials"
+      ],
+      "data_confirmed_unaffected": [
+        "Full extent of systems and individuals affected is under investigation; several affected servers were isolated offline"
+      ],
+      "nric_exposed": "unknown",
+      "records_affected": {
+        "count": null,
+        "display": "Under investigation (at least 2 enterprise clients notified)",
+        "unit": "records",
+        "is_estimate": false
+      },
+      "breach_vector": "Unauthorized Access / Intrusion",
+      "summary": "Toku Ltd., an SGX Catalist-listed customer experience and cloud communications provider, disclosed in an SGX bourse announcement on 31 December 2026 that it detected unauthorized access to certain systems starting 30 December 2026. The compromise involved a cloud account and servers operating an older version of its contact centre platform. Hackers copied data including personal data and system credentials. Toku isolated affected servers offline, began replacing exposed credentials, notified two corporate customers identified as affected, and commenced an investigation with its cloud provider.",
+      "regulator_action": {
+        "regulator": "PDPC / SGX RegCo",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Toku initiated containment by taking affected servers offline and replacing credentials. The company stated it is investigating the incident with its cloud provider and will notify other customers and relevant regulatory authorities where required."
+      },
+      "recommended_actions": [
+        "Toku enterprise customers should immediately rotate all API keys, system credentials, tokens, and administrator passwords associated with Toku integrations.",
+        "Audit cloud service logs and webhook endpoints connected to Toku contact centre and telephony services for anomalous data extraction or unauthorized API calls.",
+        "Enforce multi-factor authentication (MFA) across all administrative access points and monitor contact centre workflows.",
+        "Verify all communications regarding the incident directly through Toku's official support channels and report suspicious activity to SingCERT/CSA."
+      ],
+      "status": "Developing",
+      "last_verified": "2027-01-02",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Business Times",
+          "title": "Hackers copy personal data, system credentials in Toku cyberbreach",
+          "url": "https://www.businesstimes.com.sg/companies-markets/hackers-copy-personal-data-system-credentials-toku-cyberbreach",
+          "published_date": "2027-01-01"
+        },
+        {
+          "type": "news",
+          "publisher": "The Edge Singapore",
+          "title": "Toku suffers data breach; two customers affected so far",
+          "url": "https://www.theedgesingapore.com/news/cybersecurity/toku-suffers-data-breach-two-customers-affected-so-far",
+          "published_date": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "2026-12-pick-network",
       "organization": "Pick Network",
       "aliases": ["Pick! Network", "Pick Network Pte Ltd"],
@@ -142,8 +206,8 @@
     },
     {
       "id": "2026-12-mhc-medical-network",
-      "organization": "Income Insurance & MSIG Singapore (MHC Medical Network)",
-      "aliases": ["MHC Medical Network", "Income Insurance", "MSIG Singapore", "MHC Asia Group"],
+      "organization": "Income Insurance, MSIG & Great Eastern (MHC Medical Network)",
+      "aliases": ["MHC Medical Network", "Income Insurance", "MSIG Singapore", "Great Eastern", "Great Eastern Life", "MHC Asia Group"],
       "vendor_involved": "MHC Medical Network Pte Ltd",
       "sector": "Healthcare",
       "breach_date": {
@@ -166,35 +230,44 @@
       "data_confirmed_unaffected": [
         "Income Insurance internal core systems were not compromised",
         "MSIG Singapore internal systems were not compromised",
+        "Great Eastern IT systems were not compromised",
+        "HMI mPlify app login credentials were not affected",
         "No evidence data was published on the dark web or public websites"
       ],
       "nric_exposed": "yes",
       "records_affected": {
         "count": null,
-        "display": "Under investigation (Income & MSIG policyholders)",
+        "display": "Under investigation (Income, MSIG & Great Eastern group policyholders)",
         "unit": "policyholders",
         "is_estimate": false
       },
       "breach_vector": "Third-Party Vendor Breach",
-      "summary": "Income Insurance and MSIG Singapore alerted customers on 31 December 2026 that their third-party healthcare administrator, MHC Medical Network, suffered unauthorized access to administrative applications used to manage member healthcare benefits. MHC contained the incident on 24 December 2026 and engaged external cybersecurity specialists. Data potentially exposed includes names, NRIC numbers, phone numbers, emails, bank account numbers, policy and claims details, clinic names, and medical diagnoses. Neither insurer's core internal systems were breached, both notified the PDPC, and direct notifications to affected policyholders were initiated.",
+      "summary": "Income Insurance, MSIG Singapore, and Great Eastern alerted corporate clients and policyholders following unauthorized access at third-party healthcare administrator MHC Medical Network, which manages corporate employee benefits and healthcare claims. MHC contained the intrusion on 24 December 2026 and engaged external cybersecurity specialists. Data potentially exposed includes names, NRIC/FIN numbers, dates of birth, contact details, bank account numbers, policy and claims records, clinic names, and medical diagnoses. Core internal systems at Income Insurance, MSIG, and Great Eastern were not compromised, and HMI mPlify credentials remained unaffected. The incident was notified to the PDPC and investigations are ongoing.",
       "regulator_action": {
         "regulator": "PDPC",
         "status": "Notified",
         "fine_sgd": null,
         "decision_date": null,
         "case_ref": null,
-        "notes": "MHC Medical Network notified the Personal Data Protection Commission (PDPC) and engaged an independent digital forensics firm. Income Insurance and MSIG Singapore activated incident response protocols upon being informed on 24 December 2026."
+        "notes": "MHC Medical Network notified the Personal Data Protection Commission (PDPC) and engaged an independent digital forensics firm. Income Insurance, MSIG Singapore, and Great Eastern activated incident response protocols upon being informed."
       },
       "recommended_actions": [
-        "Income Insurance and MSIG Singapore policyholders should monitor bank and insurance statements closely for unauthorized activity.",
+        "Income Insurance, MSIG Singapore, and Great Eastern corporate policyholders should monitor bank and insurance statements closely for unauthorized activity.",
         "Be vigilant against impersonation scams or phishing attempts quoting your NRIC, policy number, clinic visits, or diagnoses.",
         "Never disclose Singpass passwords, bank PINs, or one-time passwords (OTPs) to anyone over phone, SMS, or messaging platforms.",
-        "Verify suspicious correspondence directly via official helplines (Income Insurance at 6788-1777, MHC at 6305-8640, or MSIG Singapore customer service).",
+        "Verify suspicious correspondence directly via official helplines (Income Insurance at 6788-1777, Great Eastern at 1800-248-2112, MSIG Singapore, or MHC at 6305-8640).",
         "Activate Bank Money Lock on your savings accounts and install ScamShield on mobile devices."
       ],
       "status": "Developing",
-      "last_verified": "2027-01-01",
+      "last_verified": "2027-01-02",
       "sources": [
+        {
+          "type": "primary_org",
+          "publisher": "Great Eastern",
+          "title": "Customer Advisory – MHC Medical Network Cyber Incident",
+          "url": "https://www.greateasternlife.com/sg/en/privacy-and-security-policy/customer-advisory-mhc-cyber-incident.html",
+          "published_date": "2026-12-31"
+        },
         {
           "type": "news",
           "publisher": "The Straits Times",
