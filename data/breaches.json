@@ -7,6 +7,74 @@
   },
   "breaches": [
     {
+      "id": "2027-01-singapore-counselling-centre",
+      "organization": "Singapore Counselling Centre",
+      "aliases": ["SCC", "Mindlistic"],
+      "vendor_involved": "Mindlistic",
+      "sector": "Healthcare",
+      "breach_date": {
+        "start": "2026-12-28",
+        "end": "2026-12-28",
+        "display": "28 Dec 2026",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-29",
+      "reported_date": "2027-01-01",
+      "data_categories": ["Personal / Identity", "Contact Info", "Health / Medical", "Account Credentials"],
+      "data_fields_exposed": [
+        "Full Name",
+        "Email Address",
+        "Mobile Phone Number",
+        "Counselling Session Records / Therapy Notes",
+        "Client Registration Forms",
+        "Mindlistic Account Passwords"
+      ],
+      "data_confirmed_unaffected": [
+        "Singapore Counselling Centre core IT systems were unaffected",
+        "Mindlistic platform was taken offline and compromised access keys were disabled"
+      ],
+      "nric_exposed": "unknown",
+      "records_affected": {
+        "count": 8700,
+        "display": "~8,700 clients",
+        "unit": "clients",
+        "is_estimate": true
+      },
+      "breach_vector": "Third-Party Vendor Breach",
+      "summary": "Singapore Counselling Centre (SCC) disclosed on 1 January 2027 that approximately 8,700 clients were affected after an unauthorized party compromised Mindlistic, a third-party platform used for client registration and appointment booking. The unauthorized access occurred on 28 December 2026 and was discovered on 29 December 2026. Data copied ranged from email addresses, full names, and phone numbers to client registration forms, counselling session records, and readable account passwords for a subset of users. SCC received a US$50,000 ransom demand from the threat actor—linked to dark web listings of Action for AIDS Singapore and Cordlife data—but refused payment following advice from the Singapore Police Force and the Cyber Security Agency of Singapore (CSA). SCC stated its core IT systems were unaffected, took the Mindlistic platform offline, revoked compromised access keys, and notified authorities.",
+      "regulator_action": {
+        "regulator": "SPF / CSA / PDPC",
+        "status": "Under Investigation",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "SCC reported the cybersecurity incident and extortion attempt to the Singapore Police Force and CSA, and notified the Personal Data Protection Commission (PDPC). SCC refused the US$50,000 ransom demand following guidance from SPF and CSA."
+      },
+      "recommended_actions": [
+        "If you have booked sessions through Singapore Counselling Centre or Mindlistic, change any reused passwords across other accounts immediately and enable multi-factor authentication (MFA).",
+        "Stay vigilant against extortion, blackmail, or phishing messages referencing counselling appointments or mental health records; report any extortion attempts directly to the Singapore Police Force.",
+        "Verify official communications from Singapore Counselling Centre only through official channels (counselling@scc.sg or +65 6339 5411) and filter suspicious contacts using ScamShield."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2027-01-01",
+      "sources": [
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Data stolen, sold on dark web: S'pore Counselling Centre hit by cyberbreach, ransom demand",
+          "url": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand",
+          "published_date": "2027-01-01"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "Singapore Counselling Centre reports data breach involving mental health platform Mindlistic, US$50,000 ransom demand",
+          "url": "https://www.channelnewsasia.com/singapore/singapore-counselling-centre-data-breach-mindlistic-incident-ransom-6745726",
+          "published_date": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "2026-12-pick-network",
       "organization": "Pick Network",
       "aliases": ["Pick! Network", "Pick Network Pte Ltd"],
@@ -212,6 +280,13 @@
           "title": "Cordlife reports unauthorised access to business application in cyber breach",
           "url": "https://www.zaobao.com.sg/en/finance/singapore/cordlife-reports-unauthorised-access-business-application-cyber-breach",
           "published_date": "2026-12-31"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "Data stolen, sold on dark web: S'pore Counselling Centre hit by cyberbreach, ransom demand (Cordlife dark web listing details)",
+          "url": "https://www.straitstimes.com/singapore/data-stolen-sold-on-dark-web-spore-counselling-centre-hit-by-cyberbreach-ransom-demand",
+          "published_date": "2027-01-01"
         }
       ]
     },
