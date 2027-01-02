@@ -7,6 +7,81 @@
   },
   "breaches": [
     {
+      "id": "2027-01-plaud",
+      "organization": "Plaud",
+      "aliases": ["Plaud Inc.", "Plaud.ai", "Nicebuild LLC"],
+      "vendor_involved": null,
+      "sector": "Telecom & Tech",
+      "breach_date": {
+        "start": "2026-12-15",
+        "end": "2026-12-15",
+        "display": "15 Dec 2026",
+        "precision": "day"
+      },
+      "discovered_date": "2026-12-15",
+      "reported_date": "2027-01-01",
+      "data_categories": ["Personal / Identity", "Other"],
+      "data_fields_exposed": [
+        "Voice Recordings",
+        "Audio Transcriptions",
+        "AI-Generated Summaries"
+      ],
+      "data_confirmed_unaffected": [
+        "Plaud hardware devices remained secure",
+        "Core global operations continued without disruption",
+        "Customer account passwords, verification codes, and payment card details were not compromised",
+        "Unauthorized access to AWS cloud storage was remediated"
+      ],
+      "nric_exposed": "no",
+      "records_affected": {
+        "count": null,
+        "display": "Undisclosed (subset of customer workspaces)",
+        "unit": "workspaces",
+        "is_estimate": false
+      },
+      "breach_vector": "Cloud / API Misconfiguration",
+      "summary": "AI note-taking hardware and software provider Plaud disclosed that an unauthorized actor gained access to a limited portion of its Amazon Web Services (AWS) cloud storage on 15 December 2026. The compromise resulted in the unauthorized access of voice recordings, audio transcriptions, and AI-generated meeting summaries belonging to a subset of customer workspaces. Plaud, which operates its Asia-Pacific headquarters in Singapore, detected the intrusion on 15 December 2026, severed unauthorized access, engaged independent digital forensics specialists, and began directly notifying affected account holders on 31 December 2026 and 1 January 2027. Plaud stated that its physical recording devices remained secure, core operations continued uninterrupted, and independent forensic investigators confirmed the cloud vulnerability had been remediated.",
+      "regulator_action": {
+        "regulator": "Law Enforcement",
+        "status": "Notified",
+        "fine_sgd": null,
+        "decision_date": null,
+        "case_ref": null,
+        "notes": "Plaud notified law enforcement and engaged independent cybersecurity experts to contain and remediate the unauthorized AWS cloud access. The company began notifying affected customers directly."
+      },
+      "recommended_actions": [
+        "Check your inbox for direct notifications from no-reply@plaud.ai confirming whether your workspace files were affected.",
+        "Review voice recordings and AI summaries stored on the Plaud cloud platform; alert meeting attendees if confidential or sensitive discussions were exposed.",
+        "Rotate Plaud account credentials, enable multi-factor authentication (MFA), and avoid reusing passwords across multiple services.",
+        "Remain cautious of targeted phishing, extortion, or impersonation attempts referencing meeting discussions or voice recordings."
+      ],
+      "status": "Confirmed",
+      "last_verified": "2027-01-02",
+      "sources": [
+        {
+          "type": "primary_org",
+          "publisher": "Plaud",
+          "title": "Plaud Cybersecurity Incident: What You Need to Know",
+          "url": "https://security.plaud.ai/notice",
+          "published_date": "2026-12-31"
+        },
+        {
+          "type": "news",
+          "publisher": "Channel NewsAsia (CNA)",
+          "title": "AI note-taking firm Plaud hit by cybersecurity incident; user data including recordings and transcripts accessed",
+          "url": "https://www.channelnewsasia.com/singapore/plaud-ai-start-up-cybersecurity-incident-6745676",
+          "published_date": "2027-01-01"
+        },
+        {
+          "type": "news",
+          "publisher": "The Straits Times",
+          "title": "AI start-up Plaud, which runs note-taking platform, hit by cybersecurity incident in Singapore",
+          "url": "https://www.straitstimes.com/singapore/ai-start-up-plaud-which-runs-note-taking-platform-hit-by-cybersecurity-incident-in-singapore",
+          "published_date": "2027-01-01"
+        }
+      ]
+    },
+    {
       "id": "2027-01-singapore-counselling-centre",
       "organization": "Singapore Counselling Centre",
       "aliases": ["SCC", "Mindlistic"],
@@ -206,8 +281,8 @@
     },
     {
       "id": "2026-12-mhc-medical-network",
-      "organization": "Income Insurance, MSIG & Great Eastern (MHC Medical Network)",
-      "aliases": ["MHC Medical Network", "Income Insurance", "MSIG Singapore", "Great Eastern", "Great Eastern Life", "MHC Asia Group"],
+      "organization": "Income Insurance, MSIG, Great Eastern, Prudential & AIA (MHC Medical Network)",
+      "aliases": ["MHC Medical Network", "Income Insurance", "MSIG Singapore", "Great Eastern", "Great Eastern Life", "Prudential Singapore", "Prudential Assurance Company Singapore", "AIA Singapore", "MHC Asia Group"],
       "vendor_involved": "MHC Medical Network Pte Ltd",
       "sector": "Healthcare",
       "breach_date": {
@@ -231,31 +306,33 @@
         "Income Insurance internal core systems were not compromised",
         "MSIG Singapore internal systems were not compromised",
         "Great Eastern IT systems were not compromised",
+        "Prudential Singapore internal systems were not compromised",
+        "AIA Singapore internal systems were not compromised",
         "HMI mPlify app login credentials were not affected",
         "No evidence data was published on the dark web or public websites"
       ],
       "nric_exposed": "yes",
       "records_affected": {
         "count": null,
-        "display": "Under investigation (Income, MSIG & Great Eastern group policyholders)",
+        "display": "Under investigation (Income, MSIG, Great Eastern, Prudential & AIA group policyholders)",
         "unit": "policyholders",
         "is_estimate": false
       },
       "breach_vector": "Third-Party Vendor Breach",
-      "summary": "Income Insurance, MSIG Singapore, and Great Eastern alerted corporate clients and policyholders following unauthorized access at third-party healthcare administrator MHC Medical Network, which manages corporate employee benefits and healthcare claims. MHC contained the intrusion on 24 December 2026 and engaged external cybersecurity specialists. Data potentially exposed includes names, NRIC/FIN numbers, dates of birth, contact details, bank account numbers, policy and claims records, clinic names, and medical diagnoses. Core internal systems at Income Insurance, MSIG, and Great Eastern were not compromised, and HMI mPlify credentials remained unaffected. The incident was notified to the PDPC and investigations are ongoing.",
+      "summary": "Income Insurance, MSIG Singapore, Great Eastern, Prudential Singapore, and AIA Singapore alerted corporate clients and policyholders following unauthorized access at third-party healthcare administrator MHC Medical Network, which manages corporate employee benefits and healthcare claims. MHC contained the intrusion on 24 December 2026 and engaged external cybersecurity specialists. Data potentially exposed includes names, NRIC/FIN numbers, dates of birth, contact details, bank account numbers, policy and claims records, clinic names, and medical diagnoses. Core internal systems at Income Insurance, MSIG, Great Eastern, Prudential, and AIA were not compromised, and HMI mPlify credentials remained unaffected. The incident was notified to the PDPC and investigations are ongoing.",
       "regulator_action": {
         "regulator": "PDPC",
         "status": "Notified",
         "fine_sgd": null,
         "decision_date": null,
         "case_ref": null,
-        "notes": "MHC Medical Network notified the Personal Data Protection Commission (PDPC) and engaged an independent digital forensics firm. Income Insurance, MSIG Singapore, and Great Eastern activated incident response protocols upon being informed."
+        "notes": "MHC Medical Network notified the Personal Data Protection Commission (PDPC) and engaged an independent digital forensics firm. Income Insurance, MSIG Singapore, Great Eastern, Prudential Singapore, and AIA Singapore activated incident response protocols upon being informed."
       },
       "recommended_actions": [
-        "Income Insurance, MSIG Singapore, and Great Eastern corporate policyholders should monitor bank and insurance statements closely for unauthorized activity.",
+        "Income Insurance, MSIG Singapore, Great Eastern, Prudential, and AIA corporate policyholders should monitor bank and insurance statements closely for unauthorized activity.",
         "Be vigilant against impersonation scams or phishing attempts quoting your NRIC, policy number, clinic visits, or diagnoses.",
         "Never disclose Singpass passwords, bank PINs, or one-time passwords (OTPs) to anyone over phone, SMS, or messaging platforms.",
-        "Verify suspicious correspondence directly via official helplines (Income Insurance at 6788-1777, Great Eastern at 1800-248-2112, MSIG Singapore, or MHC at 6305-8640).",
+        "Verify suspicious correspondence directly via official helplines (Income Insurance at 6788-1777, Great Eastern at 1800-248-2112, MSIG Singapore, Prudential, AIA, or MHC at 6305-8640).",
         "Activate Bank Money Lock on your savings accounts and install ScamShield on mobile devices."
       ],
       "status": "Developing",
@@ -266,6 +343,13 @@
           "publisher": "Great Eastern",
           "title": "Customer Advisory – MHC Medical Network Cyber Incident",
           "url": "https://www.greateasternlife.com/sg/en/privacy-and-security-policy/customer-advisory-mhc-cyber-incident.html",
+          "published_date": "2026-12-31"
+        },
+        {
+          "type": "primary_org",
+          "publisher": "AIA Singapore",
+          "title": "Customer Advisory – MHC Medical Network Cybersecurity Incident",
+          "url": "https://www.aia.com.sg/en/index",
           "published_date": "2026-12-31"
         },
         {
